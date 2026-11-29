@@ -9,7 +9,6 @@ app = Flask(__name__)
 # ==========================================
 # CONFIGURAÇÃO DE SEGURANÇA: RATE LIMITER
 # ==========================================
-# Controla o fluxo de requisições por IP para evitar spam de bots e scraping
 limiter = Limiter(
     key_func=get_remote_address,
     app=app,
@@ -166,7 +165,7 @@ def api_itinerario(codigo_linha):
     })
 
 # ==========================================
-# CHATBOT INTELIGENTE COM DADOS DOS TERMINAIS
+# CHATBOT INTELIGENTE COM ACESSO DINÂMICO
 # ==========================================
 @app.route('/api/chat', methods=['POST'])
 @limiter.limit("10 per minute")
@@ -214,7 +213,11 @@ def api_chat():
         if linha_encontrada:
             cod = linha_encontrada.get('code') or linha_encontrada.get('codigo')
             rota = linha_encontrada.get('route') or linha_encontrada.get('rota')
-            resposta_ia = f"A linha <strong>{cod}</strong> ({rota}) opera no <strong>{terminal_associado}</strong>!"
+            # Detalhe dinâmico adicionado apontando para o itinerário da linha
+            resposta_ia = (
+                f"A linha <strong>{cod}</strong> ({rota}) opera no <strong>{terminal_associado}</strong>. "
+                f"💡 <em>Você pode consultar o itinerário completo rua a rua (Ida e Volta) desta linha selecionando o terminal correspondente na aba 'Terminais' e clicando no botão 'Itinerário'.</em>"
+            )
         else:
             # 3. Busca por nome de terminal específico
             terminal_encontrado = None
@@ -227,7 +230,7 @@ def api_chat():
                 nome = terminal_encontrado.get("nome")
                 regiao = terminal_encontrado.get("regiao") or terminal_encontrado.get("zona") or ""
                 total_linhas = len(terminal_encontrado.get("linhas", []) or terminal_encontrado.get("lines", []))
-                resposta_ia = f"O <strong>{nome}</strong> ({regiao}) possui {total_linhas} linhas cadastradas. Você pode selecioná-lo na aba 'Terminais'."
+                resposta_ia = f"O <strong>{nome}</strong> ({regiao}) possui {total_linhas} linhas cadastradas. Você pode explorá-las na aba 'Terminais'."
             else:
                 resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 3766-10) ou o nome de um terminal!"
 
