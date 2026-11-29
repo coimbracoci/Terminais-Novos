@@ -413,7 +413,13 @@ def api_chat():
                 resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 5020-10) ou o nome de um terminal!"
 
     return jsonify({"resposta": resposta_ia})
-
+@app.route("/api/debug/testar-json", methods=["GET"])
+def debug_json():
+    terminais = carregar_terminais_json()
+    return jsonify({
+        "total_terminais_lidos": len(terminais),
+        "dados_brutos": terminais
+    })
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
