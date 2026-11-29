@@ -80,14 +80,11 @@ def api_terminais():
         if isinstance(t, dict):
             t_id = t.get("id") or t.get("codigo") or t.get("terminal_id")
             t_nome = t.get("nome") or t.get("name") or "Terminal"
-            
-            # Busca segura considerando variações de acentuação e maiúsculas
             t_regiao = (
                 t.get("regiao") or t.get("região") 
                 or t.get("Regiao") or t.get("Região") 
                 or t.get("zona") or t.get("Zona") or ""
             )
-
             if t_id is not None:
                 lista_resumida.append({"id": t_id, "nome": t_nome, "regiao": t_regiao})
     return jsonify(lista_resumida)
@@ -167,6 +164,9 @@ def api_itinerario(codigo_linha):
         "mensagem": "Itinerário detalhado em estruturação."
     })
 
+# ==========================================
+# CHATBOT INTELIGENTE COM DADOS DOS TERMINAIS
+# ==========================================
 @app.route('/api/chat', methods=['POST'])
 @limiter.limit("10 per minute")
 def api_chat():
@@ -182,7 +182,34 @@ def api_chat():
     if not mensagem_usuario:
         return jsonify({"resposta": "Digite uma mensagem válida."}), 400
 
-    resposta_ia = f"Recebi sua dúvida sobre mobilidade: '{mensagem_usuario[:50]}...'. Como posso ajudar mais?"
+    terminais = carregar_terminais_json()
+    msg_lower = mensagem_usuario.lower()
+    resposta_ia = ""
+
+    # Caso o usuário pergunte sobre terminais
+    if "terminal" in msg_lower or "terminais" in msg_lower:
+        nomes = [t.get("nome", "Terminal") for t in terminais if isinstance(t, dict)]
+        resposta_ia = f"Temos vários terminais cadastrados na rede municipal, entre eles: <strong>{', '.join(nomes[:6])}</strong>... Selecione um terminal na aba 'Terminais' para ver todas as suas linhas!"
+    else:
+        # Tenta procurar código de linha ou destino nos arquivos carregados
+        encontrou = False
+        for t in terminais:
+            if not isinstance(t, dict):
+                continue
+            for l in t.get("linhas", []) or t.get("lines", []):
+                codigo = str(l.get("code", "") or l.get("codigo", "")).lower()
+                rota = str(l.get("route", "") or l.get("rota", "")).lower()
+                
+                if codigo in msg_lower or any(p in rota for p in msg_lower.split() if len(p) > 3):
+                    nome_term = t.get("nome", "Terminal")
+                    resposta_ia = f"A linha <strong>{l.get('code') or l.get('codigo')}</strong> ({l.get('route') or l.get('rota')}) opera no <strong>{nome_term}</strong>!"
+                    encontrou = True
+                    break
+            if encontrou:
+                break
+
+        if not encontrou:
+            resposta_ia = f"Entendi sua dúvida sobre '{mensagem_usuario}'. Posso ajudar informando sobre os terminais urbanos de São Paulo, linhas de Ida e Volta e o rastreamento Olho Vivo. Tente perguntar o nome de um terminal ou o código de uma linha!"
 
     return jsonify({"resposta": resposta_ia})
 
