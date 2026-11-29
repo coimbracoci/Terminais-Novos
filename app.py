@@ -1,10 +1,20 @@
-from flask import Flask, render_template, jsonify, request, make_response
+import os
+import hashlib
+from datetime import date
+import time
+import requests
+from flask import Flask, jsonify, request, send_file, render_template
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
-import os
-import json
+from dotenv import load_dotenv
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+load_dotenv(dotenv_path=os.path.join(BASE_DIR, ".env"), override=True)
+
+SPTRANS_TOKEN = os.getenv("SPTRANS_TOKEN", "").strip().strip('"').strip("'")
 
 app = Flask(__name__)
+BASE_URL = "http://api.olhovivo.sptrans.com.br/v2.1"
 
 # ==========================================
 # CONFIGURAÇÃO DE SEGURANÇA: RATE LIMITER
@@ -16,15 +26,47 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
+# Whitelist estrita: apenas as 27 linhas do Terminal Cidade Tiradentes são aceitas
+LINHAS_PERMITIDAS = {
+    "3013-10", "3019-10", "3064-10", "3064-41", "312N-10", "3539-10",
+    "3785-10", "3787-10", "3789-10", "4004-10", "4005-10", "4017-10",
+    "4018-10", "407L-10", "407N-10", "407P-10", "4086-10", "4092-10",
+    "4093-10", "4210-10", "4313-10", "N403-11", "N406-11", "N435-11",
+    "N436-11", "N437-11", "N441-11"
+}
+
+sptrans_session = requests.Session()
+autenticado = False
+
+# Cache em memória para proteger o token SPTrans contra múltiplos acessos simultâneos
+CACHE_GPS = {}
+CACHE_TTL = 15  # segundos
+
+def garantir_login():
+    global autenticado
+    if autenticado:
+        return True
+    if not SPTRANS_TOKEN:
+        raise ValueError("SPTRANS_TOKEN não configurado no servidor.")
+
+    resp = sptrans_session.post(
+        f"{BASE_URL}/Login/Autenticar",
+        params={"token": SPTRANS_TOKEN},
+        timeout=10
+    )
+    resp.raise_for_status()
+    autenticado = resp.json() is True
+    return autenticado
+
 # ==========================================
-# LEITURA AUTOMÁTICA DOS JSONs (PASTA data/linhas)
+# LEITURA AUTOMÁTICA DOS TERMINAIS (JSONs)
 # ==========================================
 def carregar_terminais_json():
     terminais = []
     pastas_para_buscar = [
-        os.path.join('data', 'linhas'),
-        'data',
-        '.'
+        os.path.join(BASE_DIR, 'data', 'linhas'),
+        os.path.join(BASE_DIR, 'data'),
+        BASE_DIR
     ]
     
     diretorio_alvo = None
@@ -54,24 +96,56 @@ def carregar_terminais_json():
     return terminais
 
 # ==========================================
-# HEADERS DE SEGURANÇA HTTP (ANTI-BOT)
+# HEADERS DE SEGURANÇA HTTP
 # ==========================================
 @app.after_request
 def adicionar_cabecalhos_seguranca(response):
-    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
-    response.headers['X-Content-Type-Options'] = 'nosniff'
-    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-XSS-Protection"] = "1; mode=block"
     return response
 
+VISITAS_STATS = {
+    "inicio_servidor": time.strftime("%d/%m/%Y às %H:%M"),
+    "total_aberturas": 0,
+    "visitantes_unicos_hoje": set(),
+    "data_atual": date.today().isoformat(),
+}
+
+def registrar_visita(req):
+    hoje = date.today().isoformat()
+    if VISITAS_STATS["data_atual"] != hoje:
+        VISITAS_STATS["data_atual"] = hoje
+        VISITAS_STATS["visitantes_unicos_hoje"].clear()
+
+    VISITAS_STATS["total_aberturas"] += 1
+
+    ip = req.headers.get("X-Forwarded-For", req.remote_addr or "anon").split(",")[0].strip()
+    ua = req.headers.get("User-Agent", "")
+    visitor_hash = hashlib.sha256(f"{hoje}:{ip}:{ua}".encode()).hexdigest()[:16]
+    VISITAS_STATS["visitantes_unicos_hoje"].add(visitor_hash)
+
 # ==========================================
-# ROTAS DO SITE
+# ROTAS DO SITE E APIs
 # ==========================================
 
-@app.route('/')
+@app.route("/api/visitas")
+@limiter.limit("60 per minute")
+def visitas():
+    return jsonify({
+        "aberturas": VISITAS_STATS["total_aberturas"],
+        "unicos_hoje": len(VISITAS_STATS["visitantes_unicos_hoje"]),
+        "desde": VISITAS_STATS["inicio_servidor"]
+    })
+
+
+@app.route("/")
 def index():
-    return render_template('index.html')
+    registrar_visita(request)
+    return send_file(os.path.join(BASE_DIR, "index.html"))
 
-@app.route('/api/terminais', methods=['GET'])
+
+@app.route("/api/terminais", methods=["GET"])
 @limiter.limit("30 per minute")
 def api_terminais():
     terminais = carregar_terminais_json()
@@ -89,7 +163,8 @@ def api_terminais():
                 lista_resumida.append({"id": t_id, "nome": t_nome, "regiao": t_regiao})
     return jsonify(lista_resumida)
 
-@app.route('/api/terminal/<string:terminal_id>', methods=['GET'])
+
+@app.route("/api/terminal/<string:terminal_id>", methods=["GET"])
 @limiter.limit("30 per minute")
 def api_detalhe_terminal(terminal_id):
     if not terminal_id or ".." in terminal_id or "/" in terminal_id:
@@ -138,21 +213,87 @@ def api_detalhe_terminal(terminal_id):
 
     return jsonify({"erro": "Terminal não encontrado."}), 404
 
-@app.route('/api/tempo-real/<string:codigo_linha>', methods=['GET'])
-@limiter.limit("15 per minute")
-def api_tempo_real(codigo_linha):
-    codigo_linha = codigo_linha.strip().upper()
-    if not all(c.isalnum() or c == '-' for c in codigo_linha) or len(codigo_linha) > 15:
-        return jsonify({"erro": "Código de linha inválido."}), 400
 
-    return jsonify({
-        "linha": codigo_linha,
-        "total_onibus": 0,
-        "veiculos": [],
-        "mensagem": "Aguardando chave de acesso da API Olho Vivo da SPTrans."
-    })
+@app.route("/api/olhovivo")
+@limiter.limit("20 per minute")
+def olhovivo():
+    global autenticado
+    linha_filtro = request.args.get("linha", "").strip().upper()
+    sentido_filtro = request.args.get("sentido", "").strip()
 
-@app.route('/api/itinerario/<string:codigo_linha>', methods=['GET'])
+    # 1. Validação de whitelist e sentido
+    if linha_filtro not in LINHAS_PERMITIDAS:
+        return jsonify({"error": "Linha não autorizada ou inválida."}), 400
+    if sentido_filtro not in {"1", "2"}:
+        return jsonify({"error": "Sentido inválido (use 1 ou 2)."}), 400
+
+    # 2. Verificação de cache (15 segundos)
+    chave_cache = f"{linha_filtro}:{sentido_filtro}"
+    agora = time.time()
+    if chave_cache in CACHE_GPS:
+        dados_salvos, timestamp = CACHE_GPS[chave_cache]
+        if agora - timestamp < CACHE_TTL:
+            return jsonify({"vehicles": dados_salvos, "cached": True})
+
+    try:
+        if not garantir_login():
+            return jsonify({"error": "Falha de autenticação com a SPTrans."}), 401
+
+        termo = linha_filtro.split("-")[0]
+        r_busca = sptrans_session.get(
+            f"{BASE_URL}/Linha/Buscar",
+            params={"termosBusca": termo},
+            timeout=10
+        )
+
+        if r_busca.status_code == 401:
+            autenticado = False
+            garantir_login()
+            r_busca = sptrans_session.get(
+                f"{BASE_URL}/Linha/Buscar",
+                params={"termosBusca": termo},
+                timeout=10
+            )
+
+        r_busca.raise_for_status()
+        linhas_encontradas = r_busca.json()
+
+        vehicles = []
+        for item in linhas_encontradas:
+            letreiro_completo = f"{item.get('lt')}-{item.get('tl')}"
+            sl = str(item.get("sl", ""))
+
+            if letreiro_completo == linha_filtro and sl == sentido_filtro:
+                cl = item["cl"]
+                destino = item.get("tp") if sl == "1" else item.get("ts")
+
+                r_pos = sptrans_session.get(
+                    f"{BASE_URL}/Posicao/Linha",
+                    params={"codigoLinha": cl},
+                    timeout=10
+                )
+                r_pos.raise_for_status()
+                dados_pos = r_pos.json()
+
+                for v in dados_pos.get("vs", []):
+                    vehicles.append({
+                        "linha": linha_filtro,
+                        "sentido": sl,
+                        "p": v.get("p"),
+                        "py": v.get("py"),
+                        "px": v.get("px"),
+                        "ta": v.get("ta"),
+                        "destino": destino or ""
+                    })
+
+        CACHE_GPS[chave_cache] = (vehicles, agora)
+        return jsonify({"vehicles": vehicles})
+
+    except Exception:
+        return jsonify({"error": "Serviço temporariamente indisponível."}), 502
+
+
+@app.route("/api/itinerario/<string:codigo_linha>", methods=["GET"])
 @limiter.limit("20 per minute")
 def api_itinerario(codigo_linha):
     codigo_linha = codigo_linha.strip().upper()
@@ -164,17 +305,18 @@ def api_itinerario(codigo_linha):
         "mensagem": "Itinerário detalhado em estruturação."
     })
 
+
 # ==========================================
-# CHATBOT INTELIGENTE COM ACESSO DINÂMICO
+# CHATBOT INTELIGENTE COM ATALHO DE ITINERÁRIO
 # ==========================================
-@app.route('/api/chat', methods=['POST'])
+@app.route("/api/chat", methods=["POST"])
 @limiter.limit("10 per minute")
 def api_chat():
     data = request.get_json()
     if not data or 'mensagem' not in data:
         return jsonify({"resposta": "Requisição inválida."}), 400
 
-    mensagem_usuario = data.get('mensagem', '').strip()
+    mensagem_usuario = data.get("mensagem", "").strip()
     
     if len(mensagem_usuario) > 500:
         return jsonify({"resposta": "A mensagem é muito longa. Por favor, envie um texto mais curto."}), 400
@@ -186,13 +328,10 @@ def api_chat():
     msg_lower = mensagem_usuario.lower()
     resposta_ia = ""
 
-    # 1. Pergunta sobre terminais em geral
     if "terminal" in msg_lower and ("quais" in msg_lower or "lista" in msg_lower or "tem" in msg_lower):
         nomes = [t.get("nome", "Terminal") for t in terminais if isinstance(t, dict)]
         resposta_ia = f"Temos vários terminais cadastrados, entre eles: <strong>{', '.join(nomes[:6])}</strong>... Selecione um terminal na aba 'Terminais' para ver todas as linhas!"
-    
     else:
-        # 2. Busca rigorosa por código de linha exato (ex: 3766-10, 5106-21)
         linha_encontrada = None
         terminal_associado = ""
 
@@ -213,13 +352,12 @@ def api_chat():
         if linha_encontrada:
             cod = linha_encontrada.get('code') or linha_encontrada.get('codigo')
             rota = linha_encontrada.get('route') or linha_encontrada.get('rota')
-            # Detalhe dinâmico adicionado apontando para o itinerário da linha
+            # Atalho dinâmico para o itinerário conforme solicitado
             resposta_ia = (
                 f"A linha <strong>{cod}</strong> ({rota}) opera no <strong>{terminal_associado}</strong>. "
                 f"💡 <em>Você pode consultar o itinerário completo rua a rua (Ida e Volta) desta linha selecionando o terminal correspondente na aba 'Terminais' e clicando no botão 'Itinerário'.</em>"
             )
         else:
-            # 3. Busca por nome de terminal específico
             terminal_encontrado = None
             for t in terminais:
                 if isinstance(t, dict) and t.get("nome", "").lower() in msg_lower:
@@ -232,54 +370,11 @@ def api_chat():
                 total_linhas = len(terminal_encontrado.get("linhas", []) or terminal_encontrado.get("lines", []))
                 resposta_ia = f"O <strong>{nome}</strong> ({regiao}) possui {total_linhas} linhas cadastradas. Você pode explorá-las na aba 'Terminais'."
             else:
-                resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 3766-10) ou o nome de um terminal!"
+                resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 4010-10) ou o nome de um terminal!"
 
     return jsonify({"resposta": resposta_ia})
 
-import random
-from datetime import datetime
 
-@app.route('/api/tempo-real/<string:codigo_linha>', methods=['GET'])
-@limiter.limit("15 per minute")
-def api_tempo_real(codigo_linha):
-    codigo_linha = codigo_linha.strip().upper()
-    if not all(c.isalnum() or c == '-' for c in codigo_linha) or len(codigo_linha) > 15:
-        return jsonify({"erro": "Código de linha inválido."}), 400
-
-    # Coordenadas base de exemplo em São Paulo (Itaquera / Centro)
-    # Se quiser personalizar, gera alguns ônibus ao redor de um ponto central
-    lat_base = -23.5431  # Ex: Região de Itaquera / Zona Leste
-    lon_base = -46.4475
-
-    veiculos_simulados = []
-    # Gera de 3 a 5 ônibus simulados para a linha
-    total_carros = random.randint(3, 5)
-    
-    for i in range(1, total_carros + 1):
-        # Pequena variação aleatória para os ônibus se espalharem no mapa
-        lat_var = lat_base + random.uniform(-0.015, 0.015)
-        lon_var = lon_base + random.uniform(-0.015, 0.015)
-        
-        prefixo = f"{random.randint(10000, 49999)}"
-        sentido = "Ida (Terminal -> Principal)" if i % 2 != 0 else "Volta (Principal -> Terminal)"
-        
-        veiculos_simulados.append({
-            "prefixo": prefixo,
-            "latitude": lat_var,
-            "longitude": lon_var,
-            "sentido": sentido
-        })
-
-    hora_atual = datetime.now().strftime("%H:%M:%S")
-
-    return jsonify({
-        "linha": codigo_linha,
-        "total_onibus": len(veiculos_simulados),
-        "veiculos": veiculos_simulados,
-        "hora_sptrans": hora_atual,
-        "mensagem": "Simulação de GPS ativa para testes na web."
-    })
-
-if __name__ == '__main__':
-    port = int(os.environ.get("PORT", 5000))
-    app.run(debug=True, host='0.0.0.0', port=port)
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host="0.0.0.0", port=port, debug=False)
