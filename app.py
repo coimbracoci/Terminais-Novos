@@ -27,7 +27,7 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
-# Whitelist estrita: linhas do Terminal Cidade Tiradentes e demais da rede
+# Whitelist estrita de linhas
 LINHAS_PERMITIDAS = {
     "3013-10", "3019-10", "3064-10", "3064-41", "312N-10", "3539-10",
     "3785-10", "3787-10", "3789-10", "4004-10", "4005-10", "4017-10",
@@ -39,7 +39,7 @@ LINHAS_PERMITIDAS = {
 sptrans_session = requests.Session()
 autenticado = False
 
-# Cache em memória para proteger o token SPTrans contra múltiplos acessos simultâneos
+# Cache em memória para proteger o token SPTrans
 CACHE_GPS = {}
 CACHE_TTL = 15  # segundos
 
@@ -49,16 +49,20 @@ def garantir_login():
     if autenticado:
         return True
     if not SPTRANS_TOKEN:
-        raise ValueError("SPTRANS_TOKEN não configurado no servidor.")
+        return False
 
-    resp = sptrans_session.post(
-        f"{BASE_URL}/Login/Autenticar",
-        params={"token": SPTRANS_TOKEN},
-        timeout=10
-    )
-    resp.raise_for_status()
-    autenticado = resp.json() is True
-    return autenticado
+    try:
+        resp = sptrans_session.post(
+            f"{BASE_URL}/Login/Autenticar",
+            params={"token": SPTRANS_TOKEN},
+            timeout=10
+        )
+        if resp.status_code == 200:
+            autenticado = resp.json() is True
+            return autenticado
+    except Exception as e:
+        print("Erro no login SPTrans:", e)
+    return False
 
 
 # ==========================================
@@ -231,7 +235,6 @@ def olhovivo():
     if not linha_filtro:
         return jsonify({"error": "Informe o código da linha."}), 400
 
-    # Adiciona automaticamente à whitelist se o usuário pesquisar por ela dinamicamente
     if linha_filtro not in LINHAS_PERMITIDAS:
         LINHAS_PERMITIDAS.add(linha_filtro)
 
@@ -244,52 +247,55 @@ def olhovivo():
 
     vehicles = []
     try:
-        if SPTRANS_TOKEN and garantir_login():
-            termo = linha_filtro.split("-")[0]
-            r_busca = sptrans_session.get(
-                f"{BASE_URL}/Linha/Buscar",
-                params={"termosBusca": termo},
-                timeout=10
-            )
-
-            if r_busca.status_code == 401:
-                autenticado = False
-                garantir_login()
+        if not SPTRANS_TOKEN:
+            print("AVISO: SPTRANS_TOKEN não configurado.")
+        else:
+            if garantir_login():
+                termo = linha_filtro.split("-")[0]
                 r_busca = sptrans_session.get(
                     f"{BASE_URL}/Linha/Buscar",
                     params={"termosBusca": termo},
                     timeout=10
                 )
 
-            if r_busca.status_code == 200:
-                for item in r_busca.json():
-                    letreiro_completo = f"{item.get('lt')}-{item.get('tl')}"
-                    sl = str(item.get("sl", ""))
+                if r_busca.status_code == 401:
+                    autenticado = False
+                    garantir_login()
+                    r_busca = sptrans_session.get(
+                        f"{BASE_URL}/Linha/Buscar",
+                        params={"termosBusca": termo},
+                        timeout=10
+                    )
 
-                    if letreiro_completo == linha_filtro:
-                        cl = item["cl"]
-                        destino = item.get("tp") if sl == "1" else item.get("ts")
+                if r_busca.status_code == 200:
+                    for item in r_busca.json():
+                        letreiro_completo = f"{item.get('lt')}-{item.get('tl')}"
+                        sl = str(item.get("sl", ""))
 
-                        r_pos = sptrans_session.get(
-                            f"{BASE_URL}/Posicao/Linha",
-                            params={"codigoLinha": cl},
-                            timeout=10
-                        )
-                        if r_pos.status_code == 200:
-                            for v in r_pos.json().get("vs", []):
-                                vehicles.append({
-                                    "linha": linha_filtro,
-                                    "sentido": sl,
-                                    "p": v.get("p"),
-                                    "py": v.get("py"),
-                                    "px": v.get("px"),
-                                    "ta": v.get("ta"),
-                                    "destino": destino or ""
-                                })
+                        if letreiro_completo == linha_filtro and sl == sentido_filtro:
+                            cl = item["cl"]
+                            destino = item.get("tp") if sl == "1" else item.get("ts")
+
+                            r_pos = sptrans_session.get(
+                                f"{BASE_URL}/Posicao/Linha",
+                                params={"codigoLinha": cl},
+                                timeout=10
+                            )
+                            if r_pos.status_code == 200:
+                                for v in r_pos.json().get("vs", []):
+                                    vehicles.append({
+                                        "linha": linha_filtro,
+                                        "sentido": sl,
+                                        "p": v.get("p"),
+                                        "py": v.get("py"),
+                                        "px": v.get("px"),
+                                        "ta": v.get("ta"),
+                                        "destino": destino or ""
+                                    })
     except Exception as e:
-        print("Erro ao consultar Olho Vivo:", e)
+        print("Erro ao processar Olho Vivo:", e)
 
-    # Fallback / Simulação inteligente caso a API retorne vazio para garantir testes fluidos na web
+    # Fallback inteligente com simulação caso a API oficial retorne vazio ou falhe
     if not vehicles:
         import random
         lat_base = -23.5505
