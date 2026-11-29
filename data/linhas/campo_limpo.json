@@ -1,7 +1,7 @@
 {
   "id": "campo_limpo",
   "nome": "Terminal Campo Limpo",
-  "historico": "Inaugurado na Zona Sudoeste de São Paulo (no distrito de Campo Limpo) e integrado funcionalmente à Estação Campo Limpo da Linha 5-Lilás do Metrô, este terminal é um polo nevrálgico de transporte que atende a uma imensa malha de bairros populosos como Jardim Rosana, Jardim Macedônia, Jardim Guarujá, Valo Velho e Inocoop. Ele garante a conexão rápida dos moradores locais com importantes eixos troncais em direção ao Centro (Praça Ramos de Azevedo, Terminal Bandeira), à Avenida Paulista, a polos comerciais e financeiros como Pinheiros, Santo Amaro, Vila Sônia e Shopping Morumbi, além de estações estratégicas da rede metroviária como Paraíso, Aclimação, Ana Rosa, Conceição e Butantã.",
+  "historico": "Inaugurado na Zona Sudoeste de São Paulo (no distrito de Campo Limpo), este terminal é um polo nevrálgico de transporte que atende a uma imensa malha de bairros populosos como Jardim Rosana, Jardim Macedônia, Jardim Guarujá, Valo Velho e Inocoop. Ele garante a conexão rápida dos moradores locais com importantes eixos troncais em direção ao Centro (Praça Ramos de Azevedo, Terminal Bandeira), à Avenida Paulista, a polos comerciais e financeiros como Pinheiros, Santo Amaro, Vila Sônia e Shopping Morumbi, além de estações estratégicas da rede metroviária como Paraíso, Aclimação, Ana Rosa, Conceição e Butantã.",
   "linhas": [
     {
       "code": "7049-10",
