@@ -21,7 +21,6 @@ limiter = Limiter(
 # ==========================================
 def carregar_terminais_json():
     terminais = []
-    # Procura na pasta de linhas ou na raiz
     pastas_para_buscar = [
         os.path.join('data', 'linhas'),
         'data',
@@ -39,7 +38,6 @@ def carregar_terminais_json():
     if not diretorio_alvo:
         return []
 
-    # Lê cada arquivo JSON individualmente e adiciona à lista
     for arquivo in os.listdir(diretorio_alvo):
         if arquivo.endswith('.json'):
             caminho_completo = os.path.join(diretorio_alvo, arquivo)
@@ -56,7 +54,7 @@ def carregar_terminais_json():
     return terminais
 
 # ==========================================
-# HEADERS DE SEGURANÇA HTTP (ANTI-BOT / MISC)
+# HEADERS DE SEGURANÇA HTTP (ANTI-BOT)
 # ==========================================
 @app.after_request
 def adicionar_cabecalhos_seguranca(response):
@@ -82,7 +80,14 @@ def api_terminais():
         if isinstance(t, dict):
             t_id = t.get("id") or t.get("codigo") or t.get("terminal_id")
             t_nome = t.get("nome") or t.get("name") or "Terminal"
-            t_regiao = t.get("regiao") or t.get("zona") or ""
+            
+            # Busca segura considerando variações de acentuação e maiúsculas
+            t_regiao = (
+                t.get("regiao") or t.get("região") 
+                or t.get("Regiao") or t.get("Região") 
+                or t.get("zona") or t.get("Zona") or ""
+            )
+
             if t_id is not None:
                 lista_resumida.append({"id": t_id, "nome": t_nome, "regiao": t_regiao})
     return jsonify(lista_resumida)
@@ -106,6 +111,12 @@ def api_detalhe_terminal(terminal_id):
                     or "Informações do terminal."
                 )
 
+                t_regiao = (
+                    t.get("regiao") or t.get("região") 
+                    or t.get("Regiao") or t.get("Região") 
+                    or t.get("zona") or t.get("Zona") or ""
+                )
+
                 linhas_brutas = t.get("linhas") or t.get("lines") or []
                 linhas_formatadas = []
 
@@ -123,7 +134,7 @@ def api_detalhe_terminal(terminal_id):
                 return jsonify({
                     "id": t_id,
                     "nome": t.get("nome") or t.get("name") or "Terminal",
-                    "regiao": t.get("regiao") or t.get("zona") or "",
+                    "regiao": t_regiao,
                     "historico": historico,
                     "linhas": linhas_formatadas
                 })
