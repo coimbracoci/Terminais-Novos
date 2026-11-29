@@ -236,6 +236,50 @@ def api_chat():
 
     return jsonify({"resposta": resposta_ia})
 
+import random
+from datetime import datetime
+
+@app.route('/api/tempo-real/<string:codigo_linha>', methods=['GET'])
+@limiter.limit("15 per minute")
+def api_tempo_real(codigo_linha):
+    codigo_linha = codigo_linha.strip().upper()
+    if not all(c.isalnum() or c == '-' for c in codigo_linha) or len(codigo_linha) > 15:
+        return jsonify({"erro": "Código de linha inválido."}), 400
+
+    # Coordenadas base de exemplo em São Paulo (Itaquera / Centro)
+    # Se quiser personalizar, gera alguns ônibus ao redor de um ponto central
+    lat_base = -23.5431  # Ex: Região de Itaquera / Zona Leste
+    lon_base = -46.4475
+
+    veiculos_simulados = []
+    # Gera de 3 a 5 ônibus simulados para a linha
+    total_carros = random.randint(3, 5)
+    
+    for i in range(1, total_carros + 1):
+        # Pequena variação aleatória para os ônibus se espalharem no mapa
+        lat_var = lat_base + random.uniform(-0.015, 0.015)
+        lon_var = lon_base + random.uniform(-0.015, 0.015)
+        
+        prefixo = f"{random.randint(10000, 49999)}"
+        sentido = "Ida (Terminal -> Principal)" if i % 2 != 0 else "Volta (Principal -> Terminal)"
+        
+        veiculos_simulados.append({
+            "prefixo": prefixo,
+            "latitude": lat_var,
+            "longitude": lon_var,
+            "sentido": sentido
+        })
+
+    hora_atual = datetime.now().strftime("%H:%M:%S")
+
+    return jsonify({
+        "linha": codigo_linha,
+        "total_onibus": len(veiculos_simulados),
+        "veiculos": veiculos_simulados,
+        "hora_sptrans": hora_atual,
+        "mensagem": "Simulação de GPS ativa para testes na web."
+    })
+
 if __name__ == '__main__':
     port = int(os.environ.get("PORT", 5000))
     app.run(debug=True, host='0.0.0.0', port=port)
