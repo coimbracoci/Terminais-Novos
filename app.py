@@ -9,6 +9,7 @@ app = Flask(__name__)
 # ==========================================
 # CONFIGURAÇÃO DE SEGURANÇA: RATE LIMITER
 # ==========================================
+# Controla o fluxo de requisições por IP para evitar spam de bots e scraping
 limiter = Limiter(
     key_func=get_remote_address,
     app=app,
@@ -186,30 +187,49 @@ def api_chat():
     msg_lower = mensagem_usuario.lower()
     resposta_ia = ""
 
-    # Caso o usuário pergunte sobre terminais
-    if "terminal" in msg_lower or "terminais" in msg_lower:
+    # 1. Pergunta sobre terminais em geral
+    if "terminal" in msg_lower and ("quais" in msg_lower or "lista" in msg_lower or "tem" in msg_lower):
         nomes = [t.get("nome", "Terminal") for t in terminais if isinstance(t, dict)]
-        resposta_ia = f"Temos vários terminais cadastrados na rede municipal, entre eles: <strong>{', '.join(nomes[:6])}</strong>... Selecione um terminal na aba 'Terminais' para ver todas as suas linhas!"
+        resposta_ia = f"Temos vários terminais cadastrados, entre eles: <strong>{', '.join(nomes[:6])}</strong>... Selecione um terminal na aba 'Terminais' para ver todas as linhas!"
+    
     else:
-        # Tenta procurar código de linha ou destino nos arquivos carregados
-        encontrou = False
+        # 2. Busca rigorosa por código de linha exato (ex: 3766-10, 5106-21)
+        linha_encontrada = None
+        terminal_associado = ""
+
         for t in terminais:
             if not isinstance(t, dict):
                 continue
+            nome_term = t.get("nome", "Terminal")
             for l in t.get("linhas", []) or t.get("lines", []):
-                codigo = str(l.get("code", "") or l.get("codigo", "")).lower()
-                rota = str(l.get("route", "") or l.get("rota", "")).lower()
+                codigo = str(l.get("code", "") or l.get("codigo", "")).strip()
                 
-                if codigo in msg_lower or any(p in rota for p in msg_lower.split() if len(p) > 3):
-                    nome_term = t.get("nome", "Terminal")
-                    resposta_ia = f"A linha <strong>{l.get('code') or l.get('codigo')}</strong> ({l.get('route') or l.get('rota')}) opera no <strong>{nome_term}</strong>!"
-                    encontrou = True
+                if codigo and codigo.lower() in msg_lower:
+                    linha_encontrada = l
+                    terminal_associado = nome_term
                     break
-            if encontrou:
+            if linha_encontrada:
                 break
 
-        if not encontrou:
-            resposta_ia = f"Entendi sua dúvida sobre '{mensagem_usuario}'. Posso ajudar informando sobre os terminais urbanos de São Paulo, linhas de Ida e Volta e o rastreamento Olho Vivo. Tente perguntar o nome de um terminal ou o código de uma linha!"
+        if linha_encontrada:
+            cod = linha_encontrada.get('code') or linha_encontrada.get('codigo')
+            rota = linha_encontrada.get('route') or linha_encontrada.get('rota')
+            resposta_ia = f"A linha <strong>{cod}</strong> ({rota}) opera no <strong>{terminal_associado}</strong>!"
+        else:
+            # 3. Busca por nome de terminal específico
+            terminal_encontrado = None
+            for t in terminais:
+                if isinstance(t, dict) and t.get("nome", "").lower() in msg_lower:
+                    terminal_encontrado = t
+                    break
+
+            if terminal_encontrado:
+                nome = terminal_encontrado.get("nome")
+                regiao = terminal_encontrado.get("regiao") or terminal_encontrado.get("zona") or ""
+                total_linhas = len(terminal_encontrado.get("linhas", []) or terminal_encontrado.get("lines", []))
+                resposta_ia = f"O <strong>{nome}</strong> ({regiao}) possui {total_linhas} linhas cadastradas. Você pode selecioná-lo na aba 'Terminais'."
+            else:
+                resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 3766-10) ou o nome de um terminal!"
 
     return jsonify({"resposta": resposta_ia})
 
