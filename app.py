@@ -16,24 +16,44 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
-TERMINAIS_FILE = 'terminais.json'
-
+# ==========================================
+# LEITURA AUTOMÁTICA DOS JSONs (PASTA data/linhas)
+# ==========================================
 def carregar_terminais_json():
-    if not os.path.exists(TERMINAIS_FILE):
+    terminais = []
+    # Procura na pasta de linhas ou na raiz
+    pastas_para_buscar = [
+        os.path.join('data', 'linhas'),
+        'data',
+        '.'
+    ]
+    
+    diretorio_alvo = None
+    for pasta in pastas_para_buscar:
+        if os.path.exists(pasta) and os.path.isdir(pasta):
+            arquivos_json = [f for f in os.listdir(pasta) if f.endswith('.json')]
+            if arquivos_json:
+                diretorio_alvo = pasta
+                break
+
+    if not diretorio_alvo:
         return []
-    try:
-        with open(TERMINAIS_FILE, 'r', encoding='utf-8') as f:
-            data = json.load(f)
-            # Se o JSON for um dicionário com uma chave de lista interna
-            if isinstance(data, dict):
-                for key in ["terminais", "terminals", "lista", "data"]:
-                    if key in data and isinstance(data[key], list):
-                        return data[key]
-                return list(data.values())
-            return data if isinstance(data, list) else []
-    except Exception as e:
-        print("Erro ao ler JSON:", e)
-        return []
+
+    # Lê cada arquivo JSON individualmente e adiciona à lista
+    for arquivo in os.listdir(diretorio_alvo):
+        if arquivo.endswith('.json'):
+            caminho_completo = os.path.join(diretorio_alvo, arquivo)
+            try:
+                with open(caminho_completo, 'r', encoding='utf-8') as f:
+                    dado = json.load(f)
+                    if isinstance(dado, dict):
+                        terminais.append(dado)
+                    elif isinstance(dado, list):
+                        terminais.extend(dado)
+            except Exception as e:
+                print(f"Erro ao ler {arquivo}: {e}")
+
+    return terminais
 
 # ==========================================
 # HEADERS DE SEGURANÇA HTTP (ANTI-BOT / MISC)
