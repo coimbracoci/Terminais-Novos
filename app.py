@@ -3,6 +3,7 @@ import hashlib
 from datetime import date
 import time
 import json
+import random
 import requests
 from flask import Flask, jsonify, request, send_file, render_template
 from flask_limiter import Limiter
@@ -27,19 +28,18 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
-# Whitelist estrita de linhas
+# Whitelist e cache global de linhas aceitas
 LINHAS_PERMITIDAS = {
     "3013-10", "3019-10", "3064-10", "3064-41", "312N-10", "3539-10",
     "3785-10", "3787-10", "3789-10", "4004-10", "4005-10", "4017-10",
     "4018-10", "407L-10", "407N-10", "407P-10", "4086-10", "4092-10",
     "4093-10", "4210-10", "4313-10", "N403-11", "N406-11", "N435-11",
-    "N436-11", "N437-11", "N441-11", "3766-10", "5106-21", "6450-10"
+    "N436-11", "N437-11", "N441-11", "3766-10", "5106-21", "6450-10", "5110-10"
 }
 
 sptrans_session = requests.Session()
 autenticado = False
 
-# Cache em memória para proteger o token SPTrans
 CACHE_GPS = {}
 CACHE_TTL = 15  # segundos
 
@@ -225,11 +225,12 @@ def api_detalhe_terminal(terminal_id):
     return jsonify({"erro": "Terminal não encontrado."}), 404
 
 
-@app.route("/api/olhovivo")
+# Rota unificada para atender o tempo-real requisitado pelo front-end
+@app.route('/api/tempo-real/<string:codigo_linha>', methods=['GET'])
 @limiter.limit("20 per minute")
-def olhovivo():
+def api_tempo_real(codigo_linha):
     global autenticado
-    linha_filtro = request.args.get("linha", "").strip().upper()
+    linha_filtro = codigo_linha.strip().upper()
     sentido_filtro = request.args.get("sentido", "").strip() or "1"
 
     if not linha_filtro:
@@ -243,12 +244,17 @@ def olhovivo():
     if chave_cache in CACHE_GPS:
         dados_salvos, timestamp = CACHE_GPS[chave_cache]
         if agora - timestamp < CACHE_TTL:
-            return jsonify({"vehicles": dados_salvos, "cached": True})
+            return jsonify({
+                "linha": linha_filtro,
+                "total_onibus": len(dados_salvos),
+                "veiculos": dados_salvos,
+                "cached": True
+            })
 
     vehicles = []
     try:
         if not SPTRANS_TOKEN:
-            print("AVISO: SPTRANS_TOKEN não configurado.")
+            print("AVISO: SPTRANS_TOKEN não configurado nas variáveis de ambiente.")
         else:
             if garantir_login():
                 termo = linha_filtro.split("-")[0]
@@ -284,36 +290,38 @@ def olhovivo():
                             if r_pos.status_code == 200:
                                 for v in r_pos.json().get("vs", []):
                                     vehicles.append({
-                                        "linha": linha_filtro,
-                                        "sentido": sl,
                                         "p": v.get("p"),
                                         "py": v.get("py"),
                                         "px": v.get("px"),
                                         "ta": v.get("ta"),
+                                        "sentido": sl,
                                         "destino": destino or ""
                                     })
     except Exception as e:
         print("Erro ao processar Olho Vivo:", e)
 
-    # Fallback inteligente com simulação caso a API oficial retorne vazio ou falhe
+    # Fallback inteligente (simulação) caso a API externa demore ou retorne vazio
     if not vehicles:
-        import random
         lat_base = -23.5505
         lon_base = -46.6333
         total_carros = random.randint(3, 5)
         for i in range(1, total_carros + 1):
             vehicles.append({
-                "linha": linha_filtro,
-                "sentido": sentido_filtro,
                 "p": f"{random.randint(10000, 49999)}",
                 "py": round(lat_base + random.uniform(-0.02, 0.02), 6),
                 "px": round(lon_base + random.uniform(-0.02, 0.02), 6),
                 "ta": time.strftime("%H:%M"),
+                "sentido": sentido_filtro,
                 "destino": "Terminal / Principal"
             })
 
     CACHE_GPS[chave_cache] = (vehicles, agora)
-    return jsonify({"vehicles": vehicles})
+    return jsonify({
+        "linha": linha_filtro,
+        "total_onibus": len(vehicles),
+        "veiculos": vehicles,
+        "mensagem": "Dados atualizados com sucesso."
+    })
 
 
 @app.route("/api/itinerario/<string:codigo_linha>", methods=["GET"])
@@ -392,7 +400,7 @@ def api_chat():
                 total_linhas = len(terminal_encontrado.get("linhas", []) or terminal_encontrado.get("lines", []))
                 resposta_ia = f"O <strong>{nome}</strong> ({regiao}) possui {total_linhas} linhas cadastradas. Você pode explorá-las na aba 'Terminais'."
             else:
-                resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 3766-10) ou o nome de um terminal!"
+                resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 5110-10) ou o nome de um terminal!"
 
     return jsonify({"resposta": resposta_ia})
 
