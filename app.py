@@ -57,55 +57,52 @@ def garantir_login():
 
 
 # ==========================================
-# LEITURA AUTOMÁTICA DOS TERMINAIS E LINHAS (JSONs)
+# LEITURA INTELIGENTE E COMBINADA DOS JSONs
 # ==========================================
 def carregar_terminais_json():
-    terminais = []
-    pastas_para_buscar = [
-        os.path.join(BASE_DIR, 'data', 'linhas'),
-        os.path.join(BASE_DIR, 'data'),
-        BASE_DIR
-    ]
-    
-    diretorio_alvo = None
-    for pasta in pastas_para_buscar:
-        if os.path.exists(pasta) and os.path.isdir(pasta):
-            arquivos_json = [f for f in os.listdir(pasta) if f.endswith('.json')]
-            if arquivos_json:
-                diretorio_alvo = pasta
-                break
+    terminais_map = {}
 
-    if not diretorio_alvo:
-        return []
+    # 1. Lê primeiro o arquivo geral de terminais (se existir em data/terminais.json)
+    caminho_geral = os.path.join(BASE_DIR, 'data', 'terminais.json')
+    if os.path.exists(caminho_geral):
+        try:
+            with open(caminho_geral, 'r', encoding='utf-8') as f:
+                dados = json.load(f)
+                if isinstance(dados, list):
+                    for t in dados:
+                        t_id = str(t.get("id") or t.get("codigo") or t.get("terminal_id"))
+                        terminais_map[t_id] = t
+                elif isinstance(dados, dict):
+                    t_id = str(dados.get("id") or dados.get("codigo") or dados.get("terminal_id"))
+                    terminais_map[t_id] = dados
+        except Exception as e:
+            print(f"Erro ao ler terminais.json: {e}")
 
-    for arquivo in os.listdir(diretorio_alvo):
-        if arquivo.endswith('.json'):
-            caminho_completo = os.path.join(diretorio_alvo, arquivo)
-            try:
-                with open(caminho_completo, 'r', encoding='utf-8') as f:
-                    dado = json.load(f)
-                    if isinstance(dado, dict):
-                        terminais.append(dado)
-                    elif isinstance(dado, list):
-                        terminais.extend(dado)
-            except Exception as e:
-                print(f"Erro ao ler {arquivo}: {e}")
+    # 2. Varre os arquivos individuais dentro da pasta data/linhas/ e mescla com os dados gerais
+    pasta_linhas = os.path.join(BASE_DIR, 'data', 'linhas')
+    if os.path.exists(pasta_linhas) and os.path.isdir(pasta_linhas):
+        for arquivo in os.listdir(pasta_linhas):
+            if arquivo.endswith('.json'):
+                caminho_completo = os.path.join(pasta_linhas, arquivo)
+                try:
+                    with open(caminho_completo, 'r', encoding='utf-8') as f:
+                        dado = json.load(f)
+                        if isinstance(dado, dict):
+                            t_id = str(dado.get("id") or dado.get("codigo") or dado.get("terminal_id") or arquivo.replace('.json', ''))
+                            if t_id in terminais_map:
+                                # Atualiza ou complementa o dicionário existente com as linhas detalhadas
+                                terminais_map[t_id].update(dado)
+                            else:
+                                terminais_map[t_id] = dado
+                        elif isinstance(dado, list):
+                            for item in dado:
+                                if isinstance(item, dict):
+                                    t_id = str(item.get("id") or item.get("codigo") or item.get("terminal_id"))
+                                    terminais_map[t_id] = item
+                except Exception as e:
+                    print(f"Erro ao ler arquivo da pasta linhas {arquivo}: {e}")
 
-    return terminais
-
-
-def obter_linhas_permitidas_dinamicas():
-    linhas_validas = set()
-    terminais = carregar_terminais_json()
-    for t in terminais:
-        if isinstance(t, dict):
-            linhas_brutas = t.get("linhas") or t.get("lines") or []
-            for l in linhas_brutas:
-                if isinstance(l, dict):
-                    cod = l.get("code") or l.get("codigo") or l.get("numero")
-                    if cod:
-                        linhas_validas.add(str(cod).strip().upper())
-    return linhas_validas
+    return list(terminais_map.values())
 
 
 # ==========================================
@@ -202,6 +199,7 @@ def buscar_veiculos_core(linha_filtro, sentido_filtro):
     except Exception as e:
         print("Erro ao processar Olho Vivo:", e)
 
+    # Simulação automática para o mapa nunca ficar vazio se a API falhar ou não achar a linha
     if not vehicles:
         lat_base = -23.5505
         lon_base = -46.6333
@@ -413,13 +411,7 @@ def api_chat():
                 resposta_ia = f"Não encontrei nenhuma linha ou terminal correspondente a '{mensagem_usuario}'. Tente digitar o código exato de uma linha (ex: 5020-10) ou o nome de um terminal!"
 
     return jsonify({"resposta": resposta_ia})
-@app.route("/api/debug/testar-json", methods=["GET"])
-def debug_json():
-    terminais = carregar_terminais_json()
-    return jsonify({
-        "total_terminais_lidos": len(terminais),
-        "dados_brutos": terminais
-    })
+
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 8000))
