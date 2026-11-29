@@ -16,14 +16,24 @@ limiter = Limiter(
     storage_uri="memory://"
 )
 
-# Caminho do arquivo de dados corrigido (aponta para a raiz do projeto)
 TERMINAIS_FILE = 'terminais.json'
 
 def carregar_terminais_json():
     if not os.path.exists(TERMINAIS_FILE):
         return []
-    with open(TERMINAIS_FILE, 'r', encoding='utf-8') as f:
-        return json.load(f)
+    try:
+        with open(TERMINAIS_FILE, 'r', encoding='utf-8') as f:
+            data = json.load(f)
+            # Se o JSON for um dicionário com uma chave de lista interna
+            if isinstance(data, dict):
+                for key in ["terminais", "terminals", "lista", "data"]:
+                    if key in data and isinstance(data[key], list):
+                        return data[key]
+                return list(data.values())
+            return data if isinstance(data, list) else []
+    except Exception as e:
+        print("Erro ao ler JSON:", e)
+        return []
 
 # ==========================================
 # HEADERS DE SEGURANÇA HTTP (ANTI-BOT / MISC)
@@ -47,7 +57,14 @@ def index():
 @limiter.limit("30 per minute")
 def api_terminais():
     terminais = carregar_terminais_json()
-    lista_resumida = [{"id": t.get("id"), "nome": t.get("nome"), "regiao": t.get("regiao")} for t in terminais]
+    lista_resumida = []
+    for t in terminais:
+        if isinstance(t, dict):
+            t_id = t.get("id") or t.get("codigo") or t.get("terminal_id")
+            t_nome = t.get("nome") or t.get("name") or "Terminal"
+            t_regiao = t.get("regiao") or t.get("zona") or ""
+            if t_id is not None:
+                lista_resumida.append({"id": t_id, "nome": t_nome, "regiao": t_regiao})
     return jsonify(lista_resumida)
 
 @app.route('/api/terminal/<string:terminal_id>', methods=['GET'])
@@ -58,38 +75,38 @@ def api_detalhe_terminal(terminal_id):
 
     terminais = carregar_terminais_json()
     for t in terminais:
-        if str(t.get("id")) == str(terminal_id):
-            # Normaliza o histórico aceitando diferentes variações de chaves
-            historico = (
-                t.get("historico") 
-                or t.get("historia") 
-                or t.get("descricao") 
-                or t.get("sobre") 
-                or ""
-            )
+        if isinstance(t, dict):
+            t_id = str(t.get("id") or t.get("codigo") or t.get("terminal_id"))
+            if t_id == str(terminal_id):
+                historico = (
+                    t.get("historico") 
+                    or t.get("historia") 
+                    or t.get("descricao") 
+                    or t.get("sobre") 
+                    or "Informações do terminal."
+                )
 
-            # Normaliza a lista de linhas
-            linhas_brutas = t.get("linhas") or t.get("lines") or []
-            linhas_formatadas = []
+                linhas_brutas = t.get("linhas") or t.get("lines") or []
+                linhas_formatadas = []
 
-            for l in linhas_brutas:
-                if isinstance(l, dict):
-                    codigo = l.get("code") or l.get("codigo") or l.get("numero") or ""
-                    rota = l.get("route") or l.get("rota") or l.get("nome") or l.get("destino") or ""
-                    destaque = l.get("highlight") or l.get("destaque") or False
-                    linhas_formatadas.append({
-                        "code": codigo,
-                        "route": rota,
-                        "highlight": destaque
-                    })
+                for l in linhas_brutas:
+                    if isinstance(l, dict):
+                        codigo = l.get("code") or l.get("codigo") or l.get("numero") or ""
+                        rota = l.get("route") or l.get("rota") or l.get("nome") or l.get("destino") or ""
+                        destaque = l.get("highlight") or l.get("destaque") or False
+                        linhas_formatadas.append({
+                            "code": codigo,
+                            "route": rota,
+                            "highlight": destaque
+                        })
 
-            return jsonify({
-                "id": t.get("id"),
-                "nome": t.get("nome"),
-                "regiao": t.get("regiao"),
-                "historico": historico,
-                "linhas": linhas_formatadas
-            })
+                return jsonify({
+                    "id": t_id,
+                    "nome": t.get("nome") or t.get("name") or "Terminal",
+                    "regiao": t.get("regiao") or t.get("zona") or "",
+                    "historico": historico,
+                    "linhas": linhas_formatadas
+                })
 
     return jsonify({"erro": "Terminal não encontrado."}), 404
 
