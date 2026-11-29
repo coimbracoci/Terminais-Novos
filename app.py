@@ -5,7 +5,7 @@ import time
 import json
 import random
 import requests
-from flask import Flask, jsonify, request, send_file, render_template
+from flask import Flask, jsonify, request, render_template
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 from dotenv import load_dotenv
@@ -94,7 +94,6 @@ def carregar_terminais_json():
     return terminais
 
 
-# Extrai dinamicamente todas as linhas cadastradas nos JSONs (usando "code" ou "codigo")
 def obter_linhas_permitidas_dinamicas():
     linhas_validas = set()
     terminais = carregar_terminais_json()
@@ -150,12 +149,6 @@ def buscar_veiculos_core(linha_filtro, sentido_filtro):
     linha_filtro = linha_filtro.strip().upper()
     sentido_filtro = str(sentido_filtro).strip() or "1"
 
-    # Libera automaticamente se a linha existir nos JSONs ou se for digitada pelo usuário
-    linhas_dinamicas = obter_linhas_permitidas_dinamicas()
-    if linhas_dinamicas and linha_filtro not in linhas_dinamicas:
-        # Se não estiver nos JSONs, aceita mesmo assim para fins de teste no mapa
-        pass
-
     chave_cache = f"{linha_filtro}:{sentido_filtro}"
     agora = time.time()
     if chave_cache in CACHE_GPS:
@@ -209,7 +202,6 @@ def buscar_veiculos_core(linha_filtro, sentido_filtro):
     except Exception as e:
         print("Erro ao processar Olho Vivo:", e)
 
-    # Fallback / Simulação inteligente caso a API externa retorne vazio ou falhe
     if not vehicles:
         lat_base = -23.5505
         lon_base = -46.6333
@@ -245,7 +237,7 @@ def visitas():
 @app.route("/")
 def index():
     registrar_visita(request)
-    return send_file(os.path.join(BASE_DIR, "index.html"))
+    return render_template("index.html")
 
 
 @app.route("/api/terminais", methods=["GET"])
