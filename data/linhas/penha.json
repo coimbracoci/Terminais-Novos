@@ -1,0 +1,57 @@
+{
+  "id": "terminal_penha",
+  "nome": "Terminal Penha",
+  "historico": "Situado na tradicional região da Penha, na Zona Leste de São Paulo, o Terminal Penha é um dos eixos mais importantes de integração de transporte da Zona Leste com a Zona Norte e o Centro. Ele conecta bairros como Jardim das Oliveiras, Vila Cisper e Ermelino Matarazzo a linhas troncais de alta demanda e estações estratégicas como o Metrô Santana, o Metrô Penha e o Parque Dom Pedro II.",
+  "linhas": [
+    {
+      "code": "2076-10",
+      "route": "JD. DAS OLIVEIRAS / TERM. PENHA",
+      "highlight": false
+    },
+    {
+      "code": "271A-10",
+      "route": "TERM. PENHA / METRÔ SANTANA",
+      "highlight": true
+    },
+    {
+      "code": "342M-10",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": true
+    },
+    {
+      "code": "390E-10",
+      "route": "TERM. PENHA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "403A-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / TERM. PENHA",
+      "highlight": false
+    },
+    {
+      "code": "N301-11",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N335-11",
+      "route": "TERM. PENHA / ERMELINO MATARAZZO",
+      "highlight": false
+    },
+    {
+      "code": "N342-11",
+      "route": "TERM. PENHA / JD. DANFER",
+      "highlight": false
+    },
+    {
+      "code": "N344-11",
+      "route": "TERM. PENHA / VL. CISPER",
+      "highlight": false
+    },
+    {
+      "code": "N404-11",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": false
+    }
+  ]
+}

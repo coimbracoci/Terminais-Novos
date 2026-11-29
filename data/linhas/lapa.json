@@ -1,0 +1,197 @@
+{
+  "id": "lapa",
+  "nome": "Terminal Lapa",
+  "historico": "Localizado na Zona Oeste de São Paulo, no tradicional distrito da Lapa e estrategicamente posicionado próximo às estações Lapa das linhas 7-Rubi e 8-Diamante da CPTM, o Terminal Lapa é o principal eixo de integração inter-regional entre as zonas Oeste e Noroeste da capital. Ele articula uma vasta rede de linhas vindas de Pirituba, Brasilândia, Taipas, Jaraguá e Vila Piauí com corredores troncais de alta capacidade em direção ao Centro (Praça Ramos de Azevedo e Parque Dom Pedro II), à Avenida Paulista, Itaim Bibi, Pinheiros e a estações fundamentais do Metrô, como Santa Cruz, Vila Mariana e Barra Funda.",
+  "linhas": [
+    {
+      "code": "119L-10",
+      "route": "VL. SULINA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "7725-10",
+      "route": "RIO PEQUENO / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8000-1",
+      "route": "TERM. LAPA / PÇA. RAMOS DE AZEVEDO",
+      "highlight": false
+    },
+    {
+      "code": "8000-10",
+      "route": "TERM. LAPA / PÇA. RAMOS DE AZEVEDO",
+      "highlight": true
+    },
+    {
+      "code": "8001-10",
+      "route": "VL. PIAUÍ / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8002-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8003-10",
+      "route": "REMÉDIOS / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8003-21",
+      "route": "TERM. LAPA / REMÉDIOS",
+      "highlight": false
+    },
+    {
+      "code": "8004-10",
+      "route": "HAB. TURÍSTICA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8040-10",
+      "route": "SOL NASCENTE / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8060-10",
+      "route": "VL. PIAUÍ / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8100-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8200-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8300-1",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8300-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "847J-21",
+      "route": "TERM. LAPA / CITY JARAGUA",
+      "highlight": false
+    },
+    {
+      "code": "8542-21",
+      "route": "BRASILÂNDIA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8548-10",
+      "route": "PARADA DE TAIPAS / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8686-21",
+      "route": "TERM. LAPA / MANGALOT",
+      "highlight": false
+    },
+    {
+      "code": "875C-1",
+      "route": "TERM. LAPA / METRÔ STA. CRUZ",
+      "highlight": false
+    },
+    {
+      "code": "875C-10",
+      "route": "TERM. LAPA / METRÔ STA. CRUZ",
+      "highlight": true
+    },
+    {
+      "code": "875H-10",
+      "route": "TERM. LAPA / METRÔ VL. MARIANA",
+      "highlight": true
+    },
+    {
+      "code": "9012-10",
+      "route": "ITABERABA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "9014-10",
+      "route": "MORRO GRANDE / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "9014-42",
+      "route": "JD. IRACEMA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "9050-10",
+      "route": "TERM. LAPA / ITAIM BIBI",
+      "highlight": true
+    },
+    {
+      "code": "938C-21",
+      "route": "COHAB TAIPAS / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "948A-10",
+      "route": "VL. ZATT / METRÔ BARRA FUNDA",
+      "highlight": false
+    },
+    {
+      "code": "N101-11",
+      "route": "TERM. LAPA / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N102-11",
+      "route": "TERM. LAPA / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N103-11",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N104-11",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N105-11",
+      "route": "TERM. CACHOEIRINHA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N131-11",
+      "route": "TERM. LAPA / VL. PIAUÍ",
+      "highlight": false
+    },
+    {
+      "code": "N136-11",
+      "route": "TERM. LAPA / MORRO DOCE",
+      "highlight": false
+    },
+    {
+      "code": "N831-11",
+      "route": "TERM. LAPA / PQ. DA LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N832-11",
+      "route": "TERM. LAPA / PQ. CONTINENTAL",
+      "highlight": false
+    },
+    {
+      "code": "N834-11",
+      "route": "TERM. LAPA / TERM. PINHEIROS",
+      "highlight": false
+    }
+  ]
+}

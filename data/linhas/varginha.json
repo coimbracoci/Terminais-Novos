@@ -1,0 +1,127 @@
+{
+  "id": "varginha",
+  "nome": "Terminal Varginha (Antigo)",
+  "historico": "Inaugurado em 1995 no extremo sul da capital paulista (distrito do Grajaú), o tradicional Terminal Varginha consolidou-se historicamente como o grande elo de ligação entre os bairros mais distantes do extremo sul — incluindo Marsilac, Embura, Balneário São José e Jardim Santa Fé — e os principais eixos de transporte da Zona Sul e do Centro, como Santo Amaro, Jabaquara, Itaim Bibi, Terminal Bandeira e Largo São Francisco, operando de forma complementar à nova estrutura integrada à estação ferroviária.",
+  "linhas": [
+    {
+      "code": "5370-10",
+      "route": "TERM. VARGINHA / LGO. SÃO FRANCISCO",
+      "highlight": true
+    },
+    {
+      "code": "5370-21",
+      "route": "TERM. VARGINHA / PQ. IBIRAPUERA",
+      "highlight": false
+    },
+    {
+      "code": "6003-10",
+      "route": "TERM. GRAJAÚ / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6003-21",
+      "route": "TERM. VARGINHA / EST. MENDES/VL. NATAL",
+      "highlight": false
+    },
+    {
+      "code": "6021-10",
+      "route": "TERM. VARGINHA / JD. NOVA ERA",
+      "highlight": false
+    },
+    {
+      "code": "6072-10",
+      "route": "JD. SÃO NICOLAU / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6072-21",
+      "route": "JD. IPORÃ / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6072-23",
+      "route": "TERM. VARGINHA / BALN. SÃO JOSÉ",
+      "highlight": false
+    },
+    {
+      "code": "6073-10",
+      "route": "JD. STA. TEREZINHA / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6075-10",
+      "route": "JD. REC. CAMPO BELO / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6082-10",
+      "route": "CONEXÃO TERMINAIS / CONEXÃO TERMINAIS",
+      "highlight": false
+    },
+    {
+      "code": "6913-10",
+      "route": "TERM. VARGINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6913-21",
+      "route": "TERM. VARGINHA / ITAIM BIBI",
+      "highlight": false
+    },
+    {
+      "code": "695X-10",
+      "route": "TERM. VARGINHA / METRÔ JABAQUARA",
+      "highlight": true
+    },
+    {
+      "code": "695X-22",
+      "route": "TERM. VARGINHA / SHOP. INTERLAGOS",
+      "highlight": false
+    },
+    {
+      "code": "6960-10",
+      "route": "TERM. VARGINHA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6L01-10",
+      "route": "MARSILAC / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6L01-22",
+      "route": "VL. PROGRESSO / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6L01-23",
+      "route": "EMBURA / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6L07-10",
+      "route": "JD. STA. FÉ / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6L10-10",
+      "route": "TERM. VARGINHA / PQ. FLORESTAL",
+      "highlight": false
+    },
+    {
+      "code": "6L10-41",
+      "route": "MESSIÂNICA / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "N636-11",
+      "route": "TERM. GRAJAÚ / JD. NORONHA",
+      "highlight": false
+    },
+    {
+      "code": "N639-11",
+      "route": "TERM. GRAJAÚ / VARGEM GRANDE",
+      "highlight": false
+    }
+  ]
+}

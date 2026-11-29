@@ -1,0 +1,157 @@
+{
+  "id": "sao_mateus",
+  "nome": "Terminal Metropolitano São Mateus",
+  "historico": "Inaugurado originalmente em 1988 como parte do Corredor Metropolitano ABD, o Terminal Metropolitano São Mateus é um dos maiores e mais estratégicos entroncamentos de transporte da Zona Leste de São Paulo. Ele integra dezenas de linhas municipais da SPTrans, a Linha 15-Prata do Metrô (Monotrilho) e o corredor intermunicipal da EMTU rumo ao ABC Paulista, conectando bairros como Parque São Rafael, Jardim Iguatemi, Fazenda da Juta e Guaianases a eixos centrais como o Parque Dom Pedro II e o Terminal Mercado.",
+  "linhas": [
+    {
+      "code": "2290-10",
+      "route": "TERM. SÃO MATEUS / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "253F-10",
+      "route": "TERM. A. E. CARVALHO / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "3054-10",
+      "route": "JD. PALANQUE / HOSP. SAPOPEMBA",
+      "highlight": false
+    },
+    {
+      "code": "3063-1",
+      "route": "GUAIANASES / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "3063-10",
+      "route": "GUAIANASES / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "3063-41",
+      "route": "GUAIANASES / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "3069-10",
+      "route": "JD. RECANTO VERDE SOL / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "3069-21",
+      "route": "JD. ALTO ALEGRE / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "342M-10",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": true
+    },
+    {
+      "code": "352A-10",
+      "route": "JD. HELENA / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "354M-10",
+      "route": "TERM. SÃO MIGUEL / TERM. SÃO MATEUS",
+      "highlight": true
+    },
+    {
+      "code": "4011-10",
+      "route": "JD. LIMOEIRO / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4012-10",
+      "route": "JD. IGUATEMI / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4013-10",
+      "route": "JD. STO. ANDRÉ / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4015-10",
+      "route": "PQ. SÃO RAFAEL / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4016-10",
+      "route": "PQ. SÃO RAFAEL / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4018-10",
+      "route": "METALÚRGICOS / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "4030-10",
+      "route": "FAZENDA DA JUTA / SHOP. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "4056-10",
+      "route": "PQ. BOA ESPERANÇA / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "407F-10",
+      "route": "TERM. SÃO MATEUS / METRÔ BELÉM",
+      "highlight": true
+    },
+    {
+      "code": "407K-10",
+      "route": "TERM. SÃO MATEUS / METRÔ CARRÃO",
+      "highlight": true
+    },
+    {
+      "code": "4311-10",
+      "route": "TERM. SÃO MATEUS / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "4735-10",
+      "route": "SÃO MATEUS / JD. VERA CRUZ",
+      "highlight": false
+    },
+    {
+      "code": "5110-10",
+      "route": "TERM. SÃO MATEUS / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "N404-11",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": false
+    },
+    {
+      "code": "N406-11",
+      "route": "TERM. CID. TIRADENTES / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "N431-11",
+      "route": "TERM. SÃO MATEUS / JD. LIMOEIRO",
+      "highlight": false
+    },
+    {
+      "code": "N432-11",
+      "route": "TERM. SÃO MATEUS / JD. STO. ANDRÉ",
+      "highlight": false
+    },
+    {
+      "code": "N501-11",
+      "route": "TERM. SÃO MATEUS / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N503-11",
+      "route": "TERM. SÃO MATEUS / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    }
+  ]
+}

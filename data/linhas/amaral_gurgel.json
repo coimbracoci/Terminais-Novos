@@ -1,0 +1,42 @@
+{
+  "id": "amaral_gurgel",
+  "nome": "Terminal Amaral Gurgel",
+  "historico": "Localizado na região central de São Paulo (no distrito de Santa Cecília / Vila Buarque), sob o Elevado Presidente João Goulart (Minhocão) e integrado diretamente à Estação Santa Cecília da Linha 3-Vermelha do Metrô, o Terminal Amaral Gurgel é um importante ponto de articulação entre o Centro e diversas zonas da capital. Ele conecta eixos vindos das zonas Norte, Sul e Oeste — como Jardim Pery Alto, Vila Sabrina, Jardim da Saúde, Santo Amaro, Perdizes e o Aeroporto de Congonhas — facilitando a transferência rápida com a malha metroviária e com outras linhas estruturais.",
+  "linhas": [
+    {
+      "code": "118C-10",
+      "route": "JD. PERY ALTO / TERM. AMARAL GURGEL",
+      "highlight": true
+    },
+    {
+      "code": "1732-10",
+      "route": "VL. SABRINA / TERM. AMARAL GURGEL",
+      "highlight": true
+    },
+    {
+      "code": "475M-10",
+      "route": "JD. DA SAÚDE / TERM. AMARAL GURGEL",
+      "highlight": true
+    },
+    {
+      "code": "7550-10",
+      "route": "TERM. STO. AMARO / METRÔ STA. CECÍLIA",
+      "highlight": true
+    },
+    {
+      "code": "875A-10",
+      "route": "AEROPORTO / PERDIZES",
+      "highlight": false
+    },
+    {
+      "code": "N106-11",
+      "route": "TERM. PQ. D. PEDRO II / METRÔ BARRA FUNDA",
+      "highlight": false
+    },
+    {
+      "code": "N841-11",
+      "route": "TERM. VL. MARIANA / STA. CECÍLIA",
+      "highlight": false
+    }
+  ]
+}

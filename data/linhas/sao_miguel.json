@@ -1,0 +1,62 @@
+{
+  "id": "terminal_sao_miguel",
+  "nome": "Terminal São Miguel",
+  "historico": "Localizado no tradicional distrito de São Miguel Paulista, na Zona Leste de São Paulo, o Terminal São Miguel é um polo vital de integração de transporte para a região extremo-leste da capital. Ele conecta bairros densamente populosos e distritos vizinhos — como Itaim Paulista, Guaianases, Cidade Kemel e São Mateus — a eixos troncais de alta capacidade com destino ao centro da cidade, como o Terminal Parque Dom Pedro II, além de prover importantes ligações noturnas e conexões com estações da CPTM e do Metrô.",
+  "linhas": [
+    {
+      "code": "2058-10",
+      "route": "TERM. SÃO MIGUEL / CPTM GUAIANASES",
+      "highlight": false
+    },
+    {
+      "code": "3001-10",
+      "route": "ITAIM PAULISTA / TERM. SÃO MIGUEL",
+      "highlight": false
+    },
+    {
+      "code": "3301-10",
+      "route": "TERM. SÃO MIGUEL / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "354M-10",
+      "route": "TERM. SÃO MIGUEL / TERM. SÃO MATEUS",
+      "highlight": true
+    },
+    {
+      "code": "N304-11",
+      "route": "TERM. SÃO MIGUEL / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "N305-11",
+      "route": "TERM. SÃO MIGUEL / CPTM GUAIANASES",
+      "highlight": false
+    },
+    {
+      "code": "N306-11",
+      "route": "TERM. SÃO MIGUEL / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N333-11",
+      "route": "TERM. SÃO MIGUEL / CID. KEMEL",
+      "highlight": false
+    },
+    {
+      "code": "N336-11",
+      "route": "TERM. SÃO MIGUEL / JD. CAMARGO VELHO",
+      "highlight": false
+    },
+    {
+      "code": "N337-11",
+      "route": "TERM. SÃO MIGUEL / JD. CAMARGO VELHO",
+      "highlight": false
+    },
+    {
+      "code": "N341-11",
+      "route": "TERM. SÃO MIGUEL / VL. CISPER (CPTM USP)",
+      "highlight": false
+    }
+  ]
+}

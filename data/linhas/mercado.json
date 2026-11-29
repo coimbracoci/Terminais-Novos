@@ -1,0 +1,32 @@
+{
+  "id": "mercado",
+  "nome": "Terminal Mercado",
+  "historico": "Localizado na região central de São Paulo (próximo ao tradicional Mercado Municipal), o Terminal Mercado opera como um dos pontos nevrálgicos de descarga e integração dos grandes corredores troncais do Expresso Tiradentes (Fura-Fila) e do eixo leste-sudeste. Ele recebe linhas de alta capacidade provenientes de terminais estratégicos e densamente populosos como Sacomã, Vila Prudente e São Mateus, além de conexões diretas com bairros como Jardim Planalto, garantindo a ligação rápida e exclusiva dos passageiros com o coração comercial e financeiro do centro da capital.",
+  "linhas": [
+    {
+      "code": "5105-10",
+      "route": "TERM. SACOMÃ / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5109-10",
+      "route": "TERM. VL. PRUDENTE / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5110-10",
+      "route": "TERM. SÃO MATEUS / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5110-21",
+      "route": "SÃO MATEUS / TERM. MERCADO",
+      "highlight": false
+    },
+    {
+      "code": "5110-23",
+      "route": "JD. PLANALTO / TERM. MERCADO",
+      "highlight": false
+    }
+  ]
+}

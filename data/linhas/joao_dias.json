@@ -1,0 +1,187 @@
+{
+  "id": "joao_dias",
+  "nome": "Terminal João Dias",
+  "historico": "Localizado na Zona Sul de São Paulo, na região de Santo Amaro / Vila Andrade e integrado diretamente à Estação Giovanni Gronchi da Linha 5-Lilás do Metrô, o Terminal João Dias é um dos mais estratégicos complexos de transferência do eixo sudoeste da capital. Ele articula dezenas de linhas alimentadoras provenientes de bairros como Jardim Ibirapuera, Jardim Capelinha, Capão Redondo e Campo Limpo com corredores troncais de alta capacidade em direção ao Centro (Parque Dom Pedro II, Terminal Bandeira e Largo São Francisco), Pinheiros, Butantã e importantes estações das linhas 1-Azul e 2-Verde do Metrô.",
+  "linhas": [
+    {
+      "code": "5119-10",
+      "route": "TERM. CAPELINHA / LGO. SÃO FRANCISCO",
+      "highlight": true
+    },
+    {
+      "code": "5119-22",
+      "route": "TERM. JOÃO DIAS / LGO. SÃO FRANCISCO",
+      "highlight": true
+    },
+    {
+      "code": "5119-23",
+      "route": "TERM. JOÃO DIAS / INSTITUTO LUCY MONTORO",
+      "highlight": false
+    },
+    {
+      "code": "6001-10",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6041-21",
+      "route": "TERM. JOÃO DIAS / JD. MONTE AZUL",
+      "highlight": false
+    },
+    {
+      "code": "6048-10",
+      "route": "CAPÃO REDONDO / STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6291-31",
+      "route": "INOCOOP CAMPO LIMPO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6403-10",
+      "route": "TERM. JOÃO DIAS / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "6450-10",
+      "route": "TERM. CAPELINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6455-10",
+      "route": "TERM. CAPELINHA / LGO. SÃO FRANCISCO",
+      "highlight": false
+    },
+    {
+      "code": "6475-10",
+      "route": "JD. VAZ DE LIMA / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "647A-10",
+      "route": "VALO VELHO / PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "647P-10",
+      "route": "COHAB ADVENTISTA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "648P-10",
+      "route": "TERM. CAPELINHA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "675I-10",
+      "route": "TERM. JOÃO DIAS / METRÔ SÃO JUDAS",
+      "highlight": true
+    },
+    {
+      "code": "6801-10",
+      "route": "JD. IBIRAPUERA / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6801-51",
+      "route": "JD. IBIRAPUERA / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6803-10",
+      "route": "JD. CAPELINHA / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6804-10",
+      "route": "JD. INGÁ / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6805-10",
+      "route": "TERM. CAPELINHA / TERM. JOÃO DIAS",
+      "highlight": true
+    },
+    {
+      "code": "6805-31",
+      "route": "TERM. CAPELINHA / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6806-10",
+      "route": "JD. NOVO ORIENTE / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6836-10",
+      "route": "CAPÃO REDONDO / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "695T-10",
+      "route": "TERM. CAPELINHA / METRÔ VL. MARIANA",
+      "highlight": true
+    },
+    {
+      "code": "695T-51",
+      "route": "TERM. CAPELINHA / METRÔ VL. MARIANA",
+      "highlight": false
+    },
+    {
+      "code": "695V-10",
+      "route": "TERM. CAPELINHA / METRÔ ANA ROSA",
+      "highlight": true
+    },
+    {
+      "code": "7021-10",
+      "route": "JD. MARACÁ / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "807A-10",
+      "route": "TERM. CAMPO LIMPO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "857C-10",
+      "route": "TERM. CAMPO LIMPO / METRÔ CONCEIÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "N704-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N705-11",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N731-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N742-11",
+      "route": "TERM. JOÃO DIAS / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N743-11",
+      "route": "TERM. JOÃO DIAS / JD. PLANALTO",
+      "highlight": false
+    },
+    {
+      "code": "N744-11",
+      "route": "TERM. JOÃO DIAS / JD. VAZ DE LIMA",
+      "highlight": false
+    },
+    {
+      "code": "N837-11",
+      "route": "TERM. JOÃO DIAS / CDHU BUTANTÃ",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "vila_prudente",
+  "nome": "Terminal Vila Prudente",
+  "historico": "Inaugurado na Zona Leste de São Paulo e integrado de forma exemplar ao Complexo Vila Prudente (abrangendo conexões diretas com a Linha 2-Verde do Metrô, a Linha 15-Prata do Monotrilho e o Expresso Tiradentes), o Terminal Vila Prudente é um dos mais modernos e estratégicos polos de integração da capital. Ele articula uma vasta rede de linhas troncais e alimentadoras procedentes de bairros e terminais densamente populosos — como Parque Bancário, Vila Industrial, Vila Califórnia, São Mateus e Sapopemba —, garantindo transferências rápidas e de alta capacidade em direção ao Centro (Parque Dom Pedro II e Terminal Mercado), à Avenida Paulista, a polos comerciais como o Shopping Aricanduva e a eixos metroferroviários fundamentais da cidade.",
+  "linhas": [
+    {
+      "code": "3021-10",
+      "route": "PQ. BANCÁRIO / TERM. VL PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "3024-10",
+      "route": "VL. INDUSTRIAL / TERM. VL PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "3160-10",
+      "route": "TERM. VL. PRUDENTE / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "364A-10",
+      "route": "HOSP. IPIRANGA / SHOP. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "373T-10",
+      "route": "JD. ITÁPOLIS / METRÔ BRESSER",
+      "highlight": false
+    },
+    {
+      "code": "4029-10",
+      "route": "SÃO MATEUS / TERM. VL PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "407Y-10",
+      "route": "PQ. SAVOY CITY / METRÔ VL. PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "4284-10",
+      "route": "VL. CALIFÓRNIA / TERM. VL. PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "4286-10",
+      "route": "VL. INDUSTRIAL / TERM. VL PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "4288-10",
+      "route": "PQ. STA. MADALENA / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "476G-10",
+      "route": "JD. ELBA / IBIRAPUERA",
+      "highlight": false
+    },
+    {
+      "code": "476G-21",
+      "route": "JD. ELBA / IPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "476G-41",
+      "route": "VL. INDUSTRIAL / METRÔ ANA ROSA",
+      "highlight": false
+    },
+    {
+      "code": "5109-10",
+      "route": "TERM. VL. PRUDENTE / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5110-10",
+      "route": "TERM. SÃO MATEUS / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5110-21",
+      "route": "SÃO MATEUS / TERM. MERCADO",
+      "highlight": false
+    },
+    {
+      "code": "5110-23",
+      "route": "JD. PLANALTO / TERM. MERCADO",
+      "highlight": false
+    },
+    {
+      "code": "5110-24",
+      "route": "SÃO MATEUS / TERM. VL. PRUDENTE",
+      "highlight": true
+    },
+    {
+      "code": "5110-41",
+      "route": "SÃO MATEUS / METRÔ TAMANDUATEÍ",
+      "highlight": false
+    },
+    {
+      "code": "5142-10",
+      "route": "TERM. SAPOPEMBA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "5143-10",
+      "route": "TERM. SAPOPEMBA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "514T-10",
+      "route": "TERM. SACOMÃ / CONJ. TEOTÔNIO VILELA",
+      "highlight": true
+    },
+    {
+      "code": "550P-10",
+      "route": "TERM. VL. PRUDENTE / METRÔ BRÁS",
+      "highlight": false
+    },
+    {
+      "code": "573A-10",
+      "route": "METRÔ BRESSER / VL. ALPINA",
+      "highlight": false
+    },
+    {
+      "code": "575A-10",
+      "route": "DIV. SÃO CAETANO / SHOP. METRÔ TATUAPÉ",
+      "highlight": false
+    },
+    {
+      "code": "575C-10",
+      "route": "TERM. VL. PRUDENTE / VL. MATIAS",
+      "highlight": false
+    },
+    {
+      "code": "N501-11",
+      "route": "TERM. SÃO MATEUS / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N504-11",
+      "route": "TERM. VL. PRUDENTE / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N507-11",
+      "route": "TERM. VL. PRUDENTE / METRÔ SANTANA",
+      "highlight": false
+    },
+    {
+      "code": "N531-11",
+      "route": "TERM. SAPOPEMBA / TERM. VL. PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "N533-11",
+      "route": "TERM. VL. PRUDENTE / JD. PLANALTO",
+      "highlight": false
+    },
+    {
+      "code": "N536-11",
+      "route": "TERM. SACOMÃ / JD. ITÁPOLIS",
+      "highlight": false
+    },
+    {
+      "code": "N537-11",
+      "route": "METRÔ VL. MARIANA / TERM. VL. PRUDENTE",
+      "highlight": false
+    }
+  ]
+}

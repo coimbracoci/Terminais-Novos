@@ -1,0 +1,102 @@
+{
+  "id": "bandeira",
+  "nome": "Terminal Bandeira",
+  "historico": "Inaugurado no coração do centro histórico de São Paulo (localizado na Praça da Bandeira), o Terminal Bandeira é um dos mais tradicionais e importantes polos centrais de integração de transporte da capital. Ele conecta linhas troncais de alta capacidade e corredores exclusivos vindos de diversas regiões da cidade — com forte atendimento às zonas Sul, Sudoeste e Norte, além de ligações estratégicas com outros grandes terminais como Parque Dom Pedro II, Santo Amaro, Guarapiranga, Varginha, Capelinha e Campo Limpo —, facilitando a distribuição diária de milhares de passageiros pela área central.",
+  "linhas": [
+    {
+      "code": "2002-10",
+      "route": "TERM. PQ. D. PEDRO II / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6200-10",
+      "route": "TERM. STO. AMARO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6250-10",
+      "route": "JD. JAQUELINE / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6262-10",
+      "route": "CEASA / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6291-10",
+      "route": "INOCOOP CAMPO LIMPO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6291-31",
+      "route": "INOCOOP CAMPO LIMPO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6358-10",
+      "route": "JD. LUSO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6414-10",
+      "route": "SOCORRO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6422-10",
+      "route": "VL. CRUZEIRO / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6450-10",
+      "route": "TERM. CAPELINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6451-10",
+      "route": "TERM. CAPELINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6475-10",
+      "route": "JD. VAZ DE LIMA / TERM. BANDEIRA",
+      "highlight": false
+    },
+    {
+      "code": "6500-10",
+      "route": "TERM. STO. AMARO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6505-10",
+      "route": "TERM. GUARAPIRANGA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6913-10",
+      "route": "TERM. VARGINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "8605-10",
+      "route": "TERM. CAMPO LIMPO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "8610-10",
+      "route": "JD. PAULO VI / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "9300-10",
+      "route": "TERM. CASA VERDE / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N701-11",
+      "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    }
+  ]
+}

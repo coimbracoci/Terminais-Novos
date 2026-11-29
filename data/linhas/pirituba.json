@@ -1,0 +1,197 @@
+{
+  "id": "terminal-pirituba",
+  "nome": "Terminal Pirituba",
+  "historico": "Inaugurado para organizar o intenso fluxo de passageiros da Zona Noroeste de São Paulo, o Terminal Pirituba é um dos principais pontos de integração da região. Localizado estrategicamente próximo à estação Pirituba da Linha 7-Rubi da CPTM e ao Corredor Pirituba-Lapa-Centro, o terminal conecta dezenas de bairros periféricos como Jaraguá, Taipas, Perus e Brasilândia às linhas troncais que seguem rumo à Lapa, Barra Funda e ao Centro Expandido.",
+  "linhas": [
+    {
+      "code": "1019-10",
+      "route": "SOL NASCENTE / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "1021-10",
+      "route": "COHAB BRASILÂNDIA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "1023-10",
+      "route": "VL. PIRITUBA / CPTM PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8002-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8006-10",
+      "route": "JD. DONÁRIA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8006-21",
+      "route": "TERM. PIRITUBA / JD. DONÁRIA",
+      "highlight": false
+    },
+    {
+      "code": "8007-10",
+      "route": "HAB. TURÍSTICA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8008-10",
+      "route": "HAB. TURÍSTICA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8009-10",
+      "route": "CID. D'ABRIL 3ª GLEBA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8009-31",
+      "route": "CID. D'ABRIL 3ª GLEBA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8015-10",
+      "route": "CEM. DE PERUS / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8016-10",
+      "route": "JD. RINCÃO / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8017-10",
+      "route": "CPTM VL. AURORA / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8100-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8200-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8300-1",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8300-10",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "8400-10",
+      "route": "TERM. PIRITUBA / PÇA. RAMOS DE AZEVEDO",
+      "highlight": true
+    },
+    {
+      "code": "847P-10",
+      "route": "TERM. PIRITUBA / VL. OLÍMPIA",
+      "highlight": false
+    },
+    {
+      "code": "848L-10",
+      "route": "RECANTO DOS HUMILDES / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "8500-10",
+      "route": "TERM. PIRITUBA / METRÔ BARRA FUNDA",
+      "highlight": true
+    },
+    {
+      "code": "8600-10",
+      "route": "TERM. PIRITUBA / LGO. DO PAISSANDU",
+      "highlight": true
+    },
+    {
+      "code": "9015-10",
+      "route": "VL. ZATT / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "9015-31",
+      "route": "VL. ZATT / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "9018-10",
+      "route": "VL. MIRANTE / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "9019-10",
+      "route": "JD. PAULISTANO / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "9020-10",
+      "route": "VL. MIRANTE / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "9023-10",
+      "route": "PQ. DE TAIPAS / TERM. PIRITUBA",
+      "highlight": false
+    },
+    {
+      "code": "917H-10",
+      "route": "TERM. PIRITUBA / METRÔ VL. MARIANA",
+      "highlight": true
+    },
+    {
+      "code": "N103-11",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N104-11",
+      "route": "TERM. PIRITUBA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N132-11",
+      "route": "TERM. PIRITUBA / PQ. SÃO DOMINGOS",
+      "highlight": false
+    },
+    {
+      "code": "N133-11",
+      "route": "TERM. PIRITUBA / CID. D’ABRIL 3ª GLEBA",
+      "highlight": false
+    },
+    {
+      "code": "N135-11",
+      "route": "TERM. PIRITUBA / JD. DONÁRIA",
+      "highlight": false
+    },
+    {
+      "code": "N137-11",
+      "route": "TERM. PIRITUBA / PERUS",
+      "highlight": false
+    },
+    {
+      "code": "N139-11",
+      "route": "TERM. PIRITUBA / JD. PAULISTANO",
+      "highlight": false
+    },
+    {
+      "code": "N140-11",
+      "route": "TERM. PIRITUBA / VL. MIRANTE",
+      "highlight": false
+    },
+    {
+      "code": "N142-11",
+      "route": "TERM. PIRITUBA / TERM. CASA VERDE",
+      "highlight": false
+    }
+  ]
+}

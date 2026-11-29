@@ -1,0 +1,152 @@
+{
+  "id": "terminal_cachoeirinha",
+  "nome": "Terminal Vila Nova Cachoeirinha",
+  "historico": "Localizado na Zona Norte de São Paulo, o Terminal Vila Nova Cachoeirinha é um dos centros de integração mais movimentados da região. Ele conecta dezenas de bairros densamente povoados — como Brasilândia, Perus, Taipas, Jardim Damasceno e Vila Penteado — a eixos troncais que dão acesso direto a estações de metrô e trem, como Santana, Barra Funda e Pinheiros, além de ligações vitais com o centro da capital.",
+  "linhas": [
+    {
+      "code": "8194-10",
+      "route": "PERUS / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9002-10",
+      "route": "JD. PERY ALTO / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9004-10",
+      "route": "JD. ELISA MARIA / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9005-10",
+      "route": "JD. PRINCESA / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9005-41",
+      "route": "JD. VISTA ALEGRE / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9005-42",
+      "route": "SÍTIO DOS FRANCOS / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9006-10",
+      "route": "VL. PENTEADO / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9008-10",
+      "route": "PQ. DE TAIPAS / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9008-41",
+      "route": "ESTÂNCIA JARAGUÁ / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9009-10",
+      "route": "COHAB BRASILÂNDIA / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9011-10",
+      "route": "CPTM JARAGUÁ / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9032-10",
+      "route": "JD. DAMASCENO / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9032-21",
+      "route": "JD. DAMASCENO / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9354-10",
+      "route": "TERM. CACHOEIRINHA / PÇA. DO CORREIO",
+      "highlight": false
+    },
+    {
+      "code": "938L-10",
+      "route": "TERM. CACHOEIRINHA / LAPA",
+      "highlight": false
+    },
+    {
+      "code": "9500-10",
+      "route": "TERM. CACHOEIRINHA / PÇA. DO CORREIO",
+      "highlight": true
+    },
+    {
+      "code": "9501-10",
+      "route": "TERM. CACHOEIRINHA / LGO. DO PAISSANDU",
+      "highlight": false
+    },
+    {
+      "code": "971X-10",
+      "route": "TERM. CACHOEIRINHA / METRÔ SANTANA",
+      "highlight": true
+    },
+    {
+      "code": "9785-51",
+      "route": "JD. CAROMBÉ / TERM. CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "978A-10",
+      "route": "TERM. CACHOEIRINHA / METRÔ BARRA FUNDA",
+      "highlight": true
+    },
+    {
+      "code": "978L-10",
+      "route": "TERM. CACHOEIRINHA / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "N105-11",
+      "route": "TERM. CACHOEIRINHA / TERM. LAPA",
+      "highlight": false
+    },
+    {
+      "code": "N134-11",
+      "route": "TERM. CACHOEIRINHA / TAIPAS",
+      "highlight": false
+    },
+    {
+      "code": "N138-11",
+      "route": "TERM. CACHOEIRINHA / JD. PRINCESA",
+      "highlight": false
+    },
+    {
+      "code": "N141-11",
+      "route": "TERM. CACHOEIRINHA / JD. CAROMBÉ",
+      "highlight": false
+    },
+    {
+      "code": "N144-11",
+      "route": "TERM. CACHOEIRINHA / HOSPITAL BRASILÂNDIA",
+      "highlight": false
+    },
+    {
+      "code": "N205-11",
+      "route": "TERM. CACHOEIRINHA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N209-11",
+      "route": "TERM. CACHOEIRINHA / METRÔ SANTANA",
+      "highlight": false
+    },
+    {
+      "code": "N231-11",
+      "route": "TERM. CACHOEIRINHA / PEDRA BRANCA",
+      "highlight": false
+    }
+  ]
+}

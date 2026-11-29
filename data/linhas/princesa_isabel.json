@@ -1,0 +1,82 @@
+{
+  "id": "princesa_isabel",
+  "nome": "Terminal Princesa Isabel",
+  "historico": "Localizado na região central de São Paulo (no distrito de Campos Elíseos), o Terminal Princesa Isabel é um importante polo de integração do centro da capital, servindo como ponto final e de passagem para diversas linhas troncais e inter-regionais. Ele conecta o centro a bairros e terminais de praticamente todas as regiões da cidade — incluindo zonas Norte (Parque Edu Chaves, Parque Vila Maria, Voith), Sul (Santo Amaro, Jardim Miriam, Chácara Santana, Sapopemba), Oeste (Pinheiros, Cidade Universitária, Rio Pequeno, Cohab Raposo Tavares) e Noroeste (Cohab Taipas) —, além de prover ligações estratégicas com eixos como a Aclimação.",
+  "linhas": [
+    {
+      "code": "119C-10",
+      "route": "PQ. EDU CHAVES / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "271C-10",
+      "route": "PQ. VL. MARIA / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "508L-10",
+      "route": "TERM. PRINC. ISABEL / ACLIMAÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "509M-10",
+      "route": "JD. MIRIAM / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "5144-10",
+      "route": "TERM. SAPOPEMBA / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "5154-10",
+      "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "609F-10",
+      "route": "CHÁC. SANTANA / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "669A-10",
+      "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "7181-10",
+      "route": "CID. UNIVERSITÁRIA / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "719P-10",
+      "route": "TERM. PINHEIROS / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "778R-10",
+      "route": "COHAB RAPOSO TAVARES / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "805L-10",
+      "route": "TERM. PRINC. ISABEL / ACLIMAÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "8707-10",
+      "route": "RIO PEQUENO / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "938C-10",
+      "route": "COHAB TAIPAS / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "978J-10",
+      "route": "VOITH / TERM. PRINC. ISABEL",
+      "highlight": false
+    }
+  ]
+}

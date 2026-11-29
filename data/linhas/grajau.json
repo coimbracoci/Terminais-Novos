@@ -1,0 +1,177 @@
+{
+  "id": "grajau",
+  "nome": "Terminal Grajaú",
+  "historico": "Inaugurado para estruturar o transporte coletivo na Zona Sul de São Paulo e integrado diretamente à Estação Grajaú da Linha 9-Esmeralda da CPTM, o Terminal Grajaú é um dos maiores e mais importantes polos de integração da região extremo-sul. Ele atende a uma imensa malha de bairros populosos como Parque Cocaia, Jardim Noronha, Cantinho do Céu, Parelheiros e Ilha do Bororé, conectando os passageiros tanto à malha ferroviária quanto a corredores troncais de alta capacidade em direção ao centro da cidade, à Avenida Paulista e a polos financeiros como a região de Água Espraiada e Santo Amaro.",
+  "linhas": [
+    {
+      "code": "5630-10",
+      "route": "TERM. GRAJAÚ / METRÔ BRÁS",
+      "highlight": true
+    },
+    {
+      "code": "6003-10",
+      "route": "TERM. GRAJAÚ / TERM. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6016-10",
+      "route": "JD. NORONHA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6016-41",
+      "route": "JD. PORTO VELHO / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6031-10",
+      "route": "TERM. GRAJAÚ / EST. MENDES/VL. NATAL",
+      "highlight": false
+    },
+    {
+      "code": "6034-10",
+      "route": "PQ. RES. COCAIA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6050-10",
+      "route": "PQ. COCAIA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6053-10",
+      "route": "JD. ELLUS / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6056-10",
+      "route": "PQ. STA. CECÍLIA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6057-10",
+      "route": "VL. NATAL / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6061-10",
+      "route": "JD. MARILDA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6062-10",
+      "route": "TERM. GRAJAÚ / JD. CASTRO ALVES",
+      "highlight": false
+    },
+    {
+      "code": "607M-10",
+      "route": "TERM. GRAJAÚ / TERM. ÁGUA ESPRAIADA",
+      "highlight": true
+    },
+    {
+      "code": "6083-10",
+      "route": "JD. ELIANA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6091-31",
+      "route": "VARGEM GRANDE / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6092-10",
+      "route": "JD. DAS PEDRAS / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6099-10",
+      "route": "TERM. GRAJAÚ / DIVISA DE EMBU-GUAÇU",
+      "highlight": false
+    },
+    {
+      "code": "6115-10",
+      "route": "CANTINHO DO CÉU / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6115-41",
+      "route": "PQ. RES. DOS LAGOS / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6116-10",
+      "route": "JD. PRAINHA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6120-10",
+      "route": "JD. LUCÉLIA / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6726-10",
+      "route": "TERM. GRAJAÚ / JD. GAIVOTAS",
+      "highlight": false
+    },
+    {
+      "code": "675X-10",
+      "route": "TERM. GRAJAÚ / AACD-SERVIDOR",
+      "highlight": true
+    },
+    {
+      "code": "677V-10",
+      "route": "JD. ALPINO / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "6970-10",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6L11-10",
+      "route": "ILHA DO BORORÉ / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "N601-11",
+      "route": "TERM. GRAJAÚ / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N602-11",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N631-11",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N632-11",
+      "route": "TERM. STO. AMARO / TERM. GRAJAÚ",
+      "highlight": false
+    },
+    {
+      "code": "N635-11",
+      "route": "TERM. GRAJAÚ / JD. GAIVOTAS",
+      "highlight": false
+    },
+    {
+      "code": "N636-11",
+      "route": "TERM. GRAJAÚ / JD. NORONHA",
+      "highlight": false
+    },
+    {
+      "code": "N638-11",
+      "route": "TERM. GRAJAÚ / UNISA",
+      "highlight": false
+    },
+    {
+      "code": "N639-11",
+      "route": "TERM. GRAJAÚ / VARGEM GRANDE",
+      "highlight": false
+    }
+  ]
+}

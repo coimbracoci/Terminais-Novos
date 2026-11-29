@@ -1,0 +1,82 @@
+{
+  "id": "sapopemba",
+  "nome": "Terminal Sapopemba",
+  "historico": "Localizado na Zona Leste de São Paulo, no distrito de Sapopemba, o terminal desempenha um papel essencial na integração dos moradores de grandes conjuntos habitacionais da região — como o Conjunto Teotônio Vilela e o Jardim São Roberto — com a rede estruturada de transporte da capital. Ele conecta a população local a eixos troncais de alta capacidade em direção ao centro da cidade (Praça do Correio, Parque Dom Pedro II e Praça Almeida Jr.) e a estações estratégicas do Metrô, como Carrão, Belém e Vila Prudente.",
+  "linhas": [
+    {
+      "code": "425E-10",
+      "route": "TERM. SAPOPEMBA / JD. ESTER",
+      "highlight": false
+    },
+    {
+      "code": "5026-10",
+      "route": "CONJ. TEOTÔNIO VILELA / JD. SÃO ROBERTO",
+      "highlight": false
+    },
+    {
+      "code": "507T-10",
+      "route": "TERM. SAPOPEMBA / METRÔ CARRÃO",
+      "highlight": true
+    },
+    {
+      "code": "5141-10",
+      "route": "TERM. SAPOPEMBA / PÇA. DO CORREIO",
+      "highlight": true
+    },
+    {
+      "code": "5142-10",
+      "route": "TERM. SAPOPEMBA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "5143-10",
+      "route": "TERM. SAPOPEMBA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "5144-10",
+      "route": "TERM. SAPOPEMBA / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "5145-10",
+      "route": "TERM. SAPOPEMBA / PÇA. ALMEIDA JR.",
+      "highlight": false
+    },
+    {
+      "code": "524M-10",
+      "route": "MASCARENHAS DE MORAIS / SHOP. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "573T-10",
+      "route": "TERM. SAPOPEMBA / METRÔ CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "573T-31",
+      "route": "TERM. SAPOPEMBA / METRÔ CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "574R-10",
+      "route": "TERM. SAPOPEMBA / METRÔ BELÉM",
+      "highlight": false
+    },
+    {
+      "code": "N531-11",
+      "route": "TERM. SAPOPEMBA / TERM. VL. PRUDENTE",
+      "highlight": false
+    },
+    {
+      "code": "N532-11",
+      "route": "TERM. SAPOPEMBA / HOSP. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "N540-11",
+      "route": "TERM. SAPOPEMBA / JD. SÃO ROBERTO",
+      "highlight": false
+    }
+  ]
+}

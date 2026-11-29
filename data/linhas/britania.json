@@ -1,0 +1,47 @@
+{
+  "id": "britania",
+  "nome": "Terminal Jardim Britânia",
+  "historico": "Localizado na região Noroeste da capital paulista, próximo ao distrito de Perus e à Rodovia Anhanguera, o Terminal Jardim Britânia desempenha um papel fundamental na conexão dos bairros locais, como Morro Doce e Jardim Monte Belo, às estações da CPTM e aos eixos troncais que seguem rumo à Lapa.",
+  "linhas": [
+    {
+      "code": "1012-10",
+      "route": "TERM. JD. BRITANIA / JD. MONTE BELO",
+      "highlight": false
+    },
+    {
+      "code": "1012-21",
+      "route": "TERM. JD. BRITÂNIA / JD. ROSINHA",
+      "highlight": false
+    },
+    {
+      "code": "1014-10",
+      "route": "CPTM PERUS / MORRO DOCE",
+      "highlight": false
+    },
+    {
+      "code": "1015-10",
+      "route": "TERM. JD. BRITÂNIA / CHÁC. MARIA TRINDADE",
+      "highlight": false
+    },
+    {
+      "code": "1027-10",
+      "route": "TERM JD BRITÂNIA / ITABERABA I",
+      "highlight": false
+    },
+    {
+      "code": "8013-10",
+      "route": "TERM. JD. BRITANIA / LAPA",
+      "highlight": true
+    },
+    {
+      "code": "8013-41",
+      "route": "TERM. JD. BRITANIA / JD. PAINEIRAS",
+      "highlight": false
+    },
+    {
+      "code": "8014-10",
+      "route": "MORRO DOCE / PERUS",
+      "highlight": false
+    }
+  ]
+}

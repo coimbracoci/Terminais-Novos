@@ -1,0 +1,307 @@
+{
+  "id": "terminal_itaquera",
+  "nome": "Terminal Itaquera",
+  "historico": "Localizado na Zona Leste de São Paulo, integrado ao Complexo Itaquera (que abrange a Estação Corinthians-Itaquera do Metrô, da CPTM e o Shopping Itaquera), o Terminal Itaquera é um dos maiores e mais movimentados centros de integração do transporte coletivo da capital. Ele conecta dezenas de bairros e grandes conjuntos habitacionais da Zona Leste — como Cidade Tiradentes, Guaianases, Itaim Paulista, São Mateus e Cohab — a eixos de alta capacidade com destino ao centro e a outras regiões da cidade.",
+  "linhas": [
+    {
+      "code": "2522-10",
+      "route": "JD. STO. ANTÔNIO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2703-10",
+      "route": "JD. ETELVINA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2703-21",
+      "route": "JD. ETELVINA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2703-22",
+      "route": "JD. GIANETTI / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2704-10",
+      "route": "JD. ROBRU / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2705-10",
+      "route": "JD. FANGANIELO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2707-10",
+      "route": "CHABILÂNDIA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2707-31",
+      "route": "CHABILÂNDIA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2708-10",
+      "route": "JD. LAJEADO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2721-10",
+      "route": "JD. NAZARÉ / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2723-10",
+      "route": "UNIÃO DE VL. NOVA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2731-10",
+      "route": "VL. PROGRESSO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2733-10",
+      "route": "PQ. GUARANI / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2734-10",
+      "route": "JD. CAMPOS / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "273F-10",
+      "route": "VL. MARA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "273R-42",
+      "route": "JD. ROBRU / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2766-10",
+      "route": "JD. CAMARGO VELHO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2766-41",
+      "route": "JD. INDAIÁ / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "2780-10",
+      "route": "JD. CAMARGO NOVO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3031-10",
+      "route": "JD. ALTO PAULISTANO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3712-10",
+      "route": "JD. SÃO JOÃO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3712-51",
+      "route": "VL. COSMOPOLITA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3721-41",
+      "route": "SHOP. ARICANDUVA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3722-10",
+      "route": "COHAB JOSÉ BONIFÁCIO / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "3732-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3738-10",
+      "route": "COHAB JUSCELINO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3739-10",
+      "route": "RECANTO VERDE SOL / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "373L-10",
+      "route": "JD. LIMOEIRO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3741-10",
+      "route": "CPTM D. BOSCO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3742-10",
+      "route": "JD. LARANJEIRA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3743-10",
+      "route": "SÃO MATEUS / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "374M-10",
+      "route": "CPTM ERMELINO MATARAZZO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "374V-10",
+      "route": "JD. SANTANA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3751-10",
+      "route": "COHAB PRESTES MAIA / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3754-10",
+      "route": "INÁCIO MONTEIRO / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "3756-10",
+      "route": "BARRO BRANCO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3766-10",
+      "route": "COHAB II / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "3785-10",
+      "route": "COHAB BARRO BRANCO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3787-10",
+      "route": "CID. TIRADENTES / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "3789-10",
+      "route": "CID. TIRADENTES / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "3795-10",
+      "route": "JD. SÃO CARLOS / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "3796-10",
+      "route": "GLEBA DO PESSEGO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "4019-10",
+      "route": "METRÔ ITAQUERA / CIRCULAR",
+      "highlight": false
+    },
+    {
+      "code": "4021-10",
+      "route": "METRÔ ITAQUERA / VL. CHUCA",
+      "highlight": false
+    },
+    {
+      "code": "4035-10",
+      "route": "GUAIANASES / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "4036-10",
+      "route": "METRÔ ITAQUERA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4052-10",
+      "route": "CPTM GUAIANASES / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "407H-10",
+      "route": "JD. SÃO FRANCISCO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "407T-10",
+      "route": "JD. REDIL / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "4085-10",
+      "route": "COHAB FAZENDA DO CARMO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N306-11",
+      "route": "TERM. SÃO MIGUEL / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N308-11",
+      "route": "METRÔ ITAQUERA / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N339-11",
+      "route": "METRÔ ITAQUERA / ARTUR ALVIM",
+      "highlight": false
+    },
+    {
+      "code": "N340-11",
+      "route": "METRÔ ITAQUERA / JD. STO. ANTÔNIO",
+      "highlight": false
+    },
+    {
+      "code": "N343-11",
+      "route": "TERM. A. E. CARVALHO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N402-11",
+      "route": "METRÔ ITAQUERA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "N403-11",
+      "route": "TERM. CID. TIRADENTES / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N405-11",
+      "route": "TERM. VL. CARRÃO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N438-11",
+      "route": "METRÔ ITAQUERA / HOSP. STA. MARCELINA",
+      "highlight": false
+    },
+    {
+      "code": "N439-11",
+      "route": "METRÔ ITAQUERA / COHAB FAZENDA DO CARMO",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "guarapiranga",
+  "nome": "Terminal Guarapiranga",
+  "historico": "Localizado na Zona Sul de São Paulo, próximo à represa e ao Parque Ecológico do Guarapiranga, este terminal é uma das principais estruturas de integração da região sudoeste da capital. Ele conecta os moradores de bairros densamente povoados e de expansão — como Jardim Miriam, Jardim Alfredo, Parque do Lago e Jardim Guarujá — a eixos troncais de alta capacidade em direção ao Centro (Parque Dom Pedro II, Terminal Bandeira e Largo São Francisco), à Avenida Paulista, a polos financeiros e comerciais como Itaim Bibi, Pinheiros e Shopping SP Market, além de estações estratégicas do Metrô (Jabaquara) e de transferência como Santo Amaro.",
+  "linhas": [
+    {
+      "code": "5129-10",
+      "route": "JD. MIRIAM / TERM. GUARAPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "5185-10",
+      "route": "TERM. GUARAPIRANGA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "5391-21",
+      "route": "TERM. GUARAPIRANGA / LGO. SÃO FRANCISCO",
+      "highlight": false
+    },
+    {
+      "code": "6010-10",
+      "route": "CHÁC. STA. MARIA / TERM. GUARAPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "6019-10",
+      "route": "TERM. GUARAPIRANGA / JD. ALFREDO",
+      "highlight": false
+    },
+    {
+      "code": "6035-21",
+      "route": "VL. GILDA / TERM. GUARAPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "6258-31",
+      "route": "JD. STA. MARGARIDA / JD. IBIRAPUERA",
+      "highlight": false
+    },
+    {
+      "code": "637A-26",
+      "route": "TERM. GUARAPIRANGA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "6505-10",
+      "route": "TERM. GUARAPIRANGA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "7012-10",
+      "route": "PQ. DO LAGO / TERM. GUARAPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "7017-10",
+      "route": "JD. GUARUJÁ / TERM. GUARAPIRANGA",
+      "highlight": false
+    },
+    {
+      "code": "707K-10",
+      "route": "TERM. GUARAPIRANGA / METRÔ JABAQUARA",
+      "highlight": true
+    },
+    {
+      "code": "709G-10",
+      "route": "TERM. GUARAPIRANGA / ITAIM BIBI",
+      "highlight": true
+    },
+    {
+      "code": "745M-10",
+      "route": "CAMPO LIMPO / SHOP. SP MARKET",
+      "highlight": false
+    },
+    {
+      "code": "N703-11",
+      "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N738-11",
+      "route": "TERM. GUARAPIRANGA / PQ. DO LAGO",
+      "highlight": false
+    },
+    {
+      "code": "N739-11",
+      "route": "TERM. CAPELINHA / JD. UNIVERSAL",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "id": "ae_carvalho",
+  "nome": "Terminal A. E. Carvalho",
+  "historico": "Localizado na Zona Leste de São Paulo (no distrito de Artur Alvim / Vila Jacuí), o Terminal A. E. Carvalho é um importante polo de integração do transporte coletivo na região oriental da capital. Ele conecta moradores de bairros como Ermelino Matarazzo, Cidade Kemel e Guaianases a estações estratégicas do Metrô (como Artur Alvim e Itaquera) e a corredores troncais com destino ao centro da cidade, como o Terminal Parque Dom Pedro II e a região da Luz.",
+  "linhas": [
+    {
+      "code": "1177-10",
+      "route": "TERM. A. E. CARVALHO / LUZ",
+      "highlight": true
+    },
+    {
+      "code": "1177-31",
+      "route": "TERM. A. E. CARVALHO / LUZ",
+      "highlight": false
+    },
+    {
+      "code": "2031-10",
+      "route": "CID. KEMEL II / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "2060-10",
+      "route": "TERM. A. E. CARVALHO / METRÔ ARTUR ALVIM",
+      "highlight": true
+    },
+    {
+      "code": "2088-10",
+      "route": "CONJ. ENCOSTA NORTE / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "208V-10",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "233C-10",
+      "route": "TERM. A. E. CARVALHO / CERET",
+      "highlight": false
+    },
+    {
+      "code": "2523-10",
+      "route": "VL. PROGRESSO / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "253F-10",
+      "route": "TERM. A. E. CARVALHO / TERM. SÃO MATEUS",
+      "highlight": false
+    },
+    {
+      "code": "2551-10",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "2710-31",
+      "route": "METRÔ PATRIARCA / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "273R-10",
+      "route": "JD. ROBRU / METRÔ ARTUR ALVIM",
+      "highlight": false
+    },
+    {
+      "code": "3010-10",
+      "route": "CEM. DA SAUDADE / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "3051-10",
+      "route": "ERMELINO MATARAZZO / TERM. A. E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "N301-11",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N302-11",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N303-11",
+      "route": "TERM. A. E. CARVALHO / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "N331-11",
+      "route": "TERM. A. E. CARVALHO / OLIVEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "N332-11",
+      "route": "TERM. A. E. CARVALHO / VL. CISPER (CPTM USP)",
+      "highlight": false
+    },
+    {
+      "code": "N334-11",
+      "route": "TERM. A. E. CARVALHO / CPTM GUAIANASES",
+      "highlight": false
+    },
+    {
+      "code": "N343-11",
+      "route": "TERM. A. E. CARVALHO / METRÔ ITAQUERA",
+      "highlight": false
+    }
+  ]
+}

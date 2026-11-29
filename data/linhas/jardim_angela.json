@@ -1,0 +1,77 @@
+{
+  "id": "jardim_angela",
+  "nome": "Terminal Jardim Ângela",
+  "historico": "Inaugurado para organizar o sistema de transporte coletivo no extremo sul de São Paulo, o Terminal Jardim Ângela é um dos polos de integração mais vitais e movimentados da região. Ele atende a uma ampla rede de bairros periféricos de alta densidade demográfica — como Jardim Copacabana, Parque do Lago, Jardim Horizonte Azul, Vila Gilda e Jardim Riviera —, conectando milhares de passageiros a eixos troncais de alta capacidade em direção a polos financeiros e comerciais estratégicos como Pinheiros, Itaim Bibi, Santo Amaro e estações fundamentais da rede metroferroviária, a exemplo de Santa Cruz.",
+  "linhas": [
+    {
+      "code": "6008-41",
+      "route": "TERM. JD. ÂNGELA / JD. COPACABANA",
+      "highlight": false
+    },
+    {
+      "code": "637A-10",
+      "route": "TERM. JD. ÂNGELA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "637A-22",
+      "route": "ITAIM BIBI / TERM. JD. ÂNGELA",
+      "highlight": false
+    },
+    {
+      "code": "675K-10",
+      "route": "TERM. JD. ÂNGELA / METRÔ STA. CRUZ",
+      "highlight": true
+    },
+    {
+      "code": "677A-10",
+      "route": "TERM. JD. ÂNGELA / ITAIM BIBI",
+      "highlight": true
+    },
+    {
+      "code": "7049-10",
+      "route": "PQ. DO LAGO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "737A-10",
+      "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "N703-11",
+      "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N732-11",
+      "route": "TERM. JD. ÂNGELA / TERM. JD. JACIRA",
+      "highlight": false
+    },
+    {
+      "code": "N733-11",
+      "route": "TERM. JD. ÂNGELA / VL. GILDA",
+      "highlight": false
+    },
+    {
+      "code": "N735-11",
+      "route": "TERM. CAPELINHA / JD. GUARUJÁ",
+      "highlight": false
+    },
+    {
+      "code": "N736-11",
+      "route": "TERM. JD. ÂNGELA / JD. HORIZONTE AZUL",
+      "highlight": false
+    },
+    {
+      "code": "N737-11",
+      "route": "TERM. JD. ÂNGELA / PQ. DO LAGO",
+      "highlight": false
+    },
+    {
+      "code": "N740-11",
+      "route": "TERM. JD. ÂNGELA / JD. RIVIERA",
+      "highlight": false
+    }
+  ]
+}

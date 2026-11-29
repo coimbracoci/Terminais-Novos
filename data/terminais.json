@@ -1,0 +1,167 @@
+[
+  {
+    "id": "cidade_tiradentes",
+    "nome": "Terminal Cidade Tiradentes",
+    "regiao": "Zona Leste"
+  },
+  {
+    "id": "parque_dom_pedro",
+    "nome": "Terminal Parque Dom Pedro II",
+    "regiao": "Centro"
+  },
+  {
+    "id": "santo_amaro",
+    "nome": "Terminal Santo Amaro",
+    "regiao": "Zona Sudoeste"
+  },
+  {
+    "id": "pirituba",
+    "nome": "Terminal Pirituba",
+    "regiao": "Zona Noroeste"
+  },
+  {
+    "id": "britania",
+    "nome": "Terminal Jardim Britania",
+    "regiao": "Zona Noroeste"
+  },
+  {
+    "id":"casa_verde",
+    "nome":"Terminal Casa Verde",
+    "regiao": "Zona Norte"
+  },
+  {
+    "id":"vn_cachoeirinha",
+    "nome":"Terminal Vila Nova Cachoeirinha",
+    "regiao": "Zona Norte"
+  },
+  {
+    "id":"ae_carvalho",
+    "nome":"Terminal A.E Carvalho",
+    "regiao":"Zona Nordeste"
+  },
+  {
+    "id":"aricanduva",
+    "nome":"Terminal Aricanduva",
+    "regiao":"Zona Nordeste"
+  },
+  {
+    "id":"penha",
+    "nome":"Terminal Penha",
+    "regiao":"Zona Nordeste"
+  },
+  {
+    "id":"sao_miguel",
+    "nome":"Terminal São Miguel",
+    "regiao":"Zona Nordeste"
+  },
+  {
+    "id":"itaquera",
+    "nome":"Terminal Metrô Itaquera",
+    "regiao":"Zona Leste"
+  },
+  {
+    "id":"vila_carrao",
+    "nome":"Terminal Vila Carrão",
+    "regiao":"Zona Leste"
+  },
+  {
+    "id":"sao_mateus",
+    "nome":"Terminal Metropolitano Sâo Mateus",
+    "regiao":"Zona Sudeste"
+  },
+  {
+    "id":"sacoma",
+    "nome":"Terminal Sacomã",
+    "regiao":"Zona Sudeste"
+  },
+  {
+    "id":"sapopemba",
+    "nome":"Terminal Sapopemba",
+    "regiao":"Zona Sudeste"
+  },
+  {
+    "id":"est_varginha",
+    "nome":"Terminal Estação Varginha",
+    "regiao":"Zona Sul"
+  },
+  {
+    "id":"grajau",
+    "nome":"Terminal Grajaú",
+    "regiao":"Zona Sul"
+  },
+  {
+    "id":"parelheiros",
+    "nome":"Terminal Parelheiros",
+    "regiao":"Zona Sul"
+  },
+  {
+    "id":"varginha",
+    "nome":"Terminal Varginha (Antigo)",
+    "regiao":"Zona Sul"
+  },
+  {
+    "id":"agua_espraiada",
+    "nome":"Terminal Água Espraiada",
+    "regiao":"Zona Sudoeste"
+  },
+  {
+    "id":"capelinha",
+    "nome":"Terminal Capelinha",
+    "regiao":"Zona Sudoeste"
+  },
+  {
+    "id":"guarapiranga",
+    "nome":"Terminal Guarapiranga",
+    "regiao":"Zona Sudoeste"
+  },
+  {
+    "id":"jardim_angela",
+    "nome":"Terminal Jardim Ângela",
+    "regiao":"Zona Sudoeste"
+  },
+  {
+    "id":"joao_dias",
+    "nome":"Terminal João Dias",
+    "regiao":"Zona Sudoeste"
+  },
+  {
+    "id":"campo_limpo",
+    "nome":"Terminal Campo Limpo",
+    "regiao":"Zona Oeste"
+  },
+  {
+    "id":"amaral_gurgel",
+    "nome":"Terminal Amaral Gurgel",
+    "regiao":"Centro"
+  },
+  {
+    "id":"bandeira",
+    "nome":"Terminal Bandeira",
+    "regiao":"Centro"
+  },
+  {
+    "id":"lapa",
+    "nome":"Terminal Lapa",
+    "regiao":"Centro"
+  },
+  {
+    "id":"mercado",
+    "nome":"Terminal Mercado",
+    "regiao":"Centro"
+  },
+  {
+    "id":"pínheiros",
+    "nome":"Terminal Pinheiros",
+    "regiao":"Zona Oeste"
+  },
+  {
+    "id":"princesa_isabel",
+    "nome":"Terminal Princesa Isabel",
+    "regiao":"Centro"
+  },
+  {
+    "id":"vl_prudente",
+    "nome":"Terminal Vila Prudente",
+    "regiao":"Zona Sudeste"
+  }
+]

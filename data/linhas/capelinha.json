@@ -1,0 +1,232 @@
+{
+  "id": "capelinha",
+  "nome": "Terminal Capelinha",
+  "historico": "Localizado na Zona Sul de São Paulo, na região do Capão Redondo / Campo Limpo, o Terminal Capelinha é um dos polos de integração mais movimentados e fundamentais do extremo sul da capital. Ele atende a uma extensa rede de bairros densamente povoados — como Valo Velho, Jardim Mitsutani, Jardim Lídia, Parque Fernanda e Jardim Guarujá — conectando milhares de passageiros a importantes eixos troncais em direção ao Centro (Largo São Francisco, Terminal Bandeira), à Avenida Paulista e a polos financeiros e de transferência como Santo Amaro, Pinheiros, João Dias e estações estratégicas do Metrô (Ana Rosa, Vila Mariana e o próprio Capão Redondo).",
+  "linhas": [
+    {
+      "code": "5119-10",
+      "route": "TERM. CAPELINHA / LGO. SÃO FRANCISCO",
+      "highlight": true
+    },
+    {
+      "code": "6001-10",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6007-10",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6036-10",
+      "route": "JD. MACEDÔNIA / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6039-21",
+      "route": "TERM. CAPELINHA / COHAB JD. SÃO BENTO",
+      "highlight": false
+    },
+    {
+      "code": "6042-21",
+      "route": "TERM. CAPELINHA / CEU CAPÃO REDONDO",
+      "highlight": false
+    },
+    {
+      "code": "6042-22",
+      "route": "JD. VAZ DE LIMA / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6045-21",
+      "route": "TERM. CAPELINHA / CHÁC. STA. MARIA",
+      "highlight": false
+    },
+    {
+      "code": "6450-10",
+      "route": "TERM. CAPELINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6451-10",
+      "route": "TERM. CAPELINHA / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "6455-10",
+      "route": "TERM. CAPELINHA / LGO. SÃO FRANCISCO",
+      "highlight": false
+    },
+    {
+      "code": "648P-10",
+      "route": "TERM. CAPELINHA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "677Y-10",
+      "route": "JD. GUARUJÁ / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6805-10",
+      "route": "TERM. CAPELINHA / TERM. JOÃO DIAS",
+      "highlight": true
+    },
+    {
+      "code": "6805-31",
+      "route": "TERM. CAPELINHA / TERM. JOÃO DIAS",
+      "highlight": false
+    },
+    {
+      "code": "6813-10",
+      "route": "JD. LÍDIA / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6815-10",
+      "route": "JD. COMERCIAL / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6816-10",
+      "route": "JD. MITSUTANI / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6816-31",
+      "route": "JD. MITSUTANI / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6816-32",
+      "route": "JD. MITSUTANI / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6817-10",
+      "route": "JD. SÃO BENTO / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6818-10",
+      "route": "JD. VALE DAS VIRTUDES / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6820-10",
+      "route": "JD. DAS ROSAS / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6820-21",
+      "route": "TERM. CAPELINHA / JD. AMÁLIA",
+      "highlight": false
+    },
+    {
+      "code": "6820-31",
+      "route": "JD. DAS ROSAS / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6821-10",
+      "route": "JD. JANGADEIRO / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6823-10",
+      "route": "JD. GUARUJÁ / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6824-10",
+      "route": "PQ. FERNANDA / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6825-10",
+      "route": "VALO VELHO / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6826-10",
+      "route": "JD. D. JOSÉ / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6835-10",
+      "route": "VALO VELHO / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6835-31",
+      "route": "VALO VELHO / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6837-10",
+      "route": "SHOP. PORTAL / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "6840-10",
+      "route": "TERM. JD. JACIRA / TERM. CAPELINHA",
+      "highlight": false
+    },
+    {
+      "code": "695T-10",
+      "route": "TERM. CAPELINHA / METRÔ VL. MARIANA",
+      "highlight": true
+    },
+    {
+      "code": "695T-51",
+      "route": "TERM. CAPELINHA / METRÔ VL. MARIANA",
+      "highlight": false
+    },
+    {
+      "code": "695V-10",
+      "route": "TERM. CAPELINHA / METRÔ ANA ROSA",
+      "highlight": true
+    },
+    {
+      "code": "N704-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N731-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N734-11",
+      "route": "TERM. CAPELINHA / VALO VELHO",
+      "highlight": false
+    },
+    {
+      "code": "N735-11",
+      "route": "TERM. CAPELINHA / JD. GUARUJÁ",
+      "highlight": false
+    },
+    {
+      "code": "N739-11",
+      "route": "TERM. CAPELINHA / JD. UNIVERSAL",
+      "highlight": false
+    },
+    {
+      "code": "N741-11",
+      "route": "TERM. CAPELINHA / VALO VELHO",
+      "highlight": false
+    },
+    {
+      "code": "N745-11",
+      "route": "TERM. CAPELINHA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "N843-11",
+      "route": "TERM. CAPELINHA / PQ. ARARIBA",
+      "highlight": false
+    }
+  ]
+}

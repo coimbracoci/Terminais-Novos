@@ -1,0 +1,62 @@
+{
+  "id": "agua_espraiada",
+  "nome": "Terminal Água Espraiada",
+  "historico": "Localizado na Zona Sul de São Paulo, ao longo do importante eixo viário da Avenida Jornalista Roberto Marinho (antiga Água Espraiada), este terminal opera como um ponto fundamental de conexão na região dos polos corporativos e financeiros de Berrini, Itaim Bibi e Chucri Zaidan. O terminal faz integração estratégica com a Estação Chucri Zaidan da Linha 17-Ouro do Metrô, além de articular o atendimento a bairros como Jardim Selma, Jardim Ângela e Jardim Paulo VI com ligações de alta capacidade em direção ao Metrô Ana Rosa, Metrô Jabaquara, Terminal Pinheiros, Aeroporto de Congonhas e o Terminal Grajaú.",
+  "linhas": [
+    {
+      "code": "5106-21",
+      "route": "JD. SELMA / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "517J-10",
+      "route": "JD. SELMA / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "5701-10",
+      "route": "METRÔ CONCEIÇÃO / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "607M-10",
+      "route": "TERM. GRAJAÚ / TERM. ÁGUA ESPRAIADA",
+      "highlight": true
+    },
+    {
+      "code": "677A-10",
+      "route": "TERM. JD. ÂNGELA / ITAIM BIBI",
+      "highlight": false
+    },
+    {
+      "code": "709A-10",
+      "route": "TERM. ÁGUA ESPRAIADA / METRÔ ANA ROSA",
+      "highlight": true
+    },
+    {
+      "code": "709P-10",
+      "route": "EST. STO. AMARO/GUIDO CALOI / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "7245-21",
+      "route": "TERM. STO. AMARO / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "756A-10",
+      "route": "JD. PAULO VI / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "776M-10",
+      "route": "TERM. ÁGUA ESPRAIADA / AEROPORTO",
+      "highlight": true
+    },
+    {
+      "code": "N633-11",
+      "route": "METRÔ JABAQUARA / MORUMBI SHOP.",
+      "highlight": false
+    }
+  ]
+}

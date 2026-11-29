@@ -1,0 +1,77 @@
+{
+  "id": "est_varginha",
+  "nome": "Terminal Estação Varginha",
+  "historico": "Localizado na Zona Sul de São Paulo, no extremo sul da capital, o Terminal Estação Varginha é um importante polo de integração inaugurado para se conectar diretamente à extensão operacional da Linha 9-Esmeralda da CPTM. Ele atua como elemento central de redistribuição de passageiros para bairros distantes e de grande expansão demográfica, como Parelheiros, Grajaú, Jardim Noronha, Jardim Itajaí e Jardim Almeida Prado, facilitando o acesso rápido ao restante da rede metroferroviária da metrópole.",
+  "linhas": [
+    {
+      "code": "6051-10",
+      "route": "JD. ITAJAÍ / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6051-31",
+      "route": "JD. ITAJAÍ / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6052-10",
+      "route": "JD. SETE DE SETEMBRO / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6052-31",
+      "route": "JD. ALMEIDA PRADO / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6058-10",
+      "route": "JD. NORONHA / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6063-10",
+      "route": "JD. VARGINHA / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6063-21",
+      "route": "JD. NOVO HORIZONTE / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6063-41",
+      "route": "JD. NOVO MARILDA / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6063-42",
+      "route": "CHÁC. STO. AMARO / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6063-43",
+      "route": "VL. DA PAZ / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6082-10",
+      "route": "CONEXÃO TERMINAIS / CONEXÃO TERMINAIS",
+      "highlight": false
+    },
+    {
+      "code": "6084-10",
+      "route": "JD. CHÁC. DO SOL / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "695Y-42",
+      "route": "TERM. PARELHEIROS / TERM. EST. VARGINHA",
+      "highlight": true
+    },
+    {
+      "code": "N636-11",
+      "route": "TERM. GRAJAÚ / JD. NORONHA",
+      "highlight": false
+    }
+  ]
+}

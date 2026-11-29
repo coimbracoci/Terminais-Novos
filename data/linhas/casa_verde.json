@@ -1,0 +1,42 @@
+{
+  "id": "terminal_casa_verde",
+  "nome": "Terminal Casa Verde",
+  "historico": "Inaugurado para integrar a zona norte ao eixo central e às linhas troncais de alta capacidade de São Paulo, o Terminal Casa Verde é um ponto estratégico de conexão para bairros como Vila Penteado, Parque Tietê e o corredor em direção à Praça do Correio e ao Parque Dom Pedro II.",
+  "linhas": [
+    {
+      "code": "9090-10",
+      "route": "PQ. TIETÊ / TERM. CASA VERDE",
+      "highlight": false
+    },
+    {
+      "code": "9162-10",
+      "route": "VL. PENTEADO / TERM. CASA VERDE",
+      "highlight": false
+    },
+    {
+      "code": "9300-10",
+      "route": "TERM. CASA VERDE / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "9301-10",
+      "route": "TERM. CASA VERDE / PÇA. DO CORREIO",
+      "highlight": false
+    },
+    {
+      "code": "N142-11",
+      "route": "TERM. PIRITUBA / TERM. CASA VERDE",
+      "highlight": false
+    },
+    {
+      "code": "N206-11",
+      "route": "METRÔ SANTANA / METRÔ VL. MADALENA",
+      "highlight": false
+    },
+    {
+      "code": "N207-11",
+      "route": "TERM. CASA VERDE / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    }
+  ]
+}

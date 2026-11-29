@@ -1,0 +1,82 @@
+{
+  "id": "terminal_aricanduva",
+  "nome": "Terminal Aricanduva",
+  "historico": "Localizado na Zona Leste de São Paulo, ao longo de importantes eixos viários como a Avenida Aricanduva, o Terminal Aricanduva é um ponto fundamental de integração para a região oriental da capital. Ele conecta bairros como Cidade Kemel, Vila Curuça, Vila Paranaguá e Jardim Coimbra a estações de metrô estratégicas (como Penha) e a corredores troncais que facilitam o acesso ao centro e a outros terminais da Zona Leste.",
+  "linhas": [
+    {
+      "code": "1177-10",
+      "route": "TERM. A. E. CARVALHO / LUZ",
+      "highlight": true
+    },
+    {
+      "code": "2080-10",
+      "route": "CID. KEMEL / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "211V-10",
+      "route": "VL. PARANAGUÁ / PENHA",
+      "highlight": false
+    },
+    {
+      "code": "2435-10",
+      "route": "JD. COIMBRA / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "2451-10",
+      "route": "VL. SÃO FRANCISCO / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "2583-10",
+      "route": "VL. CURUÇÁ / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "2713-10",
+      "route": "METRÔ PENHA / CHÁC. BELA VISTA",
+      "highlight": false
+    },
+    {
+      "code": "3206-10",
+      "route": "METRÔ PENHA / CONJ. CHAPARRAL",
+      "highlight": false
+    },
+    {
+      "code": "342M-10",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": true
+    },
+    {
+      "code": "390E-10",
+      "route": "TERM. PENHA / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "N301-11",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N302-11",
+      "route": "TERM. A. E. CARVALHO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N303-11",
+      "route": "TERM. A. E. CARVALHO / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "N304-11",
+      "route": "TERM. SÃO MIGUEL / TERM. ARICANDUVA",
+      "highlight": false
+    },
+    {
+      "code": "N404-11",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": false
+    }
+  ]
+}

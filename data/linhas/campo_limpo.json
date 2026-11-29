@@ -1,0 +1,162 @@
+{
+  "id": "campo_limpo",
+  "nome": "Terminal Campo Limpo",
+  "historico": "Inaugurado na Zona Sudoeste de São Paulo (no distrito de Campo Limpo) e integrado funcionalmente à Estação Campo Limpo da Linha 5-Lilás do Metrô, este terminal é um polo nevrálgico de transporte que atende a uma imensa malha de bairros populosos como Jardim Rosana, Jardim Macedônia, Jardim Guarujá, Valo Velho e Inocoop. Ele garante a conexão rápida dos moradores locais com importantes eixos troncais em direção ao Centro (Praça Ramos de Azevedo, Terminal Bandeira), à Avenida Paulista, a polos comerciais e financeiros como Pinheiros, Santo Amaro, Vila Sônia e Shopping Morumbi, além de estações estratégicas da rede metroviária como Paraíso, Aclimação, Ana Rosa, Conceição e Butantã.",
+  "linhas": [
+    {
+      "code": "7049-10",
+      "route": "PQ. DO LAGO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7050-10",
+      "route": "JD. DAS ROSAS / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7051-10",
+      "route": "JD. ROSANA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7053-10",
+      "route": "JD. MACEDÔNIA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7053-21",
+      "route": "JD. MARIA SAMPAIO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7053-22",
+      "route": "JD. MARIA SAMPAIO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7054-10",
+      "route": "JD. MACEDÔNIA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7055-10",
+      "route": "JD. GUARUJÁ / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7057-10",
+      "route": "JD. MITSUTANI / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7059-10",
+      "route": "PQ. DO ENGENHO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7060-10",
+      "route": "VALO VELHO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7063-10",
+      "route": "JD. MACEDÔNIA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7087-10",
+      "route": "JD. HELGA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7088-10",
+      "route": "INOCOOP CAMPO LIMPO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "7089-10",
+      "route": "INOCOOP CAMPO LIMPO / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "8075-10",
+      "route": "TERM. CAMPO LIMPO / METRÔ BUTANTÃ",
+      "highlight": true
+    },
+    {
+      "code": "8075-21",
+      "route": "TERM. CAMPO LIMPO / TERM. VL. SÔNIA",
+      "highlight": false
+    },
+    {
+      "code": "807A-10",
+      "route": "TERM. CAMPO LIMPO / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "807J-10",
+      "route": "TERM. CAMPO LIMPO / SHOP. MORUMBI",
+      "highlight": true
+    },
+    {
+      "code": "807M-10",
+      "route": "TERM. CAMPO LIMPO / SHOP. MORUMBI",
+      "highlight": false
+    },
+    {
+      "code": "809P-10",
+      "route": "TERM. CAMPO LIMPO / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "857A-10",
+      "route": "TERM. CAMPO LIMPO / METRÔ STA. CRUZ",
+      "highlight": true
+    },
+    {
+      "code": "857C-10",
+      "route": "TERM. CAMPO LIMPO / METRÔ CONCEIÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "857P-10",
+      "route": "TERM. CAMPO LIMPO / PARAÍSO",
+      "highlight": true
+    },
+    {
+      "code": "857R-10",
+      "route": "TERM. CAMPO LIMPO / ACLIMAÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "8605-10",
+      "route": "TERM. CAMPO LIMPO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "8700-1",
+      "route": "TERM. CAMPO LIMPO / PÇA. RAMOS DE AZEVEDO",
+      "highlight": false
+    },
+    {
+      "code": "8700-10",
+      "route": "TERM. CAMPO LIMPO / PÇA. RAMOS DE AZEVEDO",
+      "highlight": true
+    },
+    {
+      "code": "N706-11",
+      "route": "TERM. CAMPO LIMPO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N745-11",
+      "route": "TERM. CAPELINHA / TERM. CAMPO LIMPO",
+      "highlight": false
+    },
+    {
+      "code": "N746-11",
+      "route": "TERM. CAMPO LIMPO / JD. IRENE",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "id": "parelheiros",
+  "nome": "Terminal Parelheiros",
+  "historico": "Localizado na Zona Sul de São Paulo, no distrito de Parelheiros, o terminal atende à região mais meridional e arborizada do município, marcada por áreas de mananciais e distritos rurais e de expansão periférica. O Terminal Parelheiros é o ponto nevrálgico de conexão para moradores de bairros como Cipó do Meio, Barragem, Jardim Oriental e Jardim Eucaliptos, oferecendo tanto linhas locais de captação quanto eixos estruturais de longa distância que cruzam a Zona Sul em direção ao Terminal Santo Amaro e a estações estratégicas do Metrô, como Vila Mariana.",
+  "linhas": [
+    {
+      "code": "6000-10",
+      "route": "TERM. PARELHEIROS / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "695Y-10",
+      "route": "TERM. PARELHEIROS / METRÔ VL. MARIANA",
+      "highlight": true
+    },
+    {
+      "code": "695Y-41",
+      "route": "TERM. PARELHEIROS / COL. STA. MARIA",
+      "highlight": false
+    },
+    {
+      "code": "695Y-42",
+      "route": "TERM. PARELHEIROS / TERM. EST. VARGINHA",
+      "highlight": false
+    },
+    {
+      "code": "6L02-10",
+      "route": "JD. EUCALIPTOS / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L03-10",
+      "route": "CIPÓ DO MEIO / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L04-10",
+      "route": "JD. ORIENTAL/FONTES / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L04-41",
+      "route": "JD. DAS FONTES / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L04-42",
+      "route": "JD. ORIENTAL / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L05-10",
+      "route": "BARRAGEM / TERM. PARELHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "6L05-21",
+      "route": "CID. NOVA AMÉRICA / TERM. PARELHEIROS",
+      "highlight": false
+    }
+  ]
+}

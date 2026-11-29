@@ -1,0 +1,127 @@
+{
+  "id": "terminal_vila_carrao",
+  "nome": "Terminal Vila Carrão",
+  "historico": "Localizado na Zona Leste de São Paulo, no eixo da Avenida Conselheiro Carrão, o Terminal Vila Carrão é um importante ponto de integração entre os bairros da região oriental e os corredores troncais que seguem rumo ao Centro (Praça da Sé e Parque Dom Pedro II). Além disso, oferece ligações estratégicas com estações das linhas 1-Azul, 3-Vermelha e 15-Prata (como Conceição, Belém, Tatuapé e Itaquera), facilitando o deslocamento inter-regional.",
+  "linhas": [
+    {
+      "code": "2100-10",
+      "route": "TERM. VL. CARRÃO / PÇA. DA SÉ",
+      "highlight": true
+    },
+    {
+      "code": "2100-21",
+      "route": "TERM. VL. CARRÃO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "233A-10",
+      "route": "JD. HELENA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "351F-10",
+      "route": "JAÇANÃ / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "3763-10",
+      "route": "TERM. VL. CARRÃO / METRÔ TATUAPÉ",
+      "highlight": true
+    },
+    {
+      "code": "4001-10",
+      "route": "ITAQUERA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4002-10",
+      "route": "GUAIANASES / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4007-10",
+      "route": "COHAB JUSCELINO / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4008-10",
+      "route": "JD. CIBELE / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4010-10",
+      "route": "JD. NSA. SRA. DO CARMO / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4014-10",
+      "route": "JD. VL. CARRÃO / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4036-10",
+      "route": "METRÔ ITAQUERA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "407R-10",
+      "route": "TERM. VL. CARRÃO / METRÔ BELÉM",
+      "highlight": true
+    },
+    {
+      "code": "4314-21",
+      "route": "INÁCIO MONTEIRO / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "4315-10",
+      "route": "TERM. VL. CARRÃO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "574J-10",
+      "route": "METRÔ CONCEIÇÃO / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "N401-11",
+      "route": "TERM. VL. CARRÃO / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N402-11",
+      "route": "METRÔ ITAQUERA / TERM. VL. CARRÃO",
+      "highlight": false
+    },
+    {
+      "code": "N404-11",
+      "route": "TERM. SÃO MATEUS / TERM. PENHA",
+      "highlight": false
+    },
+    {
+      "code": "N405-11",
+      "route": "TERM. VL. CARRÃO / METRÔ ITAQUERA",
+      "highlight": false
+    },
+    {
+      "code": "N407-11",
+      "route": "TERM. VL. CARRÃO / METRÔ BELÉM",
+      "highlight": false
+    },
+    {
+      "code": "N433-11",
+      "route": "TERM. VL. CARRÃO / METRÔ BELÉM",
+      "highlight": false
+    },
+    {
+      "code": "N434-11",
+      "route": "TERM. VL. CARRÃO / JD. IV CENTENÁRIO",
+      "highlight": false
+    },
+    {
+      "code": "N440-11",
+      "route": "TERM. VL. CARRÃO / SAVOY/DALILA",
+      "highlight": false
+    }
+  ]
+}

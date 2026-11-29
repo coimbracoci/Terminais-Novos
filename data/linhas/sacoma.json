@@ -1,0 +1,147 @@
+{
+  "id": "sacoma",
+  "nome": "Terminal Sacomã",
+  "historico": "Inaugurado em 2007 como o ponto inicial do Expresso Tiradentes e integrado diretamente à Estação Sacomã da Linha 2-Verde do Metrô, o Terminal Sacomã é um dos principais complexos de transferência da Zona Sudeste/Sul de São Paulo. Ele conecta dezenas de linhas alimentadoras provenientes de bairros como Heliópolis, Vila Liviero, Vila Arapuá, Jardim Celeste e Parque Bristol aos corredores troncais que seguem rumo ao Centro (Terminal Mercado e Praça do Correio), Moema, Vergueiro e ao ABC Paulista.",
+  "linhas": [
+    {
+      "code": "5020-10",
+      "route": "HOSP. HELIÓPOLIS / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5021-10",
+      "route": "ÁGUA FUNDA / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5029-10",
+      "route": "JD. PATENTE / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5030-10",
+      "route": "JD. MARIA ESTELA / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5031-10",
+      "route": "VL. ARAPUÁ / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5031-21",
+      "route": "VL. CDE. DO PINHAL / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5032-10",
+      "route": "VL. ARAPUÁ / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5033-10",
+      "route": "VL. BRASILINA / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5034-10",
+      "route": "VL. LIVIERO / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5034-31",
+      "route": "TERM. SACOMÃ / VL. LIVIERO",
+      "highlight": false
+    },
+    {
+      "code": "5035-10",
+      "route": "VL. ARAPUÁ / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5036-10",
+      "route": "JD. CELESTE / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5038-10",
+      "route": "PQ. BRISTOL / TERM. SACOMÃ",
+      "highlight": false
+    },
+    {
+      "code": "5103-10",
+      "route": "TERM. SACOMÃ / MOEMA",
+      "highlight": true
+    },
+    {
+      "code": "5105-10",
+      "route": "TERM. SACOMÃ / TERM. MERCADO",
+      "highlight": true
+    },
+    {
+      "code": "5107-10",
+      "route": "TERM. SACOMÃ / PÇA. DO CORREIO",
+      "highlight": true
+    },
+    {
+      "code": "513L-10",
+      "route": "TERM. SACOMÃ / PQ. BELÉM",
+      "highlight": false
+    },
+    {
+      "code": "514T-10",
+      "route": "TERM. SACOMÃ / CONJ. TEOTÔNIO VILELA",
+      "highlight": true
+    },
+    {
+      "code": "5705-10",
+      "route": "TERM. SACOMÃ / METRÔ VERGUEIRO",
+      "highlight": true
+    },
+    {
+      "code": "N502-11",
+      "route": "TERM. SACOMÃ / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N505-11",
+      "route": "TERM. SACOMÃ / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N506-11",
+      "route": "TERM. SACOMÃ / METRÔ VL. MADALENA",
+      "highlight": false
+    },
+    {
+      "code": "N508-11",
+      "route": "TERM. SACOMÃ / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N534-11",
+      "route": "TERM. SACOMÃ / VL. ARAPUÁ",
+      "highlight": false
+    },
+    {
+      "code": "N535-11",
+      "route": "TERM. SACOMÃ / JD. CELESTE",
+      "highlight": false
+    },
+    {
+      "code": "N536-11",
+      "route": "TERM. SACOMÃ / JD. ITÁPOLIS",
+      "highlight": false
+    },
+    {
+      "code": "N538-11",
+      "route": "TERM. SACOMÃ / JD. CELESTE",
+      "highlight": false
+    },
+    {
+      "code": "N539-11",
+      "route": "TERM. SACOMÃ / HOSP. HELIÓPOLIS",
+      "highlight": false
+    }
+  ]
+}

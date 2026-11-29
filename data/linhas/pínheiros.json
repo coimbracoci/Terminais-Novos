@@ -1,0 +1,217 @@
+{
+  "id": "pinheiros",
+  "nome": "Terminal Pinheiros",
+  "historico": "Inaugurado em 2013 na Zona Oeste de São Paulo e integrado diretamente às estações Pinheiros da Linha 4-Amarela do Metrô e da Linha 9-Esmeralda da CPTM, o Terminal Pinheiros é um dos mais modernos e estratégicos complexos intermodais da capital. Situado no coração do eixo empresarial da Marginal Pinheiros e da Avenida Faria Lima, ele articula dezenas de linhas troncais e inter-regionais provenientes das zonas Norte, Sul, Oeste e do Centro — conectando regiões como Tucuruvi, Santana, Cachoeirinha, Santo Amaro, Jardim Ângela, Campo Limpo, Capelinha, Rio Pequeno e Parque Dom Pedro II à rede metroferroviária.",
+  "linhas": [
+    {
+      "code": "107T-10",
+      "route": "METRÔ TUCURUVI / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "199D-10",
+      "route": "CONEXÃO VL. IÓRIO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "208M-10",
+      "route": "METRÔ SANTANA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "209P-1",
+      "route": "CACHOEIRINHA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "209P-10",
+      "route": "CACHOEIRINHA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "477A-10",
+      "route": "SACOMÃ / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "5100-10",
+      "route": "TERM. PINHEIROS / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "637A-10",
+      "route": "TERM. JD. ÂNGELA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "637A-21",
+      "route": "VL. REMO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "637A-25",
+      "route": "PIRAPORINHA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "637A-26",
+      "route": "TERM. GUARAPIRANGA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "637P-10",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "647P-10",
+      "route": "COHAB ADVENTISTA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "648P-10",
+      "route": "TERM. CAPELINHA / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "709M-10",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "709P-10",
+      "route": "EST. STO. AMARO/GUIDO CALOI / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "719P-10",
+      "route": "TERM. PINHEIROS / TERM. PRINC. ISABEL",
+      "highlight": true
+    },
+    {
+      "code": "771P-10",
+      "route": "JD. JOÃO XXIII / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "771P-42",
+      "route": "JD. JOÃO XXIII / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "809A-10",
+      "route": "JD. D'ABRIL / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "809D-10",
+      "route": "COHAB EDUCANDÁRIO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "809P-10",
+      "route": "TERM. CAMPO LIMPO / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "809R-10",
+      "route": "RIO PEQUENO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "846M-10",
+      "route": "VL. PIAUÍ / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "9051-10",
+      "route": "LAPA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "909T-1",
+      "route": "TERM. PINHEIROS / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "909T-10",
+      "route": "TERM. PINHEIROS / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "930P-10",
+      "route": "TERM. PQ. D. PEDRO II / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "N202-11",
+      "route": "METRÔ SANTANA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N205-11",
+      "route": "TERM. CACHOEIRINHA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N307-11",
+      "route": "TERM. PQ. D. PEDRO II / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N505-11",
+      "route": "TERM. SACOMÃ / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N603-11",
+      "route": "METRÔ JABAQUARA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N705-11",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N706-11",
+      "route": "TERM. CAMPO LIMPO / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N742-11",
+      "route": "TERM. JOÃO DIAS / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N802-11",
+      "route": "TERM. PINHEIROS / TERM. PQ. D. PEDRO II",
+      "highlight": false
+    },
+    {
+      "code": "N833-11",
+      "route": "TERM. PINHEIROS / CEASA",
+      "highlight": false
+    },
+    {
+      "code": "N834-11",
+      "route": "TERM. LAPA / TERM. PINHEIROS",
+      "highlight": false
+    },
+    {
+      "code": "N835-11",
+      "route": "TERM. PINHEIROS / JD. JOÃO XXIII",
+      "highlight": false
+    },
+    {
+      "code": "N836-11",
+      "route": "TERM. PINHEIROS / PQ. CONTINENTAL",
+      "highlight": false
+    },
+    {
+      "code": "N842-11",
+      "route": "TERM. PINHEIROS / COHAB RAPOSO TAVARES",
+      "highlight": false
+    }
+  ]
+}
