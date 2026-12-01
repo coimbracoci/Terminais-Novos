@@ -4,16 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mobilidade SP — Terminais e Transporte Coletivo de São Paulo</title>
-    
-    <!-- Fontes: Cormorant Garamond (Editorial) + Plus Jakarta Sans & Open Sans -->
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Open+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-    <!-- FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Leaflet CSS -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-    
+
     <style>
         :root {
             --primary-dark: #0046C0;
@@ -24,445 +21,182 @@
             --text-main: #1E293B;
             --text-muted: #64748B;
             --border-light: #E2E8F0;
+            --danger: #dc2626;
+            --ok: #10B981;
             --shadow: 0 4px 12px rgba(0, 70, 192, 0.06);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Open Sans', sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Open Sans', sans-serif; }
 
-        body {
-            background-color: var(--bg-page);
-            color: var(--text-main);
-            line-height: 1.6;
-        }
+        body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.6; }
 
-        /* ============================================================ */
-        /* BARRA SUPERIOR MINIMALISTA (ESTILO VISUAL POETRY)            */
-        /* ============================================================ */
+        /* ---------- Barra superior ---------- */
         .top-navbar {
             background-color: var(--bg-white);
             border-bottom: 1px solid var(--border-light);
             padding: 1.2rem 2rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 2.8rem;
-            flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 1100;
+            display: flex; justify-content: center; align-items: center;
+            gap: 2.8rem; flex-wrap: wrap;
         }
 
         .nav-link-btn {
-            background: none;
-            border: none;
+            background: none; border: none;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            cursor: pointer;
-            padding: 0.4rem 0;
-            position: relative;
+            font-size: 0.78rem; font-weight: 600;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--text-muted); cursor: pointer;
+            padding: 0.4rem 0; position: relative;
             transition: color 0.25s ease;
         }
-
-        .nav-link-btn:hover,
-        .nav-link-btn.active {
-            color: var(--primary-dark);
-        }
-
+        .nav-link-btn:hover, .nav-link-btn.active { color: var(--primary-dark); }
         .nav-link-btn.active::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 2px;
-            background-color: var(--primary-dark);
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 2px; background-color: var(--primary-dark);
         }
 
-        /* Logo Centralizada */
-        .brand-center {
-            text-align: center;
-            cursor: pointer;
-            padding: 0 1rem;
-        }
-
+        .brand-center { text-align: center; cursor: pointer; padding: 0 1rem; }
         .brand-center .brand-monogram {
-            font-family: 'Cormorant Garamond', serif;
-            font-style: italic;
-            font-size: 1.4rem;
-            color: var(--primary-dark);
-            line-height: 1;
-            display: block;
-            margin-bottom: -4px;
+            font-family: 'Cormorant Garamond', serif; font-style: italic;
+            font-size: 1.4rem; color: var(--primary-dark);
+            line-height: 1; display: block; margin-bottom: -4px;
         }
-
         .brand-center .brand-title {
-            font-family: 'Cormorant Garamond', serif;
-            font-size: 1.35rem;
-            font-weight: 600;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: var(--text-main);
-            display: block;
+            font-family: 'Cormorant Garamond', serif; font-size: 1.35rem; font-weight: 600;
+            letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-main); display: block;
         }
-
         .brand-center .brand-sub {
-            font-size: 0.58rem;
-            letter-spacing: 0.25em;
-            text-transform: uppercase;
-            color: var(--text-muted);
-            display: block;
-            margin-top: -2px;
+            font-size: 0.58rem; letter-spacing: 0.25em; text-transform: uppercase;
+            color: var(--text-muted); display: block; margin-top: -2px;
         }
 
-        /* ============================================================ */
-        /* HERO BANNER FULL-WIDTH COM A FOTO DO ÔNIBUS ELÉTRICO (.webp)  */
-        /* ============================================================ */
+        /* ---------- Hero ---------- */
         .hero-fullscreen {
-            position: relative;
-            width: 100%;
-            height: calc(100vh - 82px);
-            min-height: 520px;
-            max-height: 780px;
-            background-image: linear-gradient(
-                to bottom,
-                rgba(15, 23, 42, 0.35),
-                rgba(15, 23, 42, 0.58)
-            ), url("{{ url_for('static', filename='img/onibus-hero.webp') }}");
-            background-size: cover;
-            background-position: center 45%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            color: #ffffff;
-            padding: 2rem;
+            position: relative; width: 100%;
+            height: calc(100vh - 82px); min-height: 520px; max-height: 780px;
+            background-color: #1e3a6e;
+            background-image: linear-gradient(to bottom, rgba(15,23,42,0.35), rgba(15,23,42,0.58)),
+                              url("{{ url_for('static', filename='img/onibus-hero.webp') }}");
+            background-size: cover; background-position: center 45%;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: #ffffff; padding: 2rem;
         }
-
         .hero-fullscreen h1 {
             font-family: 'Cormorant Garamond', serif;
-            font-size: clamp(2.8rem, 6vw, 4.8rem);
-            font-weight: 500;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            line-height: 1.1;
-            margin-bottom: 0.8rem;
-            text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+            font-size: clamp(2.8rem, 6vw, 4.8rem); font-weight: 500;
+            letter-spacing: 0.12em; text-transform: uppercase; line-height: 1.1;
+            margin-bottom: 0.8rem; text-shadow: 0 2px 16px rgba(0,0,0,0.35);
         }
-
         .hero-fullscreen p {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: clamp(0.75rem, 1.4vw, 0.95rem);
-            font-weight: 500;
-            letter-spacing: 0.26em;
-            text-transform: uppercase;
-            opacity: 0.92;
-            max-width: 760px;
-            text-shadow: 0 1px 10px rgba(0, 0, 0, 0.4);
+            font-size: clamp(0.75rem, 1.4vw, 0.95rem); font-weight: 500;
+            letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.92;
+            max-width: 760px; text-shadow: 0 1px 10px rgba(0,0,0,0.4);
         }
-
         .hero-scroll-btn {
-            position: absolute;
-            bottom: 28px;
-            background: none;
-            border: none;
-            color: #ffffff;
-            font-size: 1.4rem;
-            cursor: pointer;
-            opacity: 0.85;
+            position: absolute; bottom: 28px; background: none; border: none; color: #fff;
+            font-size: 1.4rem; cursor: pointer; opacity: 0.85;
             transition: transform 0.25s ease, opacity 0.25s ease;
         }
+        .hero-scroll-btn:hover { transform: translateY(4px); opacity: 1; }
 
-        .hero-scroll-btn:hover {
-            transform: translateY(4px);
-            opacity: 1;
-        }
+        /* ---------- Abas ---------- */
+        .tab-content { display: none; animation: fadeIn 0.35s ease; }
+        .tab-content.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Controle das Abas */
-        .tab-content {
-            display: none;
-            animation: fadeIn 0.35s ease;
-        }
+        .container { max-width: 1200px; margin: 3rem auto; padding: 0 1.5rem; }
 
-        .tab-content.active {
-            display: block;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* Container Interno das Seções */
-        .container {
-            max-width: 1200px;
-            margin: 3rem auto;
-            padding: 0 1.5rem;
-        }
-
-        /* Cards Institucionais */
         .hero-card {
-            background: var(--bg-white);
-            border-radius: 14px;
-            padding: 2.2rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-light);
+            background: var(--bg-white); border-radius: 14px; padding: 2.2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border-light);
             border-left: 6px solid var(--primary-dark);
         }
-
         .hero-card h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary-dark);
-            font-size: 1.65rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
+            font-size: 1.65rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
         }
-
-        .hero-card p {
-            color: var(--text-main);
-            font-size: 1.02rem;
-            margin-bottom: 1rem;
-            text-align: justify;
-        }
+        .hero-card p { color: var(--text-main); font-size: 1.02rem; margin-bottom: 1rem; text-align: justify; }
 
         .cta-banner {
             background: linear-gradient(135deg, var(--accent-blue), #ffffff);
-            border: 1px solid #D0E1FD;
-            border-radius: 12px;
-            padding: 1.6rem;
-            margin-top: 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
+            border: 1px solid #D0E1FD; border-radius: 12px; padding: 1.6rem; margin-top: 1.5rem;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
         }
-
-        .cta-banner h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary-dark);
-            font-size: 1.25rem;
-            margin-bottom: 0.3rem;
-        }
-
-        .cta-banner p {
-            margin-bottom: 0;
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
+        .cta-banner h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark); font-size: 1.25rem; margin-bottom: 0.3rem; }
+        .cta-banner p { margin-bottom: 0; color: var(--text-muted); font-size: 0.95rem; }
 
         .btn-primary-blue {
-            background: var(--primary-dark);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 10px;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 0.92rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            background: var(--primary-dark); color: white; border: none; padding: 0.8rem 1.5rem;
+            border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem;
+            font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s;
+            display: inline-flex; align-items: center; gap: 8px;
         }
+        .btn-primary-blue:hover { background: var(--primary-medium); transform: translateY(-2px); }
+        .btn-green { background-color: var(--ok); }
+        .btn-green:hover { background-color: #059669; }
 
-        .btn-primary-blue:hover {
-            background: var(--primary-medium);
-            transform: translateY(-2px);
-        }
-
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-            gap: 1.8rem;
-            margin-bottom: 2.5rem;
-        }
-
+        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.8rem; margin-bottom: 2.5rem; }
         .article-card {
-            background: var(--bg-white);
-            border-radius: 14px;
-            padding: 2rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-light);
-            border-top: 5px solid var(--primary-dark);
+            background: var(--bg-white); border-radius: 14px; padding: 2rem; box-shadow: var(--shadow);
+            border: 1px solid var(--border-light); border-top: 5px solid var(--primary-dark);
         }
-
         .article-card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary-dark);
-            font-size: 1.35rem;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
+            font-size: 1.35rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
         }
+        .article-card p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 1rem; text-align: justify; }
 
-        .article-card p {
-            color: var(--text-muted);
-            font-size: 0.98rem;
-            margin-bottom: 1rem;
-            text-align: justify;
-        }
-
-        .legend-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 12px;
-            margin-top: 1rem;
-        }
-
+        .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 1rem; }
         .legend-item {
-            background: var(--bg-page);
-            padding: 0.8rem 1rem;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border: 1px solid var(--border-light);
+            background: var(--bg-page); padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.9rem;
+            font-weight: 600; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-light);
         }
+        .color-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
 
-        .color-dot {
-            width: 16px;
-            height: 16px;
-            border-radius: 50%;
-            flex-shrink: 0;
-        }
-
-        /* --- ABA TERMINAIS & LINHAS --- */
+        /* ---------- Terminais ---------- */
         .terminal-selector-bar {
-            background: var(--bg-white);
-            padding: 1.5rem;
-            border-radius: 14px;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-light);
-            margin-bottom: 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 1rem;
-            border-left: 6px solid var(--primary-dark);
+            background: var(--bg-white); padding: 1.5rem; border-radius: 14px; box-shadow: var(--shadow);
+            border: 1px solid var(--border-light); margin-bottom: 2rem; display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-left: 6px solid var(--primary-dark);
         }
-
         .terminal-selector-bar label {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-weight: 700;
-            color: var(--primary-dark);
-            font-size: 1.1rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--primary-dark);
+            font-size: 1.1rem; display: flex; align-items: center; gap: 8px;
         }
-
         .terminal-selector-bar select {
-            flex: 1;
-            max-width: 440px;
-            padding: 0.75rem 1rem;
-            border: 1px solid var(--border-light);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            font-weight: 500;
-            outline: none;
-            background: var(--bg-page);
-            cursor: pointer;
+            flex: 1; max-width: 440px; padding: 0.75rem 1rem; border: 1px solid var(--border-light);
+            border-radius: 10px; font-size: 0.95rem; font-weight: 500; outline: none;
+            background: var(--bg-page); cursor: pointer;
         }
 
         .history-section, .lines-container {
-            background: var(--bg-white);
-            border-radius: 14px;
-            padding: 2rem 2.2rem;
-            margin-bottom: 2rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-light);
+            background: var(--bg-white); border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 2rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border-light);
         }
-
         .history-section h2, .lines-header h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary-dark);
-            font-size: 1.55rem;
-            margin-bottom: 0.8rem;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
+            font-size: 1.55rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;
         }
+        .lines-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
 
-        .lines-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            margin-bottom: 1.8rem;
-        }
-
-        .search-box {
-            position: relative;
-            flex: 1;
-            max-width: 400px;
-        }
-
+        .search-box { position: relative; flex: 1; max-width: 400px; }
         .search-box input {
-            width: 100%;
-            padding: 0.75rem 1rem 0.75rem 2.5rem;
-            border: 1px solid var(--border-light);
-            border-radius: 10px;
-            font-size: 0.95rem;
-            outline: none;
-            background: var(--bg-page);
+            width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid var(--border-light);
+            border-radius: 10px; font-size: 0.95rem; outline: none; background: var(--bg-page);
         }
+        .search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
-        .search-box i {
-            position: absolute;
-            left: 1rem;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-        }
-
-        .grid-lines {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
+        .grid-lines { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
 
         .line-card {
-            background: var(--bg-page);
-            border-radius: 10px;
-            padding: 1.2rem;
-            border: 1px solid var(--border-light);
-            border-left: 6px solid var(--border-light);
-            transition: all 0.2s ease;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
+            background: var(--bg-page); border-radius: 10px; padding: 1.2rem;
+            border: 1px solid var(--border-light); border-left: 6px solid var(--border-light);
+            transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between;
         }
+        .line-card:hover { background: #fff; box-shadow: 0 6px 15px rgba(0,70,192,0.06); transform: translateY(-2px); }
+        .line-card.highlight { background: linear-gradient(to right, var(--accent-blue), #ffffff); }
 
-        .line-card:hover {
-            background: #fff;
-            box-shadow: 0 6px 15px rgba(0, 70, 192, 0.06);
-            transform: translateY(-2px);
-        }
-
-        .line-card.highlight {
-            background: linear-gradient(to right, var(--accent-blue), #ffffff);
-        }
-
-        /* Cores Oficiais SPTrans */
         .line-card.area-1 { border-left: 6px solid #81c784 !important; }
         .line-card.area-2 { border-left: 6px solid #0046C0 !important; }
         .line-card.area-3 { border-left: 6px solid #fbc02d !important; }
@@ -474,309 +208,104 @@
         .line-card.area-noturna { border-left: 6px solid #37474f !important; background: #e2e8f0 !important; }
 
         .line-number {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 0.3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700;
+            color: var(--text-main); margin-bottom: 0.3rem; display: flex; justify-content: space-between; align-items: center;
         }
-
         .badge-destaque {
-            background: var(--primary-dark);
-            color: white;
-            font-size: 0.7rem;
-            padding: 3px 9px;
-            border-radius: 20px;
-            font-weight: 600;
-            text-transform: uppercase;
+            background: var(--primary-dark); color: white; font-size: 0.7rem; padding: 3px 9px;
+            border-radius: 20px; font-weight: 600; text-transform: uppercase;
         }
+        .line-route { font-size: 0.93rem; color: var(--text-main); font-weight: 500; }
 
-        .line-route {
-            font-size: 0.93rem;
-            color: var(--text-main);
-            font-weight: 500;
+        .line-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+        .btn-vivo, .btn-itinerario, .btn-mapa {
+            background: transparent; border: 1.5px solid var(--primary-dark); color: var(--primary-dark);
+            padding: 5px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 5px; transition: all 0.2s;
         }
-
-        .line-actions {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-        }
-
-        .btn-vivo, .btn-itinerario {
-            background: transparent;
-            border: 1.5px solid var(--primary-dark);
-            color: var(--primary-dark);
-            padding: 5px 10px;
-            border-radius: 6px;
-            font-size: 0.8rem;
-            font-weight: 600;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            transition: all 0.2s;
-        }
-
-        .btn-vivo:hover, .btn-itinerario:hover {
-            background: var(--primary-dark);
-            color: white;
-        }
+        .btn-vivo:hover, .btn-itinerario:hover, .btn-mapa:hover { background: var(--primary-dark); color: white; }
 
         .live-status-box, .itinerary-box {
-            margin-top: 10px;
-            padding: 10px;
-            background: #ffffff;
-            border-radius: 8px;
-            border: 1px dashed var(--border-light);
-            font-size: 0.83rem;
-            color: var(--text-main);
-            display: none;
+            margin-top: 10px; padding: 10px; background: #ffffff; border-radius: 8px;
+            border: 1px dashed var(--border-light); font-size: 0.83rem; color: var(--text-main); display: none;
         }
-
-        .itinerary-box .itin-direction strong {
-            color: var(--primary-dark);
-            display: block;
-            margin-bottom: 2px;
-        }
-
+        .itinerary-box .itin-direction strong { color: var(--primary-dark); display: block; margin-bottom: 2px; }
         .itin-streets {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-            background: var(--bg-page);
-            padding: 6px 8px;
-            border-radius: 6px;
-            margin-top: 4px;
-            max-height: 90px;
-            overflow-y: auto;
+            font-size: 0.78rem; color: var(--text-muted); background: var(--bg-page);
+            padding: 6px 8px; border-radius: 6px; margin-top: 4px; max-height: 90px; overflow-y: auto;
         }
+        .erro-txt { color: var(--danger); }
 
-        /* --- ABA OLHO VIVO --- */
-        .olho-vivo-search-bar {
-            display: flex;
-            gap: 1rem;
-            margin-top: 1.5rem;
-            flex-wrap: wrap;
-            align-items: center;
+        /* ---------- Olho Vivo ---------- */
+        .olho-vivo-search-bar { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; align-items: center; }
+        .olho-vivo-search-bar select {
+            padding: 0.75rem 1rem; border: 1px solid var(--border-light); border-radius: 10px;
+            font-size: 0.95rem; background: var(--bg-page); outline: none; cursor: pointer;
         }
-
-        .olho-vivo-layout {
-            display: grid;
-            grid-template-columns: 1fr 380px;
-            gap: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-
+        .olho-vivo-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; margin-bottom: 2.5rem; }
         .map-container-card, .vehicles-sidebar-card {
-            background: var(--bg-white);
-            border-radius: 14px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-            border: 1px solid var(--border-light);
+            background: var(--bg-white); border-radius: 14px; padding: 1.5rem;
+            box-shadow: var(--shadow); border: 1px solid var(--border-light);
         }
-
-        #mapaOlhoVivo {
-            width: 100%;
-            height: 520px;
-            border-radius: 10px;
-            z-index: 1;
-        }
+        #mapaOlhoVivo { width: 100%; height: 520px; border-radius: 10px; z-index: 1; }
 
         .vehicles-sidebar-card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--primary-dark);
-            font-size: 1.2rem;
-            margin-bottom: 0.4rem;
-            display: flex;
-            align-items: center;
-            gap: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
+            font-size: 1.2rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 8px;
         }
-
-        .refresh-status {
-            font-size: 0.82rem;
-            color: #10B981;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .vehicle-list-scroll {
-            max-height: 430px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-
+        .refresh-status { font-size: 0.82rem; color: var(--ok); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
+        .vehicle-list-scroll { max-height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
         .vehicle-item-card {
-            background: var(--bg-page);
-            border: 1px solid var(--border-light);
-            border-radius: 8px;
-            padding: 10px 12px;
-            font-size: 0.88rem;
+            background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 8px;
+            padding: 10px 12px; font-size: 0.88rem; cursor: pointer;
         }
-
-        .vehicle-item-card .car-header {
-            display: flex;
-            justify-content: space-between;
-            font-weight: 700;
-            color: var(--primary-dark);
-        }
-
-        .sentido-tag {
-            font-size: 0.72rem;
-            background: #DBEAFE;
-            color: #1E40AF;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: 600;
-        }
+        .vehicle-item-card:hover { background: #fff; border-color: var(--primary-dark); }
+        .vehicle-item-card .car-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-dark); }
+        .vehicle-item-card .car-sub { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
+        .sentido-tag { font-size: 0.72rem; background: #DBEAFE; color: #1E40AF; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
+        .sentido-tag.volta { background: #FEF3C7; color: #92400E; }
 
         @media (max-width: 900px) {
-            .olho-vivo-layout {
-                grid-template-columns: 1fr;
-            }
-            .top-navbar {
-                gap: 1.2rem;
-                padding: 1rem;
-            }
+            .olho-vivo-layout { grid-template-columns: 1fr; }
+            .top-navbar { gap: 1.2rem; padding: 1rem; }
         }
 
-        /* Chatbot Flutuante */
+        /* ---------- Chat ---------- */
         .chat-widget-btn {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: var(--primary-dark);
-            color: white;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.6rem;
-            box-shadow: 0 6px 20px rgba(0, 70, 192, 0.35);
-            cursor: pointer;
-            z-index: 1000;
+            position: fixed; bottom: 30px; right: 30px; background: var(--primary-dark); color: white;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; box-shadow: 0 6px 20px rgba(0,70,192,0.35); cursor: pointer; z-index: 1000;
             transition: transform 0.3s, background 0.3s;
         }
-
-        .chat-widget-btn:hover {
-            transform: scale(1.08);
-            background: var(--primary-medium);
-        }
-
+        .chat-widget-btn:hover { transform: scale(1.08); background: var(--primary-medium); }
         .chat-container {
-            position: fixed;
-            bottom: 105px;
-            right: 30px;
-            width: 370px;
-            height: 480px;
-            background: white;
-            border-radius: 14px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-            flex-direction: column;
-            z-index: 1000;
-            overflow: hidden;
-            display: none;
-            border: 1px solid var(--border-light);
+            position: fixed; bottom: 105px; right: 30px; width: 370px; max-width: calc(100vw - 40px); height: 480px;
+            background: white; border-radius: 14px; box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            flex-direction: column; z-index: 1000; overflow: hidden; display: none; border: 1px solid var(--border-light);
         }
-
         .chat-header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium));
-            color: white;
-            padding: 1rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium)); color: white;
+            padding: 1rem; display: flex; justify-content: space-between; align-items: center;
         }
-
-        .close-chat {
-            background: none;
-            border: none;
-            color: white;
-            font-size: 1.3rem;
-            cursor: pointer;
-        }
-
-        .chat-messages {
-            flex: 1;
-            padding: 1rem;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: var(--bg-page);
-        }
-
-        .message {
-            max-width: 82%;
-            padding: 0.75rem;
-            border-radius: 10px;
-            font-size: 0.9rem;
-        }
-
-        .message.bot {
-            background: var(--bg-white);
-            border: 1px solid var(--border-light);
-            align-self: flex-start;
-        }
-
-        .message.user {
-            background: var(--primary-dark);
-            color: white;
-            align-self: flex-end;
-        }
-
-        .chat-input-area {
-            padding: 0.8rem;
-            background: white;
-            display: flex;
-            gap: 8px;
-            border-top: 1px solid var(--border-light);
-        }
-
-        .chat-input-area input {
-            flex: 1;
-            padding: 0.6rem 0.8rem;
-            border: 1px solid var(--border-light);
-            background: var(--bg-page);
-            border-radius: 8px;
-            outline: none;
-        }
-
-        .chat-input-area button {
-            background: var(--primary-dark);
-            color: white;
-            border: none;
-            padding: 0 1rem;
-            border-radius: 8px;
-            cursor: pointer;
-        }
+        .chat-header h3 { font-size: 1rem; }
+        .close-chat { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; }
+        .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--bg-page); }
+        .message { max-width: 82%; padding: 0.75rem; border-radius: 10px; font-size: 0.9rem; }
+        .message.bot { background: var(--bg-white); border: 1px solid var(--border-light); align-self: flex-start; }
+        .message.user { background: var(--primary-dark); color: white; align-self: flex-end; }
+        .chat-input-area { padding: 0.8rem; background: white; display: flex; gap: 8px; border-top: 1px solid var(--border-light); }
+        .chat-input-area input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid var(--border-light); background: var(--bg-page); border-radius: 8px; outline: none; }
+        .chat-input-area button { background: var(--primary-dark); color: white; border: none; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
 
         footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            border-top: 1px solid var(--border-light);
-            background: white;
-            margin-top: 3rem;
+            text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;
+            border-top: 1px solid var(--border-light); background: white; margin-top: 3rem;
         }
     </style>
 </head>
 <body>
 
-    <!-- ========================================================= -->
-    <!-- BARRA DE NAVEGAÇÃO SUPERIOR MINIMALISTA                    -->
-    <!-- ========================================================= -->
+    <!-- ================= BARRA SUPERIOR ================= -->
     <header class="top-navbar">
         <button class="nav-link-btn active" id="btn-tab-inicio" onclick="abrirAba('inicio')">Início</button>
         <button class="nav-link-btn" id="btn-tab-terminais" onclick="abrirAba('terminais')">Terminais</button>
@@ -791,12 +320,8 @@
         <button class="nav-link-btn" onclick="abrirAba('inicio', true)">Sobre a Rede</button>
     </header>
 
-    <!-- ========================================================= -->
-    <!-- ABA 1: INÍCIO (HERO FULLSCREEN + CONTEÚDO)                -->
-    <!-- ========================================================= -->
+    <!-- ================= ABA INÍCIO ================= -->
     <div id="tab-inicio" class="tab-content active">
-        
-        <!-- Banner Editorial Full-Width com Foto do Ônibus Elétrico (.webp) -->
         <section class="hero-fullscreen">
             <h1>Mobilidade SP</h1>
             <p>Terminais Urbanos, Linhas Municipais &bull; Rastreamento em Tempo Real</p>
@@ -809,18 +334,18 @@
             <section class="hero-card">
                 <h2><i class="fa-solid fa-compass"></i> Para que serve o Mobilidade SP?</h2>
                 <p>
-                    Este portal foi desenvolvido para oferecer acesso rápido, organizado e centralizado a informações completas sobre todos os terminais de ônibus da cidade de São Paulo, suas linhas operacionais, itinerários detalhados de ida e volta e conexões estratégicas.
+                    Este portal foi desenvolvido para oferecer acesso rápido, organizado e centralizado a informações sobre os terminais de ônibus da cidade de São Paulo, suas linhas operacionais e o rastreamento dos veículos em tempo real.
                 </p>
                 <div class="cta-banner">
                     <div>
                         <h3>Consulte agora os terminais ou o mapa ao vivo</h3>
-                        <p>Explore dezenas de terminais cadastrados ou acompanhe a frota nas ruas em tempo real.</p>
+                        <p>Explore os terminais cadastrados ou acompanhe a frota nas ruas em tempo real.</p>
                     </div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="btn-primary-blue" onclick="abrirAba('terminais')">
                             Ver Terminais <i class="fa-solid fa-arrow-right"></i>
                         </button>
-                        <button class="btn-primary-blue" style="background-color: #10B981;" onclick="abrirAba('olhovivo')">
+                        <button class="btn-primary-blue btn-green" onclick="abrirAba('olhovivo')">
                             Abrir Olho Vivo <i class="fa-solid fa-satellite-dish"></i>
                         </button>
                     </div>
@@ -858,14 +383,12 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ABA 2: TERMINAIS & LINHAS                                 -->
-    <!-- ========================================================= -->
+    <!-- ================= ABA TERMINAIS ================= -->
     <div id="tab-terminais" class="tab-content">
         <div class="container">
             <div class="terminal-selector-bar">
                 <label for="terminalSelect"><i class="fa-solid fa-location-dot"></i> Selecionar Terminal:</label>
-                <select id="terminalSelect" onchange="mudarTerminal(this.value)"></select>
+                <select id="terminalSelect"></select>
             </div>
 
             <section class="history-section">
@@ -878,7 +401,7 @@
                     <h2><i class="fa-solid fa-bus"></i> Linhas Operacionais</h2>
                     <div class="search-box">
                         <i class="fa-solid fa-search"></i>
-                        <input type="text" id="searchInput" placeholder="Filtrar por código ou destino..." onkeyup="filterLines()">
+                        <input type="text" id="searchInput" placeholder="Filtrar por código ou destino...">
                     </div>
                 </div>
                 <div class="grid-lines" id="linesGrid"></div>
@@ -886,20 +409,23 @@
         </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- ABA 3: OLHO VIVO                                          -->
-    <!-- ========================================================= -->
+    <!-- ================= ABA OLHO VIVO ================= -->
     <div id="tab-olhovivo" class="tab-content">
         <div class="container">
-            <section class="hero-card" style="border-left-color: #10B981;">
+            <section class="hero-card" style="border-left-color: var(--ok);">
                 <h2><i class="fa-solid fa-map-location-dot"></i> Olho Vivo — Rastreamento em Tempo Real</h2>
-                <p>Consulte a posição exata dos ônibus de uma linha nas ruas de São Paulo (Ida e Volta) com atualização automática a cada 30 segundos.</p>
+                <p>Consulte a posição dos ônibus de uma linha nas ruas de São Paulo, com atualização automática a cada 30 segundos.</p>
                 <div class="olho-vivo-search-bar">
-                    <div class="search-box" style="max-width: 420px; flex: 1;">
+                    <div class="search-box" style="max-width:420px; flex:1;">
                         <i class="fa-solid fa-bus"></i>
-                        <input type="text" id="olhoVivoInput" placeholder="Ex: 4010-10, 5110-10, 637A-10..." onkeypress="handleOlhoVivoKey(event)">
+                        <input type="text" id="olhoVivoInput" placeholder="Ex: 5105-10, 4010-10, 637A-10..." autocomplete="off">
                     </div>
-                    <button class="btn-primary-blue" onclick="iniciarOlhoVivo()" style="background-color: #10B981;">
+                    <select id="olhoVivoSentido" title="Sentido">
+                        <option value="">Ida e volta</option>
+                        <option value="1">Somente ida</option>
+                        <option value="2">Somente volta</option>
+                    </select>
+                    <button class="btn-primary-blue btn-green" id="btnRastrear">
                         <i class="fa-solid fa-satellite-dish"></i> Rastrear Linha
                     </button>
                 </div>
@@ -912,10 +438,10 @@
                 <div class="vehicles-sidebar-card">
                     <h3><i class="fa-solid fa-list-check"></i> Frota Monitorada</h3>
                     <div id="statusAutoRefresh" class="refresh-status">
-                        <i class="fa-solid fa-circle-dot" style="font-size: 8px;"></i> Sistema pronto para busca
+                        <i class="fa-solid fa-circle-dot" style="font-size:8px;"></i> Sistema pronto para busca
                     </div>
                     <div class="vehicle-list-scroll" id="vehicleListContainer">
-                        <p style="color: var(--text-muted); text-align: center; margin-top: 3rem; font-size: 0.9rem;">
+                        <p style="color:var(--text-muted); text-align:center; margin-top:3rem; font-size:0.9rem;">
                             Digite uma linha acima e clique em Rastrear.
                         </p>
                     </div>
@@ -924,7 +450,7 @@
         </div>
     </div>
 
-    <!-- Chatbot Flutuante -->
+    <!-- ================= CHAT ================= -->
     <div class="chat-widget-btn" onclick="toggleChat()" title="Abrir Assistente Virtual">
         <i class="fa-solid fa-comments"></i>
     </div>
@@ -940,42 +466,77 @@
             </div>
         </div>
         <div class="chat-input-area">
-            <input type="text" id="userInput" placeholder="Digite sua dúvida..." onkeypress="handleKeyPress(event)">
+            <input type="text" id="userInput" placeholder="Digite sua dúvida..." maxlength="500">
             <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></button>
         </div>
     </div>
 
     <footer>
-        <p>&copy; 2026 Mobilidade SP - Portal de Informações sobre Terminais e Linhas Urbanas de São Paulo.</p>
+        <p>&copy; <span id="anoAtual">2026</span> Mobilidade SP - Portal de Informações sobre Terminais e Linhas Urbanas de São Paulo.</p>
     </footer>
 
-    <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <script>
+        // ======================================================
+        // ESTADO
+        // ======================================================
         let currentLines = [];
         let currentTerminalId = '';
         let mapOlhoVivo = null;
         let markersLayer = null;
         let timerOlhoVivo = null;
         let linhaAtualOlhoVivo = '';
+        let marcadoresPorPrefixo = {};
 
+        // ======================================================
+        // UTILIDADES
+        // ======================================================
+        function esc(valor) {
+            const d = document.createElement('div');
+            d.textContent = valor == null ? '' : String(valor);
+            return d.innerHTML;
+        }
+
+        // fetch que nunca quebra com respostas que não são JSON (ex.: HTML de 429/502)
+        async function fetchJSON(url, options) {
+            const resp = await fetch(url, options);
+            const tipo = resp.headers.get('content-type') || '';
+            if (!tipo.includes('json')) {
+                if (resp.status === 429) throw new Error('Muitas consultas em pouco tempo. Aguarde um instante.');
+                throw new Error(`Servidor respondeu ${resp.status}.`);
+            }
+            const data = await resp.json();
+            if (!resp.ok && !data.erro) data.erro = `Erro ${resp.status}.`;
+            return data;
+        }
+
+        // ======================================================
+        // NAVEGAÇÃO
+        // ======================================================
         function abrirAba(nomeAba, rolarSobre = false) {
-            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
-            document.querySelectorAll('.nav-link-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-link-btn').forEach(b => b.classList.remove('active'));
 
             document.getElementById(`tab-${nomeAba}`).classList.add('active');
             const btnAtivo = document.getElementById(`btn-tab-${nomeAba}`);
             if (btnAtivo && !rolarSobre) btnAtivo.classList.add('active');
 
-            if (rolarSobre) {
-                rolarParaConteudo();
-            } else {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+            if (rolarSobre) rolarParaConteudo();
+            else window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            if (nomeAba === 'olhovivo' && !mapOlhoVivo) {
-                setTimeout(initMap, 200);
+            if (nomeAba === 'olhovivo') {
+                if (!mapOlhoVivo) setTimeout(initMap, 150);
+                else setTimeout(() => mapOlhoVivo.invalidateSize(), 150);
+                // retoma a atualização automática se havia uma linha sendo rastreada
+                if (linhaAtualOlhoVivo && !timerOlhoVivo) {
+                    buscarDadosOlhoVivo();
+                    timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
+                }
+            } else if (timerOlhoVivo) {
+                // pausa fora da aba para poupar o limite de requisições
+                clearInterval(timerOlhoVivo);
+                timerOlhoVivo = null;
             }
         }
 
@@ -984,8 +545,12 @@
             if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
+        // ======================================================
+        // MAPA
+        // ======================================================
         function initMap() {
-            mapOlhoVivo = L.map('mapaOlhoVivo').setView([-23.5505, -46.6333], 12);
+            if (mapOlhoVivo) return;
+            mapOlhoVivo = L.map('mapaOlhoVivo').setView([-23.5505, -46.6333], 11);
             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 19,
                 attribution: '© OpenStreetMap contributors'
@@ -993,45 +558,48 @@
             markersLayer = L.layerGroup().addTo(mapOlhoVivo);
         }
 
+        // ======================================================
+        // TERMINAIS
+        // ======================================================
         async function carregarTerminais() {
             try {
-                const response = await fetch('/api/terminais');
-                const terminais = await response.json();
+                const terminais = await fetchJSON('/api/terminais');
                 const select = document.getElementById('terminalSelect');
                 select.innerHTML = '';
 
                 terminais.forEach(t => {
                     const option = document.createElement('option');
                     option.value = t.id;
-                    option.textContent = `${t.nome} (${t.regiao})`;
+                    option.textContent = t.regiao ? `${t.nome} (${t.regiao})` : t.nome;
                     select.appendChild(option);
                 });
 
                 if (terminais.length > 0) carregarDadosTerminal(terminais[0].id);
             } catch (error) {
-                console.error("Erro ao carregar terminais:", error);
+                console.error('Erro ao carregar terminais:', error);
+                document.getElementById('historyText').textContent = 'Não foi possível carregar os terminais agora.';
             }
         }
 
         async function carregarDadosTerminal(terminalId) {
             currentTerminalId = terminalId;
             try {
-                const response = await fetch(`/api/terminal/${terminalId}`);
-                const data = await response.json();
+                const data = await fetchJSON(`/api/terminal/${encodeURIComponent(terminalId)}`);
 
                 if (data.erro) {
-                    document.getElementById('historyText').textContent = "Dados em construção.";
+                    document.getElementById('historyText').textContent = 'Dados em construção.';
                     currentLines = [];
                     renderLines([]);
                     return;
                 }
 
-                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> ${data.nome}`;
+                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> ${esc(data.nome)}`;
                 document.getElementById('historyText').textContent = data.historico;
                 currentLines = data.linhas || [];
                 renderLines(currentLines);
             } catch (error) {
-                console.error("Erro ao carregar dados:", error);
+                console.error('Erro ao carregar dados:', error);
+                document.getElementById('historyText').textContent = 'Não foi possível carregar este terminal agora.';
             }
         }
 
@@ -1041,20 +609,10 @@
         }
 
         function obterClasseArea(codigo) {
-            if (codigo.startsWith('N')) return 'area-noturna';
-            const primeiroDigito = codigo.charAt(0);
-            switch (primeiroDigito) {
-                case '1': return 'area-1';
-                case '2': return 'area-2';
-                case '3': return 'area-3';
-                case '4': return 'area-4';
-                case '5': return 'area-5';
-                case '6': return 'area-6';
-                case '7': return 'area-7';
-                case '8': return 'area-8';
-                case '9': return 'area-2';
-                default: return '';
-            }
+            codigo = String(codigo || '');
+            if (codigo.toUpperCase().startsWith('N')) return 'area-noturna';
+            const mapa = { '1':'area-1','2':'area-2','3':'area-3','4':'area-4','5':'area-5','6':'area-6','7':'area-7','8':'area-8','9':'area-2' };
+            return mapa[codigo.charAt(0)] || '';
         }
 
         function renderLines(linesToRender) {
@@ -1062,51 +620,55 @@
             grid.innerHTML = '';
 
             if (linesToRender.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 2rem;">Nenhuma linha encontrada.</p>`;
+                grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:2rem;">Nenhuma linha encontrada.</p>`;
                 return;
             }
 
             linesToRender.forEach((line, index) => {
-                const classeArea = obterClasseArea(line.code);
-                const cardId = `live-box-${index}`;
+                const codigo = String(line.code || '');
+                const rota = String(line.route || '');
+                const liveId = `live-box-${index}`;
                 const itinId = `itin-box-${index}`;
-                const card = document.createElement('div');
-                card.className = `line-card ${line.highlight ? 'highlight' : ''} ${classeArea}`;
-                
-                let partesRota = line.route.split('/');
-                let origem = partesRota[0] ? partesRota[0].trim() : 'Origem';
-                let destino = partesRota[1] ? partesRota[1].trim() : 'Destino';
 
+                const partes = rota.split('/');
+                const origem = partes[0] ? partes[0].trim() : 'Origem';
+                const destino = partes[1] ? partes[1].trim() : 'Destino';
+
+                const card = document.createElement('div');
+                card.className = `line-card ${line.highlight ? 'highlight' : ''} ${obterClasseArea(codigo)}`;
                 card.innerHTML = `
                     <div>
                         <div class="line-number">
-                            <span>${line.code}</span>
+                            <span>${esc(codigo)}</span>
                             ${line.highlight ? '<span class="badge-destaque">Principal</span>' : ''}
                         </div>
-                        <div class="line-route">${line.route}</div>
+                        <div class="line-route">${esc(rota)}</div>
                     </div>
-                    
+
                     <div class="line-actions">
-                        <button class="btn-vivo" onclick="consultarTempoReal('${line.code}', '${cardId}')">
+                        <button class="btn-vivo" data-acao="vivo" data-code="${esc(codigo)}" data-box="${liveId}">
                             <i class="fa-solid fa-satellite-dish"></i> Ao Vivo
                         </button>
-                        <button class="btn-itinerario" onclick="carregarItinerarioRuaARua('${line.code}', '${itinId}')">
+                        <button class="btn-mapa" data-acao="mapa" data-code="${esc(codigo)}">
+                            <i class="fa-solid fa-map"></i> No Mapa
+                        </button>
+                        <button class="btn-itinerario" data-acao="itin" data-code="${esc(codigo)}" data-box="${itinId}">
                             <i class="fa-solid fa-route"></i> Itinerário
                         </button>
                     </div>
 
-                    <div class="live-status-box" id="${cardId}"></div>
-                    
+                    <div class="live-status-box" id="${liveId}"></div>
+
                     <div class="itinerary-box" id="${itinId}">
                         <div class="itin-direction">
                             <strong><i class="fa-solid fa-arrow-right"></i> Sentido Ida:</strong>
-                            <span>${origem} &rarr; ${destino}</span>
-                            <div class="itin-streets" id="${itinId}-ida">Carregando ruas de ida...</div>
+                            <span>${esc(origem)} &rarr; ${esc(destino)}</span>
+                            <div class="itin-streets" id="${itinId}-ida"></div>
                         </div>
-                        <div class="itin-direction" style="margin-top: 8px;">
+                        <div class="itin-direction" style="margin-top:8px;">
                             <strong><i class="fa-solid fa-arrow-left"></i> Sentido Volta:</strong>
-                            <span>${destino} &rarr; ${origem}</span>
-                            <div class="itin-streets" id="${itinId}-volta">Carregando ruas de volta...</div>
+                            <span>${esc(destino)} &rarr; ${esc(origem)}</span>
+                            <div class="itin-streets" id="${itinId}-volta"></div>
                         </div>
                     </div>
                 `;
@@ -1114,91 +676,93 @@
             });
         }
 
-        async function carregarItinerarioRuaARua(codigoLinha, itinId) {
+        // Delegação de eventos dos botões dos cartões
+        document.getElementById('linesGrid').addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-acao]');
+            if (!btn) return;
+            const { acao, code, box } = btn.dataset;
+            if (acao === 'vivo') consultarTempoReal(code, box);
+            else if (acao === 'itin') carregarItinerario(code, box);
+            else if (acao === 'mapa') rastrearNoMapa(code);
+        });
+
+        function rastrearNoMapa(codigo) {
+            document.getElementById('olhoVivoInput').value = codigo;
+            abrirAba('olhovivo');
+            iniciarOlhoVivo();
+        }
+
+        async function carregarItinerario(codigoLinha, itinId) {
             const box = document.getElementById(itinId);
-            if (box.style.display === 'block') {
-                box.style.display = 'none';
-                return;
-            }
+            if (box.style.display === 'block') { box.style.display = 'none'; return; }
             box.style.display = 'block';
 
             const idaDiv = document.getElementById(`${itinId}-ida`);
             const voltaDiv = document.getElementById(`${itinId}-volta`);
-
-            idaDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Buscando ruas...`;
-            voltaDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Buscando ruas...`;
+            idaDiv.innerHTML = voltaDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Buscando ruas...`;
 
             try {
-                const response = await fetch(`/api/itinerario/${codigoLinha}`);
-                const data = await response.json();
-
+                const data = await fetchJSON(`/api/itinerario/${encodeURIComponent(codigoLinha)}`);
                 if (data.erro) {
-                    idaDiv.innerHTML = "Itinerário detalhado indisponível no momento.";
-                    voltaDiv.innerHTML = "Itinerário detalhado indisponível no momento.";
+                    idaDiv.textContent = voltaDiv.textContent = 'Itinerário detalhado indisponível no momento.';
                     return;
                 }
-
-                idaDiv.innerHTML = (data.ruas_ida && data.ruas_ida.length > 0) 
-                    ? data.ruas_ida.join(' &rarr; ') 
-                    : "Trajeto principal via corredor/vias oficiais.";
-
-                voltaDiv.innerHTML = (data.ruas_volta && data.ruas_volta.length > 0) 
-                    ? data.ruas_volta.join(' &rarr; ') 
-                    : "Trajeto de retorno via vias oficiais.";
-
+                idaDiv.innerHTML = (data.ruas_ida && data.ruas_ida.length)
+                    ? data.ruas_ida.map(esc).join(' &rarr; ') : 'Trajeto principal via vias oficiais.';
+                voltaDiv.innerHTML = (data.ruas_volta && data.ruas_volta.length)
+                    ? data.ruas_volta.map(esc).join(' &rarr; ') : 'Trajeto de retorno via vias oficiais.';
             } catch (error) {
-                idaDiv.innerHTML = "Saída do terminal &rarr; Vias estruturais &rarr; Destino final.";
-                voltaDiv.innerHTML = "Retorno do destino &rarr; Vias estruturais &rarr; Terminal.";
+                idaDiv.textContent = voltaDiv.textContent = 'Itinerário detalhado indisponível no momento.';
             }
         }
 
         async function consultarTempoReal(codigoLinha, boxId) {
             const box = document.getElementById(boxId);
             box.style.display = 'block';
-            box.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Rastreando satélites...`;
+            box.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Consultando Olho Vivo...`;
 
             try {
-                const response = await fetch(`/api/tempo-real/${codigoLinha}`);
-                const data = await response.json();
+                const data = await fetchJSON(`/api/tempo-real/${encodeURIComponent(codigoLinha)}`);
 
                 if (data.erro) {
-                    box.innerHTML = `<span style="color: #dc2626;">${data.erro}</span>`;
+                    box.innerHTML = `<span class="erro-txt">${esc(data.erro)}</span>`;
+                    return;
+                }
+                if (!data.total_onibus) {
+                    box.textContent = 'Nenhum ônibus em operação nesta linha neste momento.';
                     return;
                 }
 
-                if (data.total_onibus === 0) {
-                    box.innerHTML = `Nenhum ônibus operando no GPS neste momento.`;
-                    return;
-                }
-
-                const listaCarros = data.veiculos.slice(0, 5).map(v => `
-                    <div style="margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--border-light);">
-                        <strong>Carro ${v.prefixo}</strong> (${v.sentido})
-                    </div>
-                `).join('');
+                const lista = (data.veiculos || []).slice(0, 5).map(v => `
+                    <div style="margin-top:4px; padding-top:4px; border-top:1px solid var(--border-light);">
+                        <strong>Carro ${esc(v.prefixo)}</strong> (${esc(v.sentido)})
+                    </div>`).join('');
 
                 box.innerHTML = `
-                    <div style="color: #15803d; font-weight: 700;">
-                        ${data.total_onibus} ônibus circulando agora
-                    </div>
-                    ${listaCarros}
+                    <div style="color:#15803d; font-weight:700;">${data.total_onibus} ônibus circulando agora</div>
+                    ${lista}
+                    ${data.total_onibus > 5 ? `<div style="margin-top:6px; color:var(--text-muted);">+ ${data.total_onibus - 5} no mapa</div>` : ''}
                 `;
             } catch (error) {
-                box.innerHTML = `<span style="color: #dc2626;">Erro de conexão.</span>`;
+                box.innerHTML = `<span class="erro-txt">${esc(error.message || 'Erro de conexão.')}</span>`;
             }
         }
 
-        function handleOlhoVivoKey(e) {
-            if (e.key === 'Enter') iniciarOlhoVivo();
+        function filterLines() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            renderLines(currentLines.filter(l =>
+                String(l.code || '').toLowerCase().includes(q) || String(l.route || '').toLowerCase().includes(q)
+            ));
         }
 
+        // ======================================================
+        // OLHO VIVO
+        // ======================================================
         function iniciarOlhoVivo() {
-            const inputVal = document.getElementById('olhoVivoInput').value.trim();
-            if (!inputVal) {
-                alert('Digite o código de uma linha (ex: 4010-10).');
-                return;
-            }
-            linhaAtualOlhoVivo = inputVal;
+            const valor = document.getElementById('olhoVivoInput').value.trim().toUpperCase();
+            if (!valor) { alert('Digite o código de uma linha (ex: 5105-10).'); return; }
+
+            linhaAtualOlhoVivo = valor;
             if (timerOlhoVivo) clearInterval(timerOlhoVivo);
             buscarDadosOlhoVivo();
             timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
@@ -1206,89 +770,134 @@
 
         async function buscarDadosOlhoVivo() {
             if (!linhaAtualOlhoVivo) return;
+            if (!mapOlhoVivo) initMap();
+
             const statusBox = document.getElementById('statusAutoRefresh');
             const listContainer = document.getElementById('vehicleListContainer');
+            const sentido = document.getElementById('olhoVivoSentido').value;
+            statusBox.style.color = 'var(--ok)';
             statusBox.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Atualizando...`;
 
             try {
-                const response = await fetch(`/api/tempo-real/${linhaAtualOlhoVivo}`);
-                const data = await response.json();
+                const qs = sentido ? `?sentido=${encodeURIComponent(sentido)}` : '';
+                const data = await fetchJSON(`/api/tempo-real/${encodeURIComponent(linhaAtualOlhoVivo)}${qs}`);
 
                 if (data.erro) {
-                    statusBox.innerHTML = `<span style="color: #dc2626;">${data.erro}</span>`;
+                    statusBox.style.color = 'var(--danger)';
+                    statusBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${esc(data.erro)}`;
                     return;
                 }
 
-                statusBox.innerHTML = `<i class="fa-solid fa-check-circle" style="color: #10B981;"></i> Atualizado às ${data.hora_sptrans || 'agora'}`;
                 if (markersLayer) markersLayer.clearLayers();
-                
+                marcadoresPorPrefixo = {};
+
+                const bounds = [];
                 let listHtml = '';
-                let bounds = [];
 
                 (data.veiculos || []).forEach(v => {
-                    bounds.push([v.latitude, v.longitude]);
-                    L.marker([v.latitude, v.longitude]).bindPopup(`<strong>${linhaAtualOlhoVivo}</strong><br>Carro: ${v.prefixo}<br>${v.sentido}`).addTo(markersLayer);
+                    const lat = Number(v.latitude), lon = Number(v.longitude);
+                    if (!isFinite(lat) || !isFinite(lon)) return;
+
+                    bounds.push([lat, lon]);
+                    const marker = L.marker([lat, lon]).bindPopup(
+                        `<strong>${esc(linhaAtualOlhoVivo)}</strong><br>Carro: ${esc(v.prefixo)}<br>${esc(v.sentido)}` +
+                        (v.destino ? `<br>Destino: ${esc(v.destino)}` : '')
+                    );
+                    if (markersLayer) marker.addTo(markersLayer);
+                    marcadoresPorPrefixo[v.prefixo] = marker;
+
+                    const volta = v.sentido === 'Volta' ? ' volta' : '';
                     listHtml += `
-                        <div class="vehicle-item-card">
+                        <div class="vehicle-item-card" data-prefixo="${esc(v.prefixo)}">
                             <div class="car-header">
-                                <span>Carro ${v.prefixo}</span>
-                                <span class="sentido-tag">${v.sentido}</span>
+                                <span>Carro ${esc(v.prefixo)}</span>
+                                <span class="sentido-tag${volta}">${esc(v.sentido)}</span>
                             </div>
-                        </div>
-                    `;
+                            ${v.destino ? `<div class="car-sub">Destino: ${esc(v.destino)}</div>` : ''}
+                        </div>`;
                 });
 
-                listContainer.innerHTML = listHtml || '<p style="text-align:center; padding:1rem;">Nenhum veículo online.</p>';
-                if (bounds.length > 0 && mapOlhoVivo) mapOlhoVivo.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+                if (!bounds.length) {
+                    listContainer.innerHTML = `<p style="text-align:center; padding:1rem; color:var(--text-muted);">Nenhum veículo online para esta linha agora.</p>`;
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Sem veículos em operação`;
+                    return;
+                }
+
+                listContainer.innerHTML = listHtml;
+                statusBox.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${bounds.length} ônibus &bull; atualizado às ${esc(data.hora_sptrans || 'agora')}`;
+                if (mapOlhoVivo) {
+                    mapOlhoVivo.invalidateSize();
+                    mapOlhoVivo.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+                }
             } catch (error) {
-                statusBox.innerHTML = `<span style="color: #dc2626;">Erro de comunicação.</span>`;
+                statusBox.style.color = 'var(--danger)';
+                statusBox.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> ${esc(error.message || 'Erro de comunicação.')}`;
             }
         }
 
-        function filterLines() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = currentLines.filter(l => l.code.toLowerCase().includes(query) || l.route.toLowerCase().includes(query));
-            renderLines(filtered);
-        }
+        // clicar em um carro da lista abre o marcador no mapa
+        document.getElementById('vehicleListContainer').addEventListener('click', (e) => {
+            const item = e.target.closest('.vehicle-item-card');
+            if (!item) return;
+            const marker = marcadoresPorPrefixo[item.dataset.prefixo];
+            if (marker && mapOlhoVivo) {
+                mapOlhoVivo.setView(marker.getLatLng(), 16);
+                marker.openPopup();
+            }
+        });
 
+        // ======================================================
+        // CHAT
+        // ======================================================
         function toggleChat() {
             const chat = document.getElementById('chatContainer');
             chat.style.display = chat.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        function handleKeyPress(e) {
-            if (e.key === 'Enter') sendMessage();
+            if (chat.style.display === 'flex') document.getElementById('userInput').focus();
         }
 
         async function sendMessage() {
             const input = document.getElementById('userInput');
             const text = input.value.trim();
             if (!text) return;
-            appendMessage(text, 'user');
+
+            appendMessage(text, 'user', false);   // texto do usuário nunca vira HTML
             input.value = '';
+
             try {
-                const response = await fetch('/api/chat', {
+                const data = await fetchJSON('/api/chat', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ mensagem: text, terminal_ativo: currentTerminalId })
                 });
-                const data = await response.json();
-                appendMessage(data.resposta, 'bot');
+                appendMessage(data.resposta || data.erro || 'Sem resposta.', 'bot', true);   // o servidor já escapa o HTML
             } catch (error) {
-                appendMessage("Erro ao consultar o assistente.", 'bot');
+                appendMessage(error.message || 'Erro ao consultar o assistente.', 'bot', false);
             }
         }
 
-        function appendMessage(text, sender) {
-            const messagesContainer = document.getElementById('chatMessages');
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `message ${sender}`;
-            msgDiv.innerHTML = text;
-            messagesContainer.appendChild(msgDiv);
-            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        function appendMessage(text, sender, permitirHTML) {
+            const container = document.getElementById('chatMessages');
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            if (permitirHTML) div.innerHTML = text;
+            else div.textContent = text;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
         }
 
-        window.onload = carregarTerminais;
+        // ======================================================
+        // INICIALIZAÇÃO
+        // ======================================================
+        window.addEventListener('load', () => {
+            document.getElementById('anoAtual').textContent = new Date().getFullYear();
+            document.getElementById('terminalSelect').addEventListener('change', (e) => mudarTerminal(e.target.value));
+            document.getElementById('searchInput').addEventListener('input', filterLines);
+            document.getElementById('btnRastrear').addEventListener('click', iniciarOlhoVivo);
+            document.getElementById('olhoVivoInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') iniciarOlhoVivo(); });
+            document.getElementById('olhoVivoSentido').addEventListener('change', () => { if (linhaAtualOlhoVivo) buscarDadosOlhoVivo(); });
+            document.getElementById('userInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+            carregarTerminais();
+        });
     </script>
 </body>
 </html>
