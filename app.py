@@ -3,6 +3,7 @@ import json
 import time
 import html
 import hashlib
+import unicodedata
 from datetime import date
 
 import requests
@@ -55,15 +56,41 @@ def adicionar_cabecalhos_seguranca(response):
 
 
 # ==========================================================
-# TERMINAIS (terminais.json + data/linhas/*.json mesclados pelo id)
+# TERMINAIS (terminais.json + data/linhas/*.json mesclados pelo NOME DO ARQUIVO)
 # ==========================================================
 def _extrair_id(d, fallback=""):
     return str(d.get("id") or d.get("codigo") or d.get("terminal_id") or fallback)
 
 
+def _norm(s):
+    """'Pínheiros', 'pinheiros', 'cidade-tiradentes' -> chave comparável."""
+    s = unicodedata.normalize("NFKD", str(s)).encode("ascii", "ignore").decode()
+    return s.strip().lower().replace("-", "_")
+
+
+_TERMINAIS_CACHE = {"assinatura": None, "dados": []}
+
+
+def _assinatura_dados():
+    caminhos = [os.path.join(BASE_DIR, "data", "terminais.json")]
+    pasta = os.path.join(BASE_DIR, "data", "linhas")
+    if os.path.isdir(pasta):
+        caminhos += [
+            os.path.join(pasta, f)
+            for f in sorted(os.listdir(pasta))
+            if f.endswith(".json")
+        ]
+    return tuple((c, os.path.getmtime(c)) for c in caminhos if os.path.exists(c))
+
+
 def carregar_terminais_json():
+    assinatura = _assinatura_dados()
+    if _TERMINAIS_CACHE["assinatura"] == assinatura:
+        return _TERMINAIS_CACHE["dados"]
+
     terminais_map = {}
 
+    # 1) índice geral
     caminho_geral = os.path.join(BASE_DIR, "data", "terminais.json")
     if os.path.exists(caminho_geral):
         try:
@@ -77,6 +104,9 @@ def carregar_terminais_json():
         except Exception as e:
             print(f"Erro ao ler terminais.json: {e}")
 
+    por_norm = {_norm(k): k for k in terminais_map}
+
+    # 2) arquivos individuais: a chave é o NOME DO ARQUIVO, não o "id" interno
     pasta_linhas = os.path.join(BASE_DIR, "data", "linhas")
     if os.path.isdir(pasta_linhas):
         for arquivo in sorted(os.listdir(pasta_linhas)):
@@ -89,18 +119,22 @@ def carregar_terminais_json():
                 print(f"Erro ao ler {arquivo}: {e}")
                 continue
 
-            itens = dado if isinstance(dado, list) else [dado]
-            for item in itens:
+            stem = arquivo[:-5]
+            for item in (dado if isinstance(dado, list) else [dado]):
                 if not isinstance(item, dict):
                     continue
-                t_id = _extrair_id(item, fallback=arquivo[:-5])
-                if t_id in terminais_map:
-                    terminais_map[t_id].update(item)
+                chave = por_norm.get(_norm(stem)) or por_norm.get(_norm(item.get("id", "")))
+                if chave:
+                    terminais_map[chave].update(item)
+                    terminais_map[chave]["id"] = chave  # o id do índice sempre vence
                 else:
-                    print(f"[AVISO] {arquivo}: id '{t_id}' não existe em terminais.json")
-                    terminais_map[t_id] = item
+                    print(f"[AVISO] {arquivo}: sem correspondência em terminais.json")
+                    terminais_map[_extrair_id(item, fallback=stem)] = item
 
-    return list(terminais_map.values())
+    resultado = list(terminais_map.values())
+    _TERMINAIS_CACHE["assinatura"] = assinatura
+    _TERMINAIS_CACHE["dados"] = resultado
+    return resultado
 
 
 def _regiao(t):
@@ -363,6 +397,44 @@ def debug_olhovivo():
     except Exception as e:
         info["excecao"] = repr(e)
     return jsonify(info)
+
+
+@app.route("/api/debug/linha/<string:codigo_linha>")
+@limiter.limit("10 per minute")
+def debug_linha(codigo_linha):
+    """Diagnóstico: mostra o que a SPTrans devolve para uma linha. Remova depois."""
+    codigo_linha = codigo_linha.strip().upper()
+    if not _linha_valida(codigo_linha):
+        return jsonify({"erro": "Código inválido."}), 400
+    termo = codigo_linha.split("-")[0]
+    out = {"termo_buscado": termo}
+    try:
+        itens = sptrans_get("/Linha/Buscar", {"termosBusca": termo})
+        out["total_retornado"] = len(itens)
+        out["linhas_retornadas"] = [
+            {
+                "letreiro": f"{i.get('lt')}-{i.get('tl')}",
+                "sl": i.get("sl"),
+                "cl": i.get("cl"),
+                "tp": i.get("tp"),
+                "ts": i.get("ts"),
+            }
+            for i in itens[:15]
+        ]
+        casadas = [i for i in itens if f"{i.get('lt')}-{i.get('tl')}" == codigo_linha]
+        out["casam_com_o_codigo"] = len(casadas)
+        out["posicoes"] = []
+        for i in casadas:
+            pos = sptrans_get("/Posicao/Linha", {"codigoLinha": i["cl"]})
+            out["posicoes"].append({
+                "cl": i["cl"],
+                "sl": i.get("sl"),
+                "hr": pos.get("hr"),
+                "veiculos": len(pos.get("vs") or []),
+            })
+    except Exception as e:
+        out["excecao"] = repr(e)
+    return jsonify(out)
 
 
 @app.route("/api/itinerario/<string:codigo_linha>", methods=["GET"])
