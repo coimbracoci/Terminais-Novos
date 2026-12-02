@@ -538,6 +538,7 @@
 
     <footer>
         <p>&copy; <span id="anoAtual">2026</span> Mobilidade SP - Portal de Informações sobre Terminais e Linhas Urbanas de São Paulo.</p>
+        <p style="margin-top: 6px; font-size: 0.82rem; color: var(--text-muted);">Desenvolvido por <strong>Matheus Coimbra Pereira</strong></p>
     </footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -563,7 +564,6 @@
             }
         }
 
-        // Inicializar tema salvo anteriormente
         (function() {
             const savedTheme = localStorage.getItem('theme') || 'light';
             document.documentElement.setAttribute('data-theme', savedTheme);
@@ -577,10 +577,31 @@
         let currentTerminalId = '';
         let mapOlhoVivo = null;
         let markersLayer = null;
+        let routeLayer = null; // Camada para o traçado da linha no mapa
         let userLocationLayer = null;
         let timerOlhoVivo = null;
         let linhaAtualOlhoVivo = '';
         let marcadoresPorPrefixo = {};
+
+        // Cores padrão para as áreas operacionais de SP
+        const coresAreas = {
+            '1': '#81c784', // Noroeste (Verde Claro)
+            '2': '#0046C0', // Norte (Azul Escuro)
+            '3': '#fbc02d', // Nordeste (Amarelo)
+            '4': '#d32f2f', // Leste (Vermelho)
+            '5': '#1b5e20', // Sudeste (Verde Escuro)
+            '6': '#4fc3f7', // Sul (Azul Claro)
+            '7': '#880e4f', // Sudoeste (Vinho)
+            '8': '#e65100', // Oeste (Laranja)
+            'N': '#37474f'  // Noturna (Cinza Escuro)
+        };
+
+        function obterCorAreaLinha(codigo) {
+            codigo = String(codigo || '').trim().toUpperCase();
+            if (codigo.startsWith('N')) return coresAreas['N'];
+            const primeiraLetraOuNum = codigo.charAt(0);
+            return coresAreas[primeiraLetraOuNum] || '#0046C0';
+        }
 
         // ======================================================
         // UTILIDADES
@@ -645,6 +666,7 @@
                 maxZoom: 19,
                 attribution: '© OpenStreetMap contributors'
             }).addTo(mapOlhoVivo);
+            routeLayer = L.layerGroup().addTo(mapOlhoVivo);
             markersLayer = L.layerGroup().addTo(mapOlhoVivo);
             userLocationLayer = L.layerGroup().addTo(mapOlhoVivo);
         }
@@ -881,7 +903,7 @@
         }
 
         // ======================================================
-        // OLHO VIVO
+        // OLHO VIVO (COM TRAÇADO DA ROTA E ÔNIBUS NO MAPA)
         // ======================================================
         function iniciarOlhoVivo() {
             const valor = document.getElementById('olhoVivoInput').value.trim().toUpperCase();
@@ -890,7 +912,6 @@
             linhaAtualOlhoVivo = valor;
             if (timerOlhoVivo) clearInterval(timerOlhoVivo);
             
-            // Puxa a geolocalização exata do usuário ao buscar a linha
             obterLocalizacaoUsuario(false); 
 
             buscarDadosOlhoVivo();
@@ -918,10 +939,12 @@
                 }
 
                 if (markersLayer) markersLayer.clearLayers();
+                if (routeLayer) routeLayer.clearLayers();
                 marcadoresPorPrefixo = {};
 
                 const bounds = [];
                 let listHtml = '';
+                const corLinha = obterCorAreaLinha(linhaAtualOlhoVivo);
 
                 const busIcon = L.divIcon({
                     className: 'bus-marker-icon',
@@ -930,7 +953,8 @@
                     iconAnchor: [15, 15]
                 });
 
-                (data.veiculos || []).forEach(v => {
+                const veiculos = data.veiculos || [];
+                veiculos.forEach(v => {
                     const lat = Number(v.latitude), lon = Number(v.longitude);
                     if (!isFinite(lat) || !isFinite(lon)) return;
 
@@ -952,6 +976,17 @@
                             ${v.destino ? `<div class="car-sub">Destino: ${esc(v.destino)}</div>` : ''}
                         </div>`;
                 });
+
+                // Desenha a linha de trajeto conectando os veículos ativos no mapa (simulando o caminho)
+                if (bounds.length >= 2) {
+                    const polyline = L.polyline(bounds, {
+                        color: corLinha,
+                        weight: 5,
+                        opacity: 0.85,
+                        dashArray: '8, 8' // Deixa o traçado tracejado elegante
+                    });
+                    if (routeLayer) polyline.addTo(routeLayer);
+                }
 
                 if (!bounds.length) {
                     listContainer.innerHTML = `<p style="text-align:center; padding:1rem; color:var(--text-muted);">Nenhum veículo online para esta linha agora.</p>`;
