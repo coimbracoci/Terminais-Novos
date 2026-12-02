@@ -236,6 +236,27 @@
         }
         .erro-txt { color: var(--danger); }
 
+        /* ---------- Ícone Personalizado de Ônibus no Mapa ---------- */
+        .bus-marker-icon {
+            background: var(--primary-dark);
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+        }
+
+        /* ---------- Marcador de Geolocalização do Usuário ---------- */
+        .user-location-marker {
+            background: #2563eb;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.3), 0 4px 10px rgba(0,0,0,0.3);
+        }
+
         /* ---------- Olho Vivo ---------- */
         .olho-vivo-search-bar { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; align-items: center; }
         .olho-vivo-search-bar select {
@@ -485,6 +506,7 @@
         let currentTerminalId = '';
         let mapOlhoVivo = null;
         let markersLayer = null;
+        let userLocationLayer = null;
         let timerOlhoVivo = null;
         let linhaAtualOlhoVivo = '';
         let marcadoresPorPrefixo = {};
@@ -498,7 +520,6 @@
             return d.innerHTML;
         }
 
-        // fetch que nunca quebra com respostas que não são JSON (ex.: HTML de 429/502)
         async function fetchJSON(url, options) {
             const resp = await fetch(url, options);
             const tipo = resp.headers.get('content-type') || '';
@@ -528,13 +549,11 @@
             if (nomeAba === 'olhovivo') {
                 if (!mapOlhoVivo) setTimeout(initMap, 150);
                 else setTimeout(() => mapOlhoVivo.invalidateSize(), 150);
-                // retoma a atualização automática se havia uma linha sendo rastreada
                 if (linhaAtualOlhoVivo && !timerOlhoVivo) {
                     buscarDadosOlhoVivo();
                     timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
                 }
             } else if (timerOlhoVivo) {
-                // pausa fora da aba para poupar o limite de requisições
                 clearInterval(timerOlhoVivo);
                 timerOlhoVivo = null;
             }
@@ -556,6 +575,42 @@
                 attribution: '© OpenStreetMap contributors'
             }).addTo(mapOlhoVivo);
             markersLayer = L.layerGroup().addTo(mapOlhoVivo);
+            userLocationLayer = L.layerGroup().addTo(mapOlhoVivo);
+        }
+
+        // ======================================================
+        // GEOLLOCALIZAÇÃO DO USUÁRIO
+        // ======================================================
+        function obterLocalizacaoUsuario(focarNoMapa = true) {
+            if (!navigator.geolocation) return;
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+
+                    if (userLocationLayer) userLocationLayer.clearLayers();
+
+                    const userIcon = L.divIcon({
+                        className: 'user-location-marker',
+                        iconSize: [16, 16],
+                        iconAnchor: [8, 8]
+                    });
+
+                    const userMarker = L.marker([lat, lon], { icon: userIcon })
+                        .bindPopup('<strong>Você está aqui</strong>');
+                    
+                    if (userLocationLayer) userMarker.addTo(userLocationLayer);
+
+                    if (focarNoMapa && mapOlhoVivo) {
+                        mapOlhoVivo.setView([lat, lon], 14);
+                    }
+                },
+                (error) => {
+                    console.warn('Geolocalização não permitida ou indisponível:', error.message);
+                },
+                { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
+            );
         }
 
         // ======================================================
@@ -676,7 +731,6 @@
             });
         }
 
-        // Delegação de eventos dos botões dos cartões
         document.getElementById('linesGrid').addEventListener('click', (e) => {
             const btn = e.target.closest('button[data-acao]');
             if (!btn) return;
@@ -764,6 +818,10 @@
 
             linhaAtualOlhoVivo = valor;
             if (timerOlhoVivo) clearInterval(timerOlhoVivo);
+            
+            // Puxa a geolocalização exata do usuário ao buscar a linha
+            obterLocalizacaoUsuario(false); 
+
             buscarDadosOlhoVivo();
             timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
         }
@@ -794,12 +852,20 @@
                 const bounds = [];
                 let listHtml = '';
 
+                // Cria o ícone personalizado de ônibus
+                const busIcon = L.divIcon({
+                    className: 'bus-marker-icon',
+                    html: '<i class="fa-solid fa-bus"></i>',
+                    iconSize: [30, 30],
+                    iconAnchor: [15, 15]
+                });
+
                 (data.veiculos || []).forEach(v => {
                     const lat = Number(v.latitude), lon = Number(v.longitude);
                     if (!isFinite(lat) || !isFinite(lon)) return;
 
                     bounds.push([lat, lon]);
-                    const marker = L.marker([lat, lon]).bindPopup(
+                    const marker = L.marker([lat, lon], { icon: busIcon }).bindPopup(
                         `<strong>${esc(linhaAtualOlhoVivo)}</strong><br>Carro: ${esc(v.prefixo)}<br>${esc(v.sentido)}` +
                         (v.destino ? `<br>Destino: ${esc(v.destino)}` : '')
                     );
@@ -825,6 +891,7 @@
 
                 listContainer.innerHTML = listHtml;
                 statusBox.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${bounds.length} ônibus &bull; atualizado às ${esc(data.hora_sptrans || 'agora')}`;
+                
                 if (mapOlhoVivo) {
                     mapOlhoVivo.invalidateSize();
                     mapOlhoVivo.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
@@ -835,7 +902,6 @@
             }
         }
 
-        // clicar em um carro da lista abre o marcador no mapa
         document.getElementById('vehicleListContainer').addEventListener('click', (e) => {
             const item = e.target.closest('.vehicle-item-card');
             if (!item) return;
@@ -860,7 +926,7 @@
             const text = input.value.trim();
             if (!text) return;
 
-            appendMessage(text, 'user', false);   // texto do usuário nunca vira HTML
+            appendMessage(text, 'user', false);
             input.value = '';
 
             try {
@@ -869,7 +935,7 @@
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({ mensagem: text, terminal_ativo: currentTerminalId })
                 });
-                appendMessage(data.resposta || data.erro || 'Sem resposta.', 'bot', true);   // o servidor já escapa o HTML
+                appendMessage(data.resposta || data.erro || 'Sem resposta.', 'bot', true);
             } catch (error) {
                 appendMessage(error.message || 'Erro ao consultar o assistente.', 'bot', false);
             }
