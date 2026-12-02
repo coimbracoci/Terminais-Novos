@@ -7,7 +7,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Open+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 
@@ -26,9 +26,31 @@
             --shadow: 0 4px 12px rgba(0, 70, 192, 0.06);
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Open Sans', sans-serif; }
+        /* ---------- Modo Escuro ---------- */
+        [data-theme="dark"] {
+            --primary-dark: #3b82f6;
+            --primary-medium: #60a5fa;
+            --accent-blue: #1e3a8a;
+            --bg-page: #0b0f19;
+            --bg-white: #131d31;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-light: #1e293b;
+            --danger: #ef4444;
+            --ok: #34d399;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
 
-        body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.6; }
+        /* Filtro inteligente para escurecer o mapa no modo escuro */
+        [data-theme="dark"] #mapaOlhoVivo .leaflet-layer,
+        [data-theme="dark"] #mapaOlhoVivo .leaflet-control-zoom,
+        [data-theme="dark"] #mapaOlhoVivo .leaflet-control-attribution {
+            filter: brightness(0.6) invert(1) contrast(3) hue-rotate(200deg) saturate(0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Roboto', sans-serif; }
+
+        body { background-color: var(--bg-page); color: var(--text-main); line-height: 1.6; transition: background 0.3s, color 0.3s; }
 
         /* ---------- Barra superior ---------- */
         .top-navbar {
@@ -38,11 +60,12 @@
             position: sticky; top: 0; z-index: 1100;
             display: flex; justify-content: center; align-items: center;
             gap: 2.8rem; flex-wrap: wrap;
+            transition: background 0.3s, border-color 0.3s;
         }
 
         .nav-link-btn {
             background: none; border: none;
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: 0.78rem; font-weight: 600;
             letter-spacing: 0.18em; text-transform: uppercase;
             color: var(--text-muted); cursor: pointer;
@@ -70,6 +93,14 @@
             color: var(--text-muted); display: block; margin-top: -2px;
         }
 
+        .theme-toggle-btn {
+            background: none; border: 1.5px solid var(--border-light);
+            color: var(--text-main); width: 38px; height: 38px; border-radius: 50%;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; font-size: 0.95rem;
+        }
+        .theme-toggle-btn:hover { background: var(--accent-blue); color: var(--primary-dark); border-color: var(--primary-dark); }
+
         /* ---------- Hero ---------- */
         .hero-fullscreen {
             position: relative; width: 100%;
@@ -88,7 +119,7 @@
             margin-bottom: 0.8rem; text-shadow: 0 2px 16px rgba(0,0,0,0.35);
         }
         .hero-fullscreen p {
-            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-family: 'Roboto', sans-serif;
             font-size: clamp(0.75rem, 1.4vw, 0.95rem); font-weight: 500;
             letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.92;
             max-width: 760px; text-shadow: 0 1px 10px rgba(0,0,0,0.4);
@@ -111,24 +142,25 @@
             background: var(--bg-white); border-radius: 14px; padding: 2.2rem; margin-bottom: 2rem;
             box-shadow: var(--shadow); border: 1px solid var(--border-light);
             border-left: 6px solid var(--primary-dark);
+            transition: background 0.3s, border-color 0.3s;
         }
         .hero-card h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
-            font-size: 1.65rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
+            font-family: 'Roboto', sans-serif; color: var(--primary-dark);
+            font-size: 1.65rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
         }
         .hero-card p { color: var(--text-main); font-size: 1.02rem; margin-bottom: 1rem; text-align: justify; }
 
         .cta-banner {
-            background: linear-gradient(135deg, var(--accent-blue), #ffffff);
-            border: 1px solid #D0E1FD; border-radius: 12px; padding: 1.6rem; margin-top: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-blue), var(--bg-white));
+            border: 1px solid var(--border-light); border-radius: 12px; padding: 1.6rem; margin-top: 1.5rem;
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
         }
-        .cta-banner h3 { font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark); font-size: 1.25rem; margin-bottom: 0.3rem; }
+        .cta-banner h3 { font-family: 'Roboto', sans-serif; color: var(--primary-dark); font-size: 1.25rem; font-weight: 700; margin-bottom: 0.3rem; }
         .cta-banner p { margin-bottom: 0; color: var(--text-muted); font-size: 0.95rem; }
 
         .btn-primary-blue {
             background: var(--primary-dark); color: white; border: none; padding: 0.8rem 1.5rem;
-            border-radius: 10px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.92rem;
+            border-radius: 10px; font-family: 'Roboto', sans-serif; font-size: 0.92rem;
             font-weight: 600; cursor: pointer; transition: background 0.2s, transform 0.2s;
             display: inline-flex; align-items: center; gap: 8px;
         }
@@ -140,10 +172,11 @@
         .article-card {
             background: var(--bg-white); border-radius: 14px; padding: 2rem; box-shadow: var(--shadow);
             border: 1px solid var(--border-light); border-top: 5px solid var(--primary-dark);
+            transition: background 0.3s, border-color 0.3s;
         }
         .article-card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
-            font-size: 1.35rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
+            font-family: 'Roboto', sans-serif; color: var(--primary-dark);
+            font-size: 1.35rem; font-weight: 700; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;
         }
         .article-card p { color: var(--text-muted); font-size: 0.98rem; margin-bottom: 1rem; text-align: justify; }
 
@@ -151,6 +184,7 @@
         .legend-item {
             background: var(--bg-page); padding: 0.8rem 1rem; border-radius: 8px; font-size: 0.9rem;
             font-weight: 600; display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-light);
+            color: var(--text-main);
         }
         .color-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
 
@@ -159,31 +193,33 @@
             background: var(--bg-white); padding: 1.5rem; border-radius: 14px; box-shadow: var(--shadow);
             border: 1px solid var(--border-light); margin-bottom: 2rem; display: flex; align-items: center;
             justify-content: space-between; flex-wrap: wrap; gap: 1rem; border-left: 6px solid var(--primary-dark);
+            transition: background 0.3s, border-color 0.3s;
         }
         .terminal-selector-bar label {
-            font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; color: var(--primary-dark);
+            font-family: 'Roboto', sans-serif; font-weight: 700; color: var(--primary-dark);
             font-size: 1.1rem; display: flex; align-items: center; gap: 8px;
         }
         .terminal-selector-bar select {
             flex: 1; max-width: 440px; padding: 0.75rem 1rem; border: 1px solid var(--border-light);
             border-radius: 10px; font-size: 0.95rem; font-weight: 500; outline: none;
-            background: var(--bg-page); cursor: pointer;
+            background: var(--bg-page); color: var(--text-main); cursor: pointer;
         }
 
         .history-section, .lines-container {
             background: var(--bg-white); border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 2rem;
             box-shadow: var(--shadow); border: 1px solid var(--border-light);
+            transition: background 0.3s, border-color 0.3s;
         }
         .history-section h2, .lines-header h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
-            font-size: 1.55rem; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;
+            font-family: 'Roboto', sans-serif; color: var(--primary-dark);
+            font-size: 1.55rem; font-weight: 700; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 10px;
         }
         .lines-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.8rem; }
 
         .search-box { position: relative; flex: 1; max-width: 400px; }
         .search-box input {
             width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; border: 1px solid var(--border-light);
-            border-radius: 10px; font-size: 0.95rem; outline: none; background: var(--bg-page);
+            border-radius: 10px; font-size: 0.95rem; outline: none; background: var(--bg-page); color: var(--text-main);
         }
         .search-box i { position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
 
@@ -194,8 +230,8 @@
             border: 1px solid var(--border-light); border-left: 6px solid var(--border-light);
             transition: all 0.2s ease; display: flex; flex-direction: column; justify-content: space-between;
         }
-        .line-card:hover { background: #fff; box-shadow: 0 6px 15px rgba(0,70,192,0.06); transform: translateY(-2px); }
-        .line-card.highlight { background: linear-gradient(to right, var(--accent-blue), #ffffff); }
+        .line-card:hover { background: var(--bg-white); box-shadow: 0 6px 15px rgba(0,70,192,0.06); transform: translateY(-2px); }
+        .line-card.highlight { background: linear-gradient(to right, var(--accent-blue), var(--bg-white)); }
 
         .line-card.area-1 { border-left: 6px solid #81c784 !important; }
         .line-card.area-2 { border-left: 6px solid #0046C0 !important; }
@@ -205,10 +241,10 @@
         .line-card.area-6 { border-left: 6px solid #4fc3f7 !important; }
         .line-card.area-7 { border-left: 6px solid #880e4f !important; }
         .line-card.area-8 { border-left: 6px solid #e65100 !important; }
-        .line-card.area-noturna { border-left: 6px solid #37474f !important; background: #e2e8f0 !important; }
+        .line-card.area-noturna { border-left: 6px solid #37474f !important; background: var(--border-light) !important; }
 
         .line-number {
-            font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.2rem; font-weight: 700;
+            font-family: 'Roboto', sans-serif; font-size: 1.2rem; font-weight: 700;
             color: var(--text-main); margin-bottom: 0.3rem; display: flex; justify-content: space-between; align-items: center;
         }
         .badge-destaque {
@@ -226,7 +262,7 @@
         .btn-vivo:hover, .btn-itinerario:hover, .btn-mapa:hover { background: var(--primary-dark); color: white; }
 
         .live-status-box, .itinerary-box {
-            margin-top: 10px; padding: 10px; background: #ffffff; border-radius: 8px;
+            margin-top: 10px; padding: 10px; background: var(--bg-white); border-radius: 8px;
             border: 1px dashed var(--border-light); font-size: 0.83rem; color: var(--text-main); display: none;
         }
         .itinerary-box .itin-direction strong { color: var(--primary-dark); display: block; margin-bottom: 2px; }
@@ -261,26 +297,27 @@
         .olho-vivo-search-bar { display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; align-items: center; }
         .olho-vivo-search-bar select {
             padding: 0.75rem 1rem; border: 1px solid var(--border-light); border-radius: 10px;
-            font-size: 0.95rem; background: var(--bg-page); outline: none; cursor: pointer;
+            font-size: 0.95rem; background: var(--bg-page); color: var(--text-main); outline: none; cursor: pointer;
         }
         .olho-vivo-layout { display: grid; grid-template-columns: 1fr 380px; gap: 1.5rem; margin-bottom: 2.5rem; }
         .map-container-card, .vehicles-sidebar-card {
             background: var(--bg-white); border-radius: 14px; padding: 1.5rem;
             box-shadow: var(--shadow); border: 1px solid var(--border-light);
+            transition: background 0.3s, border-color 0.3s;
         }
         #mapaOlhoVivo { width: 100%; height: 520px; border-radius: 10px; z-index: 1; }
 
         .vehicles-sidebar-card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif; color: var(--primary-dark);
-            font-size: 1.2rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 8px;
+            font-family: 'Roboto', sans-serif; color: var(--primary-dark);
+            font-size: 1.2rem; font-weight: 700; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 8px;
         }
         .refresh-status { font-size: 0.82rem; color: var(--ok); font-weight: 600; margin-bottom: 1rem; display: flex; align-items: center; gap: 6px; }
         .vehicle-list-scroll { max-height: 430px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
         .vehicle-item-card {
             background: var(--bg-page); border: 1px solid var(--border-light); border-radius: 8px;
-            padding: 10px 12px; font-size: 0.88rem; cursor: pointer;
+            padding: 10px 12px; font-size: 0.88rem; cursor: pointer; color: var(--text-main);
         }
-        .vehicle-item-card:hover { background: #fff; border-color: var(--primary-dark); }
+        .vehicle-item-card:hover { background: var(--bg-white); border-color: var(--primary-dark); }
         .vehicle-item-card .car-header { display: flex; justify-content: space-between; font-weight: 700; color: var(--primary-dark); }
         .vehicle-item-card .car-sub { color: var(--text-muted); font-size: 0.78rem; margin-top: 2px; }
         .sentido-tag { font-size: 0.72rem; background: #DBEAFE; color: #1E40AF; padding: 2px 6px; border-radius: 4px; font-weight: 600; }
@@ -301,26 +338,28 @@
         .chat-widget-btn:hover { transform: scale(1.08); background: var(--primary-medium); }
         .chat-container {
             position: fixed; bottom: 105px; right: 30px; width: 370px; max-width: calc(100vw - 40px); height: 480px;
-            background: white; border-radius: 14px; box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            background: var(--bg-white); border-radius: 14px; box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             flex-direction: column; z-index: 1000; overflow: hidden; display: none; border: 1px solid var(--border-light);
+            transition: background 0.3s, border-color 0.3s;
         }
         .chat-header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary-medium)); color: white;
             padding: 1rem; display: flex; justify-content: space-between; align-items: center;
         }
-        .chat-header h3 { font-size: 1rem; }
+        .chat-header h3 { font-size: 1rem; font-weight: 700; }
         .close-chat { background: none; border: none; color: white; font-size: 1.3rem; cursor: pointer; }
         .chat-messages { flex: 1; padding: 1rem; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--bg-page); }
         .message { max-width: 82%; padding: 0.75rem; border-radius: 10px; font-size: 0.9rem; }
-        .message.bot { background: var(--bg-white); border: 1px solid var(--border-light); align-self: flex-start; }
+        .message.bot { background: var(--bg-white); border: 1px solid var(--border-light); color: var(--text-main); align-self: flex-start; }
         .message.user { background: var(--primary-dark); color: white; align-self: flex-end; }
-        .chat-input-area { padding: 0.8rem; background: white; display: flex; gap: 8px; border-top: 1px solid var(--border-light); }
-        .chat-input-area input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid var(--border-light); background: var(--bg-page); border-radius: 8px; outline: none; }
+        .chat-input-area { padding: 0.8rem; background: var(--bg-white); display: flex; gap: 8px; border-top: 1px solid var(--border-light); }
+        .chat-input-area input { flex: 1; padding: 0.6rem 0.8rem; border: 1px solid var(--border-light); background: var(--bg-page); color: var(--text-main); border-radius: 8px; outline: none; }
         .chat-input-area button { background: var(--primary-dark); color: white; border: none; padding: 0 1rem; border-radius: 8px; cursor: pointer; }
 
         footer {
             text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;
-            border-top: 1px solid var(--border-light); background: white; margin-top: 3rem;
+            border-top: 1px solid var(--border-light); background: var(--bg-white); margin-top: 3rem;
+            transition: background 0.3s, border-color 0.3s;
         }
     </style>
 </head>
@@ -339,6 +378,11 @@
 
         <button class="nav-link-btn" id="btn-tab-olhovivo" onclick="abrirAba('olhovivo')">Olho Vivo</button>
         <button class="nav-link-btn" onclick="abrirAba('inicio', true)">Sobre a Rede</button>
+
+        <!-- Botão de Alternância de Tema -->
+        <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Alternar Modo Claro/Escuro">
+            <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
     </header>
 
     <!-- ================= ABA INÍCIO ================= -->
@@ -500,6 +544,33 @@
 
     <script>
         // ======================================================
+        // MODO CLARO / ESCURO
+        // ======================================================
+        function toggleTheme() {
+            const html = document.documentElement;
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        }
+
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+            }
+        }
+
+        // Inicializar tema salvo anteriormente
+        (function() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            window.addEventListener('DOMContentLoaded', () => updateThemeIcon(savedTheme));
+        })();
+
+        // ======================================================
         // ESTADO
         // ======================================================
         let currentLines = [];
@@ -579,7 +650,7 @@
         }
 
         // ======================================================
-        // GEOLLOCALIZAÇÃO DO USUÁRIO
+        // GEOLOCALIZAÇÃO DO USUÁRIO
         // ======================================================
         function obterLocalizacaoUsuario(focarNoMapa = true) {
             if (!navigator.geolocation) return;
@@ -852,7 +923,6 @@
                 const bounds = [];
                 let listHtml = '';
 
-                // Cria o ícone personalizado de ônibus
                 const busIcon = L.divIcon({
                     className: 'bus-marker-icon',
                     html: '<i class="fa-solid fa-bus"></i>',
