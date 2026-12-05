@@ -1,0 +1,143 @@
+{
+  "id": "barra_funda",
+  "nome": "Terminal Intermodal Palmeiras-Barra Funda",
+  "regiao": "Linha 3-Vermelha / Linhas 7 e 8 CPTM / Rodoviário (Zona Oeste)",
+  "historico": "Inaugurado em dezembro de 1988, o Terminal Intermodal Palmeiras-Barra Funda é um dos maiores complexos de transporte da América Latina, integrando a Linha 3-Vermelha do Metrô, as linhas ferroviárias da CPTM/ViaMobilidade, linhas de ônibus rodoviários e o terminal urbano municipal. Suas plataformas municipais distribuem passageiros para praticamente todas as regiões de São Paulo, com forte concentração de ligações para as Zonas Norte, Noroeste e Oeste, além de conexões diretas com a Cidade Universitária (USP) e grandes terminais como Pirituba e Cachoeirinha.",
+  "linhas": [
+    {
+      "code": "129F-10",
+      "route": "METRÔ BARRA FUNDA / CONEXÃO PETRÔNIO PORTELA",
+      "highlight": false
+    },
+    {
+      "code": "179X-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM FONTALIS",
+      "highlight": false
+    },
+    {
+      "code": "875P-10",
+      "route": "METRÔ BARRA FUNDA / METRÔ ANA ROSA",
+      "highlight": true
+    },
+    {
+      "code": "938V-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM VISTA ALEGRE",
+      "highlight": false
+    },
+    {
+      "code": "2014-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM PERY ALTO",
+      "highlight": false
+    },
+    {
+      "code": "948A-10",
+      "route": "METRÔ BARRA FUNDA / VILA ZATT",
+      "highlight": false
+    },
+    {
+      "code": "938P-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM TEREZA",
+      "highlight": false
+    },
+    {
+      "code": "809U-21",
+      "route": "METRÔ BARRA FUNDA / METRÔ VILA MADALENA",
+      "highlight": false
+    },
+    {
+      "code": "978T-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM GUARANI",
+      "highlight": false
+    },
+    {
+      "code": "9785-10",
+      "route": "METRÔ BARRA FUNDA / VILA TEREZINHA",
+      "highlight": false
+    },
+    {
+      "code": "148P-10",
+      "route": "METRÔ BARRA FUNDA / PEDRA BRANCA",
+      "highlight": false
+    },
+    {
+      "code": "8545-10",
+      "route": "METRÔ BARRA FUNDA / PENTEADO",
+      "highlight": false
+    },
+    {
+      "code": "778J-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM ARPOADOR",
+      "highlight": true
+    },
+    {
+      "code": "719R-10",
+      "route": "METRÔ BARRA FUNDA / RIO PEQUENO",
+      "highlight": false
+    },
+    {
+      "code": "778J-41",
+      "route": "METRÔ BARRA FUNDA / COHAB RAPOSO TAVARES",
+      "highlight": false
+    },
+    {
+      "code": "748R-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM JOÃO XXIII",
+      "highlight": false
+    },
+    {
+      "code": "6232-10",
+      "route": "METRÔ BARRA FUNDA / PINHEIROS - VILA IDA",
+      "highlight": false
+    },
+    {
+      "code": "8055-51",
+      "route": "METRÔ BARRA FUNDA / PERUS",
+      "highlight": true
+    },
+    {
+      "code": "809U-10",
+      "route": "METRÔ BARRA FUNDA / CIDADE UNIVERSITÁRIA",
+      "highlight": true
+    },
+    {
+      "code": "8252-10",
+      "route": "METRÔ BARRA FUNDA / LAPA",
+      "highlight": false
+    },
+    {
+      "code": "9784-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM DOS FRANCOS",
+      "highlight": false
+    },
+    {
+      "code": "297A-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM SANTA MARIA",
+      "highlight": false
+    },
+    {
+      "code": "978A-10",
+      "route": "METRÔ BARRA FUNDA / TERMINAL CACHOEIRINHA",
+      "highlight": true
+    },
+    {
+      "code": "8500-10",
+      "route": "METRÔ BARRA FUNDA / TERMINAL PIRITUBA",
+      "highlight": true
+    },
+    {
+      "code": "9191-21",
+      "route": "METRÔ BARRA FUNDA / BOM RETIRO",
+      "highlight": false
+    },
+    {
+      "code": "9701-10",
+      "route": "METRÔ BARRA FUNDA / CEMITÉRIO CACHOEIRINHA",
+      "highlight": false
+    },
+    {
+      "code": "9789-10",
+      "route": "METRÔ BARRA FUNDA / JARDIM PAULISTANO",
+      "highlight": false
+    }
+  ]
+}

@@ -55,18 +55,18 @@
         .top-navbar {
             background-color: var(--bg-white);
             border-bottom: 1px solid var(--border-light);
-            padding: 1.2rem 2rem;
+            padding: 1.2rem 1.5rem;
             position: sticky; top: 0; z-index: 1100;
             display: flex; justify-content: center; align-items: center;
-            gap: 2.8rem; flex-wrap: wrap;
+            gap: 2rem; flex-wrap: wrap;
             transition: background 0.3s, border-color 0.3s;
         }
 
         .nav-link-btn {
             background: none; border: none;
             font-family: 'Inclusive Sans', sans-serif;
-            font-size: 0.82rem; font-weight: 600;
-            letter-spacing: 0.18em; text-transform: uppercase;
+            font-size: 0.8rem; font-weight: 600;
+            letter-spacing: 0.16em; text-transform: uppercase;
             color: var(--text-muted); cursor: pointer;
             padding: 0.4rem 0; position: relative;
             transition: color 0.25s ease;
@@ -77,7 +77,7 @@
             width: 100%; height: 2px; background-color: var(--primary-dark);
         }
 
-        .brand-center { text-align: center; cursor: pointer; padding: 0 1rem; }
+        .brand-center { text-align: center; cursor: pointer; padding: 0 0.8rem; }
         .brand-center .brand-monogram {
             font-family: 'Cormorant Garamond', serif; font-style: italic;
             font-size: 1.4rem; color: var(--primary-dark);
@@ -187,7 +187,7 @@
         }
         .color-dot { width: 16px; height: 16px; border-radius: 50%; flex-shrink: 0; }
 
-        /* ---------- Terminais ---------- */
+        /* ---------- Terminais (SPTrans e Metrô/CPTM) ---------- */
         .terminal-selector-bar {
             background: var(--bg-white); padding: 1.5rem; border-radius: 14px; box-shadow: var(--shadow);
             border: 1px solid var(--border-light); margin-bottom: 2rem; display: flex; align-items: center;
@@ -199,14 +199,14 @@
             font-size: 1.1rem; display: flex; align-items: center; gap: 8px;
         }
         .terminal-controls-group {
-            display: flex; gap: 1rem; flex: 1; max-width: 750px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
+            display: flex; gap: 1rem; flex: 1; max-width: 780px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
         }
         .terminal-selector-bar select, .terminal-filter-input {
             padding: 0.75rem 1rem; border: 1px solid var(--border-light);
             border-radius: 10px; font-size: 0.95rem; font-weight: 500; outline: none;
             background: var(--bg-page); color: var(--text-main);
         }
-        .terminal-selector-bar select { flex: 1; min-width: 260px; cursor: pointer; }
+        .terminal-selector-bar select { flex: 1; min-width: 240px; cursor: pointer; }
         .terminal-filter-input { width: 240px; }
 
         .history-section, .lines-container {
@@ -329,7 +329,7 @@
 
         @media (max-width: 900px) {
             .olho-vivo-layout { grid-template-columns: 1fr; }
-            .top-navbar { gap: 1.2rem; padding: 1rem; }
+            .top-navbar { gap: 1rem; padding: 1rem; }
         }
 
         /* ---------- Chat ---------- */
@@ -372,7 +372,8 @@
     <!-- ================= BARRA SUPERIOR ================= -->
     <header class="top-navbar">
         <button class="nav-link-btn active" id="btn-tab-inicio" onclick="abrirAba('inicio')">Início</button>
-        <button class="nav-link-btn" id="btn-tab-terminais" onclick="abrirAba('terminais')">Terminais</button>
+        <button class="nav-link-btn" id="btn-tab-terminais" onclick="abrirAba('terminais')">Terminais SPTrans</button>
+        <button class="nav-link-btn" id="btn-tab-trilhos" onclick="abrirAba('trilhos')">Terminais Metrô/CPTM</button>
 
         <div class="brand-center" onclick="abrirAba('inicio')">
             <span class="brand-monogram">sp</span>
@@ -381,7 +382,7 @@
         </div>
 
         <button class="nav-link-btn" id="btn-tab-olhovivo" onclick="abrirAba('olhovivo')">Olho Vivo</button>
-        <button class="nav-link-btn" onclick="abrirAba('inicio', true)">Sobre a Rede</button>
+        <button class="nav-link-btn" id="btn-tab-sobre" onclick="abrirAba('inicio', true)">Sobre a Rede</button>
 
         <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Alternar Modo Claro/Escuro">
             <i class="fa-solid fa-moon" id="themeIcon"></i>
@@ -407,11 +408,14 @@
                 <div class="cta-banner">
                     <div>
                         <h3>Consulte agora os terminais ou o mapa ao vivo</h3>
-                        <p>Explore os terminais cadastrados ou acompanhe a frota nas ruas em tempo real.</p>
+                        <p>Explore os terminais SPTrans, estações Metrô/CPTM ou acompanhe a frota nas ruas.</p>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap;">
                         <button class="btn-primary-blue" onclick="abrirAba('terminais')">
-                            Ver Terminais <i class="fa-solid fa-arrow-right"></i>
+                            Terminais SPTrans <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button class="btn-primary-blue" onclick="abrirAba('trilhos')">
+                            Metrô / CPTM <i class="fa-solid fa-train-subway"></i>
                         </button>
                         <button class="btn-primary-blue btn-green" onclick="abrirAba('olhovivo')">
                             Abrir Olho Vivo <i class="fa-solid fa-satellite-dish"></i>
@@ -451,12 +455,11 @@
         </div>
     </div>
 
-    <!-- ================= ABA TERMINAIS ================= -->
+    <!-- ================= ABA TERMINAIS SPTRANS ================= -->
     <div id="tab-terminais" class="tab-content">
         <div class="container">
-            <!-- Barra de seleção com o novo campo de filtro ao lado -->
             <div class="terminal-selector-bar">
-                <label for="terminalSelect"><i class="fa-solid fa-location-dot"></i> Selecionar Terminal:</label>
+                <label for="terminalSelect"><i class="fa-solid fa-location-dot"></i> Terminal SPTrans:</label>
                 <div class="terminal-controls-group">
                     <input type="text" id="terminalFilterInput" class="terminal-filter-input" placeholder="Filtrar terminais..." autocomplete="off">
                     <select id="terminalSelect"></select>
@@ -477,6 +480,48 @@
                     </div>
                 </div>
                 <div class="grid-lines" id="linesGrid"></div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ================= ABA TERMINAIS METRÔ/CPTM ================= -->
+    <div id="tab-trilhos" class="tab-content">
+        <div class="container">
+            <div class="terminal-selector-bar">
+                <label for="trilhoLinhaSelect"><i class="fa-solid fa-train-subway"></i> Integração Trilhos:</label>
+                <div class="terminal-controls-group">
+                    <!-- Campo 1: Linha de Trem / Metrô -->
+                    <select id="trilhoLinhaSelect" title="Filtrar por Linha de Metrô ou CPTM">
+                        <option value="TODAS">Todas as Linhas (Metrô / CPTM)</option>
+                        <option value="Linha 2">Linha 2-Verde (Metrô)</option>
+                        <option value="Linha 3">Linha 3-Vermelha (Metrô)</option>
+                        <option value="Linha 7">Linha 7-Rubi (CPTM)</option>
+                        <option value="Linha 8">Linha 8-Diamante (ViaMobilidade)</option>
+                        <option value="Linha 10">Linha 10-Turquesa (CPTM)</option>
+                        <option value="Linha 11">Linha 11-Coral (CPTM)</option>
+                        <option value="Linha 12">Linha 12-Safira (CPTM)</option>
+                        <option value="Linha 13">Linha 13-Jade (CPTM)</option>
+                    </select>
+
+                    <!-- Campo 2: Terminais relacionados àquela linha -->
+                    <select id="trilhoTerminalSelect" title="Selecionar Terminal da Estação"></select>
+                </div>
+            </div>
+
+            <section class="history-section">
+                <h2 id="trilhoHistoryTitle"><i class="fa-solid fa-train"></i> Sobre a Estação / Terminal</h2>
+                <p id="trilhoHistoryText">Carregando informações dos terminais integrados...</p>
+            </section>
+
+            <section class="lines-container">
+                <div class="lines-header">
+                    <h2><i class="fa-solid fa-bus"></i> Linhas de Ônibus Integradas</h2>
+                    <div class="search-box">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="trilhoSearchInput" placeholder="Filtrar por código ou destino...">
+                    </div>
+                </div>
+                <div class="grid-lines" id="trilhoLinesGrid"></div>
             </section>
         </div>
     </div>
@@ -578,11 +623,16 @@
         })();
 
         // ======================================================
-        // ESTADO
+        // ESTADO GLOBAL
         // ======================================================
-        let listaTerminaisGlobal = []; // Guarda a lista completa para o filtro
+        let listaTerminaisGlobal = [];
         let currentLines = [];
         let currentTerminalId = '';
+
+        let listaTrilhosGlobal = [];
+        let currentTrilhoLines = [];
+        let currentTrilhoId = '';
+
         let mapOlhoVivo = null;
         let markersLayer = null;
         let routeLayer = null;
@@ -664,7 +714,7 @@
         }
 
         // ======================================================
-        // MAPA
+        // MAPA E GEOLOCALIZAÇÃO
         // ======================================================
         function initMap() {
             if (mapOlhoVivo) return;
@@ -678,9 +728,6 @@
             userLocationLayer = L.layerGroup().addTo(mapOlhoVivo);
         }
 
-        // ======================================================
-        // GEOLOCALIZAÇÃO DO USUÁRIO
-        // ======================================================
         function obterLocalizacaoUsuario(focarNoMapa = true) {
             if (!navigator.geolocation) return;
             
@@ -714,82 +761,8 @@
         }
 
         // ======================================================
-        // TERMINAIS E FILTRO RÁPIDO
+        // RENDERIZAÇÃO REUTILIZÁVEL DE CARTÕES DE LINHAS
         // ======================================================
-        async function carregarTerminais() {
-            try {
-                listaTerminaisGlobal = await fetchJSON('/api/terminais');
-                renderizarOpcoesSelect(listaTerminaisGlobal);
-
-                if (listaTerminaisGlobal.length > 0) {
-                    carregarDadosTerminal(listaTerminaisGlobal[0].id);
-                }
-            } catch (error) {
-                console.error('Erro ao carregar terminais:', error);
-                document.getElementById('historyText').textContent = 'Não foi possível carregar os terminais agora.';
-            }
-        }
-
-        function renderizarOpcoesSelect(terminaisArray) {
-            const select = document.getElementById('terminalSelect');
-            select.innerHTML = '';
-
-            terminaisArray.forEach(t => {
-                const option = document.createElement('option');
-                option.value = t.id;
-                option.textContent = t.regiao ? `${t.nome} (${t.regiao})` : t.nome;
-                select.appendChild(option);
-            });
-        }
-
-        function filtrarTerminaisPorTexto() {
-            const termo = document.getElementById('terminalFilterInput').value.toLowerCase().trim();
-            const filtrados = listaTerminaisGlobal.filter(t => {
-                const nome = (t.nome || '').toLowerCase();
-                const regiao = (t.regiao || '').toLowerCase();
-                return nome.includes(termo) || regiao.includes(termo);
-            });
-
-            renderizarOpcoesSelect(filtrados);
-
-            // Se encontrou algum após filtrar, carrega o primeiro automaticamente
-            if (filtrados.length > 0) {
-                carregarDadosTerminal(filtrados[0].id);
-            } else {
-                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> Nenhum terminal encontrado`;
-                document.getElementById('historyText').textContent = 'Tente digitar outro termo na busca.';
-                currentLines = [];
-                renderLines([]);
-            }
-        }
-
-        async function carregarDadosTerminal(terminalId) {
-            currentTerminalId = terminalId;
-            try {
-                const data = await fetchJSON(`/api/terminal/${encodeURIComponent(terminalId)}`);
-
-                if (data.erro) {
-                    document.getElementById('historyText').textContent = 'Dados em construção.';
-                    currentLines = [];
-                    renderLines([]);
-                    return;
-                }
-
-                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> ${esc(data.nome)}`;
-                document.getElementById('historyText').textContent = data.historico;
-                currentLines = data.linhas || [];
-                renderLines(currentLines);
-            } catch (error) {
-                console.error('Erro ao carregar dados:', error);
-                document.getElementById('historyText').textContent = 'Não foi possível carregar este terminal agora.';
-            }
-        }
-
-        function mudarTerminal(terminalId) {
-            document.getElementById('searchInput').value = '';
-            carregarDadosTerminal(terminalId);
-        }
-
         function obterClasseArea(codigo) {
             codigo = String(codigo || '');
             if (codigo.toUpperCase().startsWith('N')) return 'area-noturna';
@@ -797,8 +770,8 @@
             return mapa[codigo.charAt(0)] || '';
         }
 
-        function renderLines(linesToRender) {
-            const grid = document.getElementById('linesGrid');
+        function renderizarGradeLinhas(linesToRender, gridElementId, prefixoId) {
+            const grid = document.getElementById(gridElementId);
             grid.innerHTML = '';
 
             if (linesToRender.length === 0) {
@@ -809,8 +782,8 @@
             linesToRender.forEach((line, index) => {
                 const codigo = String(line.code || '');
                 const rota = String(line.route || '');
-                const liveId = `live-box-${index}`;
-                const itinId = `itin-box-${index}`;
+                const liveId = `${prefixoId}-live-box-${index}`;
+                const itinId = `${prefixoId}-itin-box-${index}`;
 
                 const partes = rota.split('/');
                 const origem = partes[0] ? partes[0].trim() : 'Origem';
@@ -858,15 +831,177 @@
             });
         }
 
-        document.getElementById('linesGrid').addEventListener('click', (e) => {
-            const btn = e.target.closest('button[data-acao]');
-            if (!btn) return;
-            const { acao, code, box } = btn.dataset;
-            if (acao === 'vivo') consultarTempoReal(code, box);
-            else if (acao === 'itin') carregarItinerario(code, box);
-            else if (acao === 'mapa') rastrearNoMapa(code);
-        });
+        function vincularEventosGrade(gridElementId) {
+            document.getElementById(gridElementId).addEventListener('click', (e) => {
+                const btn = e.target.closest('button[data-acao]');
+                if (!btn) return;
+                const { acao, code, box } = btn.dataset;
+                if (acao === 'vivo') consultarTempoReal(code, box);
+                else if (acao === 'itin') carregarItinerario(code, box);
+                else if (acao === 'mapa') rastrearNoMapa(code);
+            });
+        }
 
+        // ======================================================
+        // ABA 1: TERMINAIS SPTRANS
+        // ======================================================
+        async function carregarTerminais() {
+            try {
+                listaTerminaisGlobal = await fetchJSON('/api/terminais');
+                renderizarOpcoesSelect(listaTerminaisGlobal, 'terminalSelect');
+
+                if (listaTerminaisGlobal.length > 0) {
+                    carregarDadosTerminal(listaTerminaisGlobal[0].id);
+                }
+            } catch (error) {
+                console.error('Erro ao carregar terminais SPTrans:', error);
+                document.getElementById('historyText').textContent = 'Não foi possível carregar os terminais agora.';
+            }
+        }
+
+        function renderizarOpcoesSelect(terminaisArray, selectId) {
+            const select = document.getElementById(selectId);
+            select.innerHTML = '';
+
+            terminaisArray.forEach(t => {
+                const option = document.createElement('option');
+                option.value = t.id;
+                option.textContent = t.regiao ? `${t.nome} (${t.regiao})` : t.nome;
+                select.appendChild(option);
+            });
+        }
+
+        function filtrarTerminaisPorTexto() {
+            const termo = document.getElementById('terminalFilterInput').value.toLowerCase().trim();
+            const filtrados = listaTerminaisGlobal.filter(t => {
+                const nome = (t.nome || '').toLowerCase();
+                const regiao = (t.regiao || '').toLowerCase();
+                return nome.includes(termo) || regiao.includes(termo);
+            });
+
+            renderizarOpcoesSelect(filtrados, 'terminalSelect');
+
+            if (filtrados.length > 0) {
+                carregarDadosTerminal(filtrados[0].id);
+            } else {
+                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> Nenhum terminal encontrado`;
+                document.getElementById('historyText').textContent = 'Tente digitar outro termo na busca.';
+                currentLines = [];
+                renderizarGradeLinhas([], 'linesGrid', 'sp');
+            }
+        }
+
+        async function carregarDadosTerminal(terminalId) {
+            currentTerminalId = terminalId;
+            try {
+                const data = await fetchJSON(`/api/terminal/${encodeURIComponent(terminalId)}`);
+
+                if (data.erro) {
+                    document.getElementById('historyText').textContent = 'Dados em construção.';
+                    currentLines = [];
+                    renderizarGradeLinhas([], 'linesGrid', 'sp');
+                    return;
+                }
+
+                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> ${esc(data.nome)}`;
+                document.getElementById('historyText').textContent = data.historico;
+                currentLines = data.linhas || [];
+                renderizarGradeLinhas(currentLines, 'linesGrid', 'sp');
+            } catch (error) {
+                console.error('Erro ao carregar dados:', error);
+                document.getElementById('historyText').textContent = 'Não foi possível carregar este terminal agora.';
+            }
+        }
+
+        function mudarTerminal(terminalId) {
+            document.getElementById('searchInput').value = '';
+            carregarDadosTerminal(terminalId);
+        }
+
+        function filterLines() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            renderizarGradeLinhas(currentLines.filter(l =>
+                String(l.code || '').toLowerCase().includes(q) || String(l.route || '').toLowerCase().includes(q)
+            ), 'linesGrid', 'sp');
+        }
+
+        // ======================================================
+        // ABA 2: TERMINAIS METRÔ / CPTM (DOIS CAMPOS ENCADEADOS)
+        // ======================================================
+        async function carregarTerminaisTrilhos() {
+            try {
+                listaTrilhosGlobal = await fetchJSON('/api/trilhos');
+                filtrarTrilhosPorLinha();
+            } catch (error) {
+                console.error('Erro ao carregar terminais Metrô/CPTM:', error);
+                document.getElementById('trilhoHistoryText').textContent = 'Não foi possível carregar os terminais de integração agora.';
+            }
+        }
+
+        function filtrarTrilhosPorLinha() {
+            const linhaSelecionada = document.getElementById('trilhoLinhaSelect').value.toLowerCase();
+            
+            const filtrados = listaTrilhosGlobal.filter(t => {
+                if (linhaSelecionada === 'todas') return true;
+                const regiao = (t.regiao || '').toLowerCase();
+                
+                // Verifica menção exata do número da linha (ex: "linha 3" ou "linhas 7, 10, 11")
+                if (linhaSelecionada === 'linha 2') return regiao.includes('linha 2') || regiao.includes('linhas 2');
+                if (linhaSelecionada === 'linha 3') return regiao.includes('linha 3') || regiao.includes('linhas 3');
+                if (linhaSelecionada === 'linha 7') return regiao.includes('linha 7') || /\b7\b/.test(regiao);
+                if (linhaSelecionada === 'linha 8') return regiao.includes('linha 8') || /\b8\b/.test(regiao);
+                if (linhaSelecionada === 'linha 10') return regiao.includes('linha 10') || /\b10\b/.test(regiao);
+                if (linhaSelecionada === 'linha 11') return regiao.includes('linha 11') || /\b11\b/.test(regiao);
+                if (linhaSelecionada === 'linha 12') return regiao.includes('linha 12') || /\b12\b/.test(regiao);
+                if (linhaSelecionada === 'linha 13') return regiao.includes('linha 13') || /\b13\b/.test(regiao);
+                return true;
+            });
+
+            renderizarOpcoesSelect(filtrados, 'trilhoTerminalSelect');
+
+            if (filtrados.length > 0) {
+                carregarDadosTrilho(filtrados[0].id);
+            } else {
+                document.getElementById('trilhoHistoryTitle').innerHTML = `<i class="fa-solid fa-train"></i> Nenhum terminal cadastrado para esta linha`;
+                document.getElementById('trilhoHistoryText').textContent = 'Selecione outra linha de trem ou metrô no menu ao lado.';
+                currentTrilhoLines = [];
+                renderizarGradeLinhas([], 'trilhoLinesGrid', 'trilho');
+            }
+        }
+
+        async function carregarDadosTrilho(terminalId) {
+            currentTrilhoId = terminalId;
+            document.getElementById('trilhoSearchInput').value = '';
+            try {
+                const data = await fetchJSON(`/api/trilhos/${encodeURIComponent(terminalId)}`);
+
+                if (data.erro) {
+                    document.getElementById('trilhoHistoryText').textContent = 'Dados em construção.';
+                    currentTrilhoLines = [];
+                    renderizarGradeLinhas([], 'trilhoLinesGrid', 'trilho');
+                    return;
+                }
+
+                document.getElementById('trilhoHistoryTitle').innerHTML = `<i class="fa-solid fa-train"></i> ${esc(data.nome)}`;
+                document.getElementById('trilhoHistoryText').textContent = data.historico;
+                currentTrilhoLines = data.linhas || [];
+                renderizarGradeLinhas(currentTrilhoLines, 'trilhoLinesGrid', 'trilho');
+            } catch (error) {
+                console.error('Erro ao carregar dados do terminal Metrô/CPTM:', error);
+                document.getElementById('trilhoHistoryText').textContent = 'Não foi possível carregar este terminal agora.';
+            }
+        }
+
+        function filterTrilhoLines() {
+            const q = document.getElementById('trilhoSearchInput').value.toLowerCase();
+            renderizarGradeLinhas(currentTrilhoLines.filter(l =>
+                String(l.code || '').toLowerCase().includes(q) || String(l.route || '').toLowerCase().includes(q)
+            ), 'trilhoLinesGrid', 'trilho');
+        }
+
+        // ======================================================
+        // CONSULTAS AO VIVO E ITINERÁRIOS
+        // ======================================================
         function rastrearNoMapa(codigo) {
             document.getElementById('olhoVivoInput').value = codigo;
             abrirAba('olhovivo');
@@ -927,13 +1062,6 @@
             } catch (error) {
                 box.innerHTML = `<span class="erro-txt">${esc(error.message || 'Erro de conexão.')}</span>`;
             }
-        }
-
-        function filterLines() {
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            renderLines(currentLines.filter(l =>
-                String(l.code || '').toLowerCase().includes(q) || String(l.route || '').toLowerCase().includes(q)
-            ));
         }
 
         // ======================================================
@@ -1094,14 +1222,28 @@
         // ======================================================
         window.addEventListener('load', () => {
             document.getElementById('anoAtual').textContent = new Date().getFullYear();
+
+            // Eventos Aba Terminais SPTrans
             document.getElementById('terminalSelect').addEventListener('change', (e) => mudarTerminal(e.target.value));
             document.getElementById('terminalFilterInput').addEventListener('input', filtrarTerminaisPorTexto);
             document.getElementById('searchInput').addEventListener('input', filterLines);
+            vincularEventosGrade('linesGrid');
+
+            // Eventos Aba Terminais Metrô/CPTM
+            document.getElementById('trilhoLinhaSelect').addEventListener('change', filtrarTrilhosPorLinha);
+            document.getElementById('trilhoTerminalSelect').addEventListener('change', (e) => carregarDadosTrilho(e.target.value));
+            document.getElementById('trilhoSearchInput').addEventListener('input', filterTrilhoLines);
+            vincularEventosGrade('trilhoLinesGrid');
+
+            // Eventos Olho Vivo e Chat
             document.getElementById('btnRastrear').addEventListener('click', iniciarOlhoVivo);
             document.getElementById('olhoVivoInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') iniciarOlhoVivo(); });
             document.getElementById('olhoVivoSentido').addEventListener('change', () => { if (linhaAtualOlhoVivo) buscarDadosOlhoVivo(); });
             document.getElementById('userInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+            // Carrega dados iniciais das duas abas
             carregarTerminais();
+            carregarTerminaisTrilhos();
         });
     </script>
 </body>

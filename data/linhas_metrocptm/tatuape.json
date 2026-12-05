@@ -1,0 +1,98 @@
+{
+  "id": "tatuape",
+  "nome": "Terminal Metrô Tatuapé",
+  "regiao": "Linha 3-Vermelha / Linhas 11-Coral e 12-Safira CPTM (Zona Leste)",
+  "historico": "Inaugurado em novembro de 1981 como um dos maiores complexos de integração multimodal de São Paulo, o Terminal Metrô Tatuapé (dividido entre os lados Norte e Sul) conecta a Linha 3-Vermelha do Metrô às Linhas 11-Coral e 12-Safira da CPTM. Suas dezenas de linhas municipais interligam praticamente todas as regiões da Zona Leste — desde Cidade Tiradentes e Jardim Romano até Vila Carrão e Mooca — além de oferecer ligações diretas com a Zona Norte (Tremembé, Parque Novo Mundo) e a divisa com o ABC Paulista.",
+  "linhas": [
+    {
+      "code": "172X-10",
+      "route": "METRÔ TATUAPÉ / PARQUE NOVO MUNDO",
+      "highlight": false
+    },
+    {
+      "code": "172K-10",
+      "route": "METRÔ TATUAPÉ / JARDIM TREMEMBÉ",
+      "highlight": true
+    },
+    {
+      "code": "2765-10",
+      "route": "METRÔ TATUAPÉ / VILA CISPER",
+      "highlight": false
+    },
+    {
+      "code": "2762-10",
+      "route": "METRÔ TATUAPÉ / ERMELINO MATARAZZO",
+      "highlight": false
+    },
+    {
+      "code": "2767-10",
+      "route": "METRÔ TATUAPÉ / CIDADE PEDRO JOSÉ NUNES",
+      "highlight": false
+    },
+    {
+      "code": "2769-10",
+      "route": "METRÔ TATUAPÉ / JARDIM ROMANO",
+      "highlight": true
+    },
+    {
+      "code": "407J-10",
+      "route": "METRÔ TATUAPÉ / JARDIM SOARES",
+      "highlight": false
+    },
+    {
+      "code": "407P-10",
+      "route": "METRÔ TATUAPÉ / TERMINAL CIDADE TIRADENTES",
+      "highlight": true
+    },
+    {
+      "code": "4726-10",
+      "route": "METRÔ TATUAPÉ / MOOCA",
+      "highlight": false
+    },
+    {
+      "code": "3763-10",
+      "route": "METRÔ TATUAPÉ / TERMINAL VILA CARRÃO",
+      "highlight": true
+    },
+    {
+      "code": "3462-10",
+      "route": "METRÔ TATUAPÉ / VILA SANTANA",
+      "highlight": false
+    },
+    {
+      "code": "3029-10",
+      "route": "METRÔ TATUAPÉ / JARDIM DAS ROSAS",
+      "highlight": false
+    },
+    {
+      "code": "373M-10",
+      "route": "METRÔ TATUAPÉ / JARDIM GUAIRACÁ",
+      "highlight": false
+    },
+    {
+      "code": "3762-10",
+      "route": "METRÔ TATUAPÉ / JARDIM IVA",
+      "highlight": false
+    },
+    {
+      "code": "575A-10",
+      "route": "METRÔ TATUAPÉ / DIVISA DE SÃO CAETANO DO SUL",
+      "highlight": true
+    },
+    {
+      "code": "3046-10",
+      "route": "METRÔ TATUAPÉ / VILA GUARANI",
+      "highlight": false
+    },
+    {
+      "code": "3745-10",
+      "route": "METRÔ TATUAPÉ / JARDIM IMPERADOR",
+      "highlight": false
+    },
+    {
+      "code": "372U-10",
+      "route": "METRÔ TATUAPÉ / VILA SANTA ISABEL",
+      "highlight": false
+    }
+  ]
+}

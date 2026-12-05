@@ -1,0 +1,68 @@
+{
+  "id": "penhametro",
+  "nome": "Terminal Metrô Penha",
+  "regiao": "Linha 3-Vermelha / Linha 2-Verde (Zona Leste)",
+  "historico": "Localizado na tradicional região da Penha na Zona Leste de São Paulo, o Terminal Metrô Penha é um dos mais importantes nós de integração do transporte coletivo da capital. Ele faz a conexão direta de bairros distantes e populosos como Terminal Cidade Tiradentes, Guaianases, Jardim Romano e Ermelino Matarazzo com a rede sobre trilhos, servindo como ponto estratégico de escoamento para passageiros rumo ao centro.",
+  "linhas": [
+    {
+      "code": "407N-10",
+      "route": "METRÔ PENHA / TERMINAL CIDADE TIRADENTES",
+      "highlight": true
+    },
+    {
+      "code": "3725-41",
+      "route": "VILA ARICANDUVA (CIRCULAR)",
+      "highlight": false
+    },
+    {
+      "code": "2716-10",
+      "route": "METRÔ PENHA / CHÁCARA CRUZEIRO DO SUL",
+      "highlight": false
+    },
+    {
+      "code": "2728-10",
+      "route": "METRÔ PENHA / JARDIM DO CASTELO",
+      "highlight": false
+    },
+    {
+      "code": "2713-10",
+      "route": "METRÔ PENHA / CHÁCARA BELA VISTA",
+      "highlight": false
+    },
+    {
+      "code": "3206-10",
+      "route": "METRÔ PENHA / CONJUNTO CHAPARRAL",
+      "highlight": false
+    },
+    {
+      "code": "2726-10",
+      "route": "METRÔ PENHA / LIMOEIRO",
+      "highlight": false
+    },
+    {
+      "code": "3901-10",
+      "route": "METRÔ PENHA / JARDIM DANFER",
+      "highlight": false
+    },
+    {
+      "code": "273J-10",
+      "route": "METRÔ PENHA / JARDIM ROMANO",
+      "highlight": true
+    },
+    {
+      "code": "2772-10",
+      "route": "METRÔ PENHA / JARDIM NAZARÉ",
+      "highlight": false
+    },
+    {
+      "code": "273V-10",
+      "route": "METRÔ PENHA / PARADA XV DE NOVEMBRO",
+      "highlight": false
+    },
+    {
+      "code": "2755-10",
+      "route": "METRÔ PENHA / GUAIANASES",
+      "highlight": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "belem",
+  "nome": "Terminal Metrô Belém",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em setembro de 1981 junto à estação da Linha 3-Vermelha do Metrô no bairro do Belenzinho, o Terminal Metrô Belém (dividido entre os lados Norte e Sul) atua como um importante eixo de redistribuição inter-regional. Suas linhas conectam grandes terminais da Zona Leste e Sudeste — como São Mateus, Sapopemba e Vila Carrão — a polos comerciais da Zona Norte, como o Shopping Center Norte, e até à Zona Oeste por meio da linha radial 702C-10 rumo ao Jardim Bonfiglioli.",
+  "linhas": [
+    {
+      "code": "574W-10",
+      "route": "METRÔ BELÉM / JARDIM WALKÍRIA",
+      "highlight": false
+    },
+    {
+      "code": "3053-10",
+      "route": "METRÔ BELÉM / JARDIM ITÁPOLIS",
+      "highlight": false
+    },
+    {
+      "code": "407R-10",
+      "route": "METRÔ BELÉM / TERMINAL VILA CARRÃO",
+      "highlight": true
+    },
+    {
+      "code": "3746-10",
+      "route": "METRÔ BELÉM / JARDIM IMPERADOR",
+      "highlight": false
+    },
+    {
+      "code": "407A-21",
+      "route": "METRÔ BELÉM / SHOP. PARQUE SAVOY",
+      "highlight": false
+    },
+    {
+      "code": "4312-21",
+      "route": "METRÔ BELÉM / JARDIM MARÍLIA",
+      "highlight": false
+    },
+    {
+      "code": "574R-10",
+      "route": "METRÔ BELÉM / TERMINAL SAPOPEMBA",
+      "highlight": true
+    },
+    {
+      "code": "271F-10",
+      "route": "METRÔ BELÉM / SHOP. CENTER NORTE (VIA BRÁS)",
+      "highlight": false
+    },
+    {
+      "code": "172P-10",
+      "route": "METRÔ BELÉM / VILA ZILDA",
+      "highlight": false
+    },
+    {
+      "code": "172N-10",
+      "route": "METRÔ BELÉM / SHOP. CENTER NORTE (VIA VILA MARIA)",
+      "highlight": false
+    },
+    {
+      "code": "4729-10",
+      "route": "METRÔ BELÉM / PARQUE BANCÁRIO",
+      "highlight": false
+    },
+    {
+      "code": "3112-10",
+      "route": "METRÔ BELÉM / VILA INDUSTRIAL",
+      "highlight": false
+    },
+    {
+      "code": "702C-10",
+      "route": "METRÔ BELÉM / JARDIM BONFIGLIOLI",
+      "highlight": true
+    },
+    {
+      "code": "407F-10",
+      "route": "METRÔ BELÉM / TERMINAL SÃO MATEUS",
+      "highlight": true
+    },
+    {
+      "code": "213E-10",
+      "route": "METRÔ BELÉM / PARQUE EDU CHAVES",
+      "highlight": false
+    }
+  ]
+}

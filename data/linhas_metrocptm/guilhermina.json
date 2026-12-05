@@ -1,0 +1,48 @@
+{
+  "id": "guilhermina",
+  "nome": "Terminal Metrô Guilhermina-Esperança",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em agosto de 1988 junto à estação da Linha 3-Vermelha do Metrô, o Terminal Metrô Guilhermina-Esperança atende à região da Vila Esperança e adjacências na Zona Leste. Funciona como importante ponto de integração entre os ônibus alimentadores provenientes de bairros como Cangaíba, Jardim Verônia e Jardim Belém e o sistema sobre trilhos, além de manter ligação direta com o Shopping Aricanduva e o extremo leste por meio da linha 407L-10.",
+  "linhas": [
+    {
+      "code": "407L-10",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / BARRO BRANCO",
+      "highlight": true
+    },
+    {
+      "code": "2717-10",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / CANGAÍBA",
+      "highlight": true
+    },
+    {
+      "code": "2722-10",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / JARDIM VERÔNIA",
+      "highlight": false
+    },
+    {
+      "code": "2720-31",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / JARDIM BELÉM (VIA VILA SANTA INÊS)",
+      "highlight": false
+    },
+    {
+      "code": "2720-10",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / JARDIM BELÉM",
+      "highlight": false
+    },
+    {
+      "code": "2722-31",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / JARDIM VERÔNIA (CIRCULAR)",
+      "highlight": false
+    },
+    {
+      "code": "3737-10",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / SHOP. ARICANDUVA",
+      "highlight": true
+    },
+    {
+      "code": "3737-31",
+      "route": "METRÔ GUILHERMINA-ESPERANÇA / CIRCULAR",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "id": "carrao",
+  "nome": "Terminal Metrô Carrão",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em maio de 1986 junto à estação da Linha 3-Vermelha do Metrô no Tatuapé, o Terminal Metrô Carrão é um dos principais polos de integração entre a Zona Leste e a Zona Sudeste de São Paulo. Ele concentra importantes linhas troncais e alimentadoras que conectam grandes terminais e regiões — como São Mateus, Sapopemba, Vila Industrial e o Shopping Aricanduva — diretamente à rede metroviária.",
+  "linhas": [
+    {
+      "code": "414P-10",
+      "route": "METRÔ CARRÃO / VILA INDUSTRIAL",
+      "highlight": false
+    },
+    {
+      "code": "3729-10",
+      "route": "METRÔ CARRÃO / SHOP. ARICANDUVA",
+      "highlight": true
+    },
+    {
+      "code": "507T-10",
+      "route": "METRÔ CARRÃO / TERMINAL SAPOPEMBA (VIA BARREIRA GRANDE)",
+      "highlight": true
+    },
+    {
+      "code": "407G-10",
+      "route": "METRÔ CARRÃO / JARDIM NOVA VITÓRIA",
+      "highlight": false
+    },
+    {
+      "code": "407E-10",
+      "route": "METRÔ CARRÃO / JARDIM SANTO ANDRÉ",
+      "highlight": false
+    },
+    {
+      "code": "3773-10",
+      "route": "METRÔ CARRÃO / RESIDENCIAL SANTA BÁRBARA",
+      "highlight": false
+    },
+    {
+      "code": "3778-10",
+      "route": "METRÔ CARRÃO / JARDIM SANTA TERESINHA",
+      "highlight": false
+    },
+    {
+      "code": "407K-10",
+      "route": "METRÔ CARRÃO / TERMINAL SÃO MATEUS",
+      "highlight": true
+    },
+    {
+      "code": "3761-10",
+      "route": "METRÔ CARRÃO / 3ª DIVISÃO",
+      "highlight": false
+    },
+    {
+      "code": "573T-10",
+      "route": "METRÔ CARRÃO / TERMINAL SAPOPEMBA (VIA JARDIM TIETÊ)",
+      "highlight": true
+    },
+    {
+      "code": "407W-10",
+      "route": "METRÔ CARRÃO / JARDIM IV CENTENÁRIO",
+      "highlight": false
+    },
+    {
+      "code": "573T-31",
+      "route": "METRÔ CARRÃO / TERMINAL SAPOPEMBA (VIA MATEO BEI)",
+      "highlight": false
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "patriarca",
+  "nome": "Terminal Metrô Patriarca - Vila Ré",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em setembro de 1988 junto à estação da Linha 3-Vermelha do Metrô, o Terminal Metrô Patriarca - Vila Ré desempenha um papel estratégico na distribuição do transporte coletivo na Zona Leste. Ele conecta diretamente bairros residenciais como Ponte Rasa, Burgo Paulista, Vila União, Vila Nhocuné e Vila Regina à rede metroviária, além de manter ligações importantes com Guaianases e o Terminal A.E. Carvalho.",
+  "linhas": [
+    {
+      "code": "2756-10",
+      "route": "METRÔ PATRIARCA / GUAIANASES",
+      "highlight": true
+    },
+    {
+      "code": "2711-10",
+      "route": "METRÔ PATRIARCA / PONTE RASA",
+      "highlight": true
+    },
+    {
+      "code": "2710-10",
+      "route": "METRÔ PATRIARCA / BURGO PAULISTA",
+      "highlight": false
+    },
+    {
+      "code": "2709-10",
+      "route": "METRÔ PATRIARCA / VILA UNIÃO",
+      "highlight": false
+    },
+    {
+      "code": "2709-31",
+      "route": "METRÔ PATRIARCA / VILA UNIÃO (VIA JARDIM ARTUR ALVIM)",
+      "highlight": false
+    },
+    {
+      "code": "2715-10",
+      "route": "METRÔ PATRIARCA / VILA REGINA",
+      "highlight": false
+    },
+    {
+      "code": "2710-31",
+      "route": "METRÔ PATRIARCA / TERMINAL A.E. CARVALHO",
+      "highlight": true
+    },
+    {
+      "code": "4724-10",
+      "route": "METRÔ PATRIARCA / VILA NHOCUNÉ",
+      "highlight": false
+    }
+  ]
+}

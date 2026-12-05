@@ -1,0 +1,57 @@
+[
+  {
+    "id": "artur_alvim",
+    "nome": "Terminal Metrô Artur Alvim",
+    "regiao": "Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "patriarca",
+    "nome": "Terminal Metrô Patriarca",
+    "regiao": "Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "guilhermina",
+    "nome": "Terminal Metrô Guilhermina-Esperança",
+    "regiao": "Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "vila_matilde",
+    "nome": "Terminal Metrô Vila Matilde",
+    "regiao":"Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "penhametro",
+    "nome": "Terminal Metrô Penha",
+    "regiao":"Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "carrao",
+    "nome": "Terminal Metrô Carrão",
+    "regiao": "Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "tatuape",
+    "nome": "Terminal Metrô Tatuapé",
+    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira (Zona Leste)"
+  },
+  {
+    "id": "belem",
+    "nome": "Terminal Metrô Belém",
+    "regiao": "Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "mooca",
+    "nome": "Terminal Metrô Mooca",
+    "regiao":"Linha 3-Vermelha (Zona Leste)"
+  },
+  {
+    "id": "bras",
+    "nome": "Terminal Metrô Brás",
+    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira /Linha 10-Turquesa (Zona Leste)"
+  },
+  {
+    "id": "barra_funda",
+    "nome": "Terminal Metrô Barra Funda",
+    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa / Linha 8-Diamante / Linha 7-Rubi (Zona Leste)"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "id": "vila_matilde",
+  "nome": "Terminal Metrô Vila Matilde",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em agosto de 1988 junto à estação da Linha 3-Vermelha do Metrô, o Terminal Metrô Vila Matilde é um ponto tradicional de conexão na Zona Leste. Ele assegura a ligação de bairros populosos como Ermelino Matarazzo, Cidade Kemel II e Vila Rui Barbosa ao sistema metroviário, além de garantir acesso rápido ao Shopping Aricanduva e à estação CPTM José Bonifácio.",
+  "linhas": [
+    {
+      "code": "273N-10",
+      "route": "METRÔ VILA MATILDE / CIDADE KEMEL II",
+      "highlight": true
+    },
+    {
+      "code": "2719-10",
+      "route": "METRÔ VILA MATILDE / ERMELINO MATARAZZO",
+      "highlight": true
+    },
+    {
+      "code": "3731-10",
+      "route": "METRÔ VILA MATILDE / SHOP. ARICANDUVA",
+      "highlight": true
+    },
+    {
+      "code": "2714-10",
+      "route": "METRÔ VILA MATILDE / VILA RUI BARBOSA",
+      "highlight": false
+    },
+    {
+      "code": "2770-10",
+      "route": "METRÔ VILA MATILDE / CPTM JOSÉ BONIFÁCIO",
+      "highlight": true
+    },
+    {
+      "code": "3686-21",
+      "route": "METRÔ VILA MATILDE / JARDIM SÃO PAULO (DOMINGOS/FERIADOS)",
+      "highlight": false
+    },
+    {
+      "code": "3725-10",
+      "route": "METRÔ VILA MATILDE / VILA DALILA",
+      "highlight": false
+    }
+  ]
+}

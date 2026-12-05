@@ -436,6 +436,23 @@ def debug_linha(codigo_linha):
         out["excecao"] = repr(e)
     return jsonify(out)
 
+@app.route("/api/trilhos", methods=["GET"])
+def api_trilhos():
+    caminho = os.path.join(app.root_path, "data", "terminais_trilhos.json")
+    if not os.path.exists(caminho):
+        return jsonify([])
+    with open(caminho, "r", encoding="utf-8") as f:
+        return jsonify(json.load(f))
+
+@app.route("/api/trilhos/<terminal_id>", methods=["GET"])
+def api_trilho_detalhe(terminal_id):
+    # Evita path traversal limpando o nome do arquivo
+    safe_id = os.path.basename(terminal_id)
+    caminho = os.path.join(app.root_path, "data", "trilhos", f"{safe_id}.json")
+    if not os.path.exists(caminho):
+        return jsonify({"erro": "Terminal não encontrado."}), 404
+    with open(caminho, "r", encoding="utf-8") as f:
+        return jsonify(json.load(f))
 
 @app.route("/api/itinerario/<string:codigo_linha>", methods=["GET"])
 @limiter.limit("30 per minute")

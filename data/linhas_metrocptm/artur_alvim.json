@@ -1,0 +1,108 @@
+{
+  "id": "artur_alvim",
+  "nome": "Terminal Metrô Artur Alvim",
+  "regiao": "Linha 3-Vermelha (Zona Leste)",
+  "historico": "Inaugurado em setembro de 1988 junto à estação homônima da Linha 3-Vermelha do Metrô, o Terminal Metrô Artur Alvim é um importante polo de integração da Zona Leste de São Paulo. Ele conecta diretamente bairros como Cidade Líder, Parque Savoy City, Jardim Robru, Vila Jacuí e Jardim Helena ao sistema metroviário, além de oferecer ligação rápida com polos comerciais como o Shopping Aricanduva e a estação CPTM José Bonifácio.",
+  "linhas": [
+    {
+      "code": "2702-10",
+      "route": "METRÔ ARTUR ALVIM / VILA AMERICANA",
+      "highlight": false
+    },
+    {
+      "code": "2727-10",
+      "route": "METRÔ ARTUR ALVIM / CONJUNTO A.E. CARVALHO",
+      "highlight": false
+    },
+    {
+      "code": "2725-10",
+      "route": "METRÔ ARTUR ALVIM / JARDIM SÃO CARLOS",
+      "highlight": false
+    },
+    {
+      "code": "2732-10",
+      "route": "METRÔ ARTUR ALVIM / VILA REGINA",
+      "highlight": false
+    },
+    {
+      "code": "273R-10",
+      "route": "METRÔ ARTUR ALVIM / JARDIM ROBRU",
+      "highlight": true
+    },
+    {
+      "code": "2060-10",
+      "route": "METRÔ ARTUR ALVIM / TERMINAL A.E. CARVALHO",
+      "highlight": true
+    },
+    {
+      "code": "2730-10",
+      "route": "METRÔ ARTUR ALVIM / VILA JACUÍ",
+      "highlight": false
+    },
+    {
+      "code": "273G-10",
+      "route": "METRÔ ARTUR ALVIM / JARDIM HELENA",
+      "highlight": true
+    },
+    {
+      "code": "273X-10",
+      "route": "METRÔ ARTUR ALVIM / JARDIM DAS OLIVEIRAS",
+      "highlight": false
+    },
+    {
+      "code": "273L-10",
+      "route": "METRÔ ARTUR ALVIM / CPTM JOSÉ BONIFÁCIO",
+      "highlight": true
+    },
+    {
+      "code": "273D-10",
+      "route": "METRÔ ARTUR ALVIM / PARQUE DOM JOÃO NERY",
+      "highlight": false
+    },
+    {
+      "code": "3735-41",
+      "route": "METRÔ ARTUR ALVIM / JARDIM SÃO JOSÉ",
+      "highlight": false
+    },
+    {
+      "code": "3718-10",
+      "route": "METRÔ ARTUR ALVIM / NOVA AMÉRICA",
+      "highlight": false
+    },
+    {
+      "code": "3791-10",
+      "route": "METRÔ ARTUR ALVIM / SHOP. ARICANDUVA (VIA HOSPITAL NHOCUNÉ)",
+      "highlight": true
+    },
+    {
+      "code": "3736-10",
+      "route": "METRÔ ARTUR ALVIM / JARDIM NOSSA SENHORA DO CARMO",
+      "highlight": false
+    },
+    {
+      "code": "3728-10",
+      "route": "METRÔ ARTUR ALVIM / PARQUE SAVOY CITY",
+      "highlight": false
+    },
+    {
+      "code": "3728-41",
+      "route": "METRÔ ARTUR ALVIM / PARQUE NOVA SAVOY",
+      "highlight": false
+    },
+    {
+      "code": "3734-10",
+      "route": "METRÔ ARTUR ALVIM / CIDADE LÍDER",
+      "highlight": true
+    },
+    {
+      "code": "3721-10",
+      "route": "METRÔ ARTUR ALVIM / SHOP. ARICANDUVA (VIA JARDIM MARÍLIA)",
+      "highlight": true
+    },
+    {
+      "code": "4310-21",
+      "route": "METRÔ ARTUR ALVIM / TERMINAL PARQUE DOM PEDRO II (MANHÃS)",
+      "highlight": false
+    }
+  ]
+}
