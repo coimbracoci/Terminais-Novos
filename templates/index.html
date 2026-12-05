@@ -493,14 +493,12 @@
                     <!-- Campo 1: Linha de Trem / Metrô -->
                     <select id="trilhoLinhaSelect" title="Filtrar por Linha de Metrô ou CPTM">
                         <option value="TODAS">Todas as Linhas (Metrô / CPTM)</option>
-                        <option value="Linha 2">Linha 2-Verde (Metrô)</option>
-                        <option value="Linha 3">Linha 3-Vermelha (Metrô)</option>
-                        <option value="Linha 7">Linha 7-Rubi (CPTM)</option>
-                        <option value="Linha 8">Linha 8-Diamante (ViaMobilidade)</option>
-                        <option value="Linha 10">Linha 10-Turquesa (CPTM)</option>
-                        <option value="Linha 11">Linha 11-Coral (CPTM)</option>
-                        <option value="Linha 12">Linha 12-Safira (CPTM)</option>
-                        <option value="Linha 13">Linha 13-Jade (CPTM)</option>
+                        <option value="3">Linha 3-Vermelha (Metrô)</option>
+                        <option value="7">Linha 7-Rubi (CPTM)</option>
+                        <option value="8">Linha 8-Diamante (ViaMobilidade)</option>
+                        <option value="10">Linha 10-Turquesa (CPTM)</option>
+                        <option value="11">Linha 11-Coral (CPTM)</option>
+                        <option value="12">Linha 12-Safira (CPTM)</option>
                     </select>
 
                     <!-- Campo 2: Terminais relacionados àquela linha -->
@@ -926,7 +924,7 @@
         }
 
         // ======================================================
-        // ABA 2: TERMINAIS METRÔ / CPTM (DOIS CAMPOS ENCADEADOS)
+        // ABA 2: TERMINAIS METRÔ / CPTM (DOIS CAMPOS ENCADEADOS FLEXÍVEIS)
         // ======================================================
         async function carregarTerminaisTrilhos() {
             try {
@@ -945,16 +943,8 @@
                 if (linhaSelecionada === 'todas') return true;
                 const regiao = (t.regiao || '').toLowerCase();
                 
-                // Verifica menção exata do número da linha (ex: "linha 3" ou "linhas 7, 10, 11")
-                if (linhaSelecionada === 'linha 2') return regiao.includes('linha 2') || regiao.includes('linhas 2');
-                if (linhaSelecionada === 'linha 3') return regiao.includes('linha 3') || regiao.includes('linhas 3');
-                if (linhaSelecionada === 'linha 7') return regiao.includes('linha 7') || /\b7\b/.test(regiao);
-                if (linhaSelecionada === 'linha 8') return regiao.includes('linha 8') || /\b8\b/.test(regiao);
-                if (linhaSelecionada === 'linha 10') return regiao.includes('linha 10') || /\b10\b/.test(regiao);
-                if (linhaSelecionada === 'linha 11') return regiao.includes('linha 11') || /\b11\b/.test(regiao);
-                if (linhaSelecionada === 'linha 12') return regiao.includes('linha 12') || /\b12\b/.test(regiao);
-                if (linhaSelecionada === 'linha 13') return regiao.includes('linha 13') || /\b13\b/.test(regiao);
-                return true;
+                // Filtro flexível compatível com qualquer formato digitado na regiao
+                return regiao.includes(linhaSelecionada) || new RegExp(`\\b${linhaSelecionada}\\b`).test(regiao);
             });
 
             renderizarOpcoesSelect(filtrados, 'trilhoTerminalSelect');
