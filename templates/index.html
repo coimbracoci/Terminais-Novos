@@ -41,7 +41,6 @@
             --shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
         }
 
-        /* Filtro inteligente para escurecer o mapa no modo escuro */
         [data-theme="dark"] #mapaOlhoVivo .leaflet-layer,
         [data-theme="dark"] #mapaOlhoVivo .leaflet-control-zoom,
         [data-theme="dark"] #mapaOlhoVivo .leaflet-control-attribution {
@@ -199,11 +198,16 @@
             font-family: 'Inclusive Sans', sans-serif; font-weight: 700; color: var(--primary-dark);
             font-size: 1.1rem; display: flex; align-items: center; gap: 8px;
         }
-        .terminal-selector-bar select {
-            flex: 1; max-width: 440px; padding: 0.75rem 1rem; border: 1px solid var(--border-light);
-            border-radius: 10px; font-size: 0.95rem; font-weight: 500; outline: none;
-            background: var(--bg-page); color: var(--text-main); cursor: pointer;
+        .terminal-controls-group {
+            display: flex; gap: 1rem; flex: 1; max-width: 750px; flex-wrap: wrap; align-items: center; justify-content: flex-end;
         }
+        .terminal-selector-bar select, .terminal-filter-input {
+            padding: 0.75rem 1rem; border: 1px solid var(--border-light);
+            border-radius: 10px; font-size: 0.95rem; font-weight: 500; outline: none;
+            background: var(--bg-page); color: var(--text-main);
+        }
+        .terminal-selector-bar select { flex: 1; min-width: 260px; cursor: pointer; }
+        .terminal-filter-input { width: 240px; }
 
         .history-section, .lines-container {
             background: var(--bg-white); border-radius: 14px; padding: 2rem 2.2rem; margin-bottom: 2rem;
@@ -379,7 +383,6 @@
         <button class="nav-link-btn" id="btn-tab-olhovivo" onclick="abrirAba('olhovivo')">Olho Vivo</button>
         <button class="nav-link-btn" onclick="abrirAba('inicio', true)">Sobre a Rede</button>
 
-        <!-- Botão de Alternância de Tema -->
         <button class="theme-toggle-btn" id="themeToggleBtn" onclick="toggleTheme()" title="Alternar Modo Claro/Escuro">
             <i class="fa-solid fa-moon" id="themeIcon"></i>
         </button>
@@ -451,9 +454,13 @@
     <!-- ================= ABA TERMINAIS ================= -->
     <div id="tab-terminais" class="tab-content">
         <div class="container">
+            <!-- Barra de seleção com o novo campo de filtro ao lado -->
             <div class="terminal-selector-bar">
                 <label for="terminalSelect"><i class="fa-solid fa-location-dot"></i> Selecionar Terminal:</label>
-                <select id="terminalSelect"></select>
+                <div class="terminal-controls-group">
+                    <input type="text" id="terminalFilterInput" class="terminal-filter-input" placeholder="Filtrar terminais..." autocomplete="off">
+                    <select id="terminalSelect"></select>
+                </div>
             </div>
 
             <section class="history-section">
@@ -573,27 +580,27 @@
         // ======================================================
         // ESTADO
         // ======================================================
+        let listaTerminaisGlobal = []; // Guarda a lista completa para o filtro
         let currentLines = [];
         let currentTerminalId = '';
         let mapOlhoVivo = null;
         let markersLayer = null;
-        let routeLayer = null; // Camada para o traçado da linha no mapa
+        let routeLayer = null;
         let userLocationLayer = null;
         let timerOlhoVivo = null;
         let linhaAtualOlhoVivo = '';
         let marcadoresPorPrefixo = {};
 
-        // Cores padrão para as áreas operacionais de SP
         const coresAreas = {
-            '1': '#81c784', // Noroeste (Verde Claro)
-            '2': '#0046C0', // Norte (Azul Escuro)
-            '3': '#fbc02d', // Nordeste (Amarelo)
-            '4': '#d32f2f', // Leste (Vermelho)
-            '5': '#1b5e20', // Sudeste (Verde Escuro)
-            '6': '#4fc3f7', // Sul (Azul Claro)
-            '7': '#880e4f', // Sudoeste (Vinho)
-            '8': '#e65100', // Oeste (Laranja)
-            'N': '#37474f'  // Noturna (Cinza Escuro)
+            '1': '#81c784',
+            '2': '#0046C0',
+            '3': '#fbc02d',
+            '4': '#d32f2f',
+            '5': '#1b5e20',
+            '6': '#4fc3f7',
+            '7': '#880e4f',
+            '8': '#e65100',
+            'N': '#37474f'
         };
 
         function obterCorAreaLinha(codigo) {
@@ -707,25 +714,52 @@
         }
 
         // ======================================================
-        // TERMINAIS
+        // TERMINAIS E FILTRO RÁPIDO
         // ======================================================
         async function carregarTerminais() {
             try {
-                const terminais = await fetchJSON('/api/terminais');
-                const select = document.getElementById('terminalSelect');
-                select.innerHTML = '';
+                listaTerminaisGlobal = await fetchJSON('/api/terminais');
+                renderizarOpcoesSelect(listaTerminaisGlobal);
 
-                terminais.forEach(t => {
-                    const option = document.createElement('option');
-                    option.value = t.id;
-                    option.textContent = t.regiao ? `${t.nome} (${t.regiao})` : t.nome;
-                    select.appendChild(option);
-                });
-
-                if (terminais.length > 0) carregarDadosTerminal(terminais[0].id);
+                if (listaTerminaisGlobal.length > 0) {
+                    carregarDadosTerminal(listaTerminaisGlobal[0].id);
+                }
             } catch (error) {
                 console.error('Erro ao carregar terminais:', error);
                 document.getElementById('historyText').textContent = 'Não foi possível carregar os terminais agora.';
+            }
+        }
+
+        function renderizarOpcoesSelect(terminaisArray) {
+            const select = document.getElementById('terminalSelect');
+            select.innerHTML = '';
+
+            terminaisArray.forEach(t => {
+                const option = document.createElement('option');
+                option.value = t.id;
+                option.textContent = t.regiao ? `${t.nome} (${t.regiao})` : t.nome;
+                select.appendChild(option);
+            });
+        }
+
+        function filtrarTerminaisPorTexto() {
+            const termo = document.getElementById('terminalFilterInput').value.toLowerCase().trim();
+            const filtrados = listaTerminaisGlobal.filter(t => {
+                const nome = (t.nome || '').toLowerCase();
+                const regiao = (t.regiao || '').toLowerCase();
+                return nome.includes(termo) || regiao.includes(termo);
+            });
+
+            renderizarOpcoesSelect(filtrados);
+
+            // Se encontrou algum após filtrar, carrega o primeiro automaticamente
+            if (filtrados.length > 0) {
+                carregarDadosTerminal(filtrados[0].id);
+            } else {
+                document.getElementById('historyTitle').innerHTML = `<i class="fa-solid fa-building-columns"></i> Nenhum terminal encontrado`;
+                document.getElementById('historyText').textContent = 'Tente digitar outro termo na busca.';
+                currentLines = [];
+                renderLines([]);
             }
         }
 
@@ -903,7 +937,7 @@
         }
 
         // ======================================================
-        // OLHO VIVO (COM TRAÇADO DA ROTA E ÔNIBUS NO MAPA)
+        // OLHO VIVO
         // ======================================================
         function iniciarOlhoVivo() {
             const valor = document.getElementById('olhoVivoInput').value.trim().toUpperCase();
@@ -977,13 +1011,12 @@
                         </div>`;
                 });
 
-                // Desenha a linha de trajeto conectando os veículos ativos no mapa (simulando o caminho)
                 if (bounds.length >= 2) {
                     const polyline = L.polyline(bounds, {
                         color: corLinha,
                         weight: 5,
                         opacity: 0.85,
-                        dashArray: '8, 8' // Deixa o traçado tracejado elegante
+                        dashArray: '8, 8'
                     });
                     if (routeLayer) polyline.addTo(routeLayer);
                 }
@@ -1062,6 +1095,7 @@
         window.addEventListener('load', () => {
             document.getElementById('anoAtual').textContent = new Date().getFullYear();
             document.getElementById('terminalSelect').addEventListener('change', (e) => mudarTerminal(e.target.value));
+            document.getElementById('terminalFilterInput').addEventListener('input', filtrarTerminaisPorTexto);
             document.getElementById('searchInput').addEventListener('input', filterLines);
             document.getElementById('btnRastrear').addEventListener('click', iniciarOlhoVivo);
             document.getElementById('olhoVivoInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') iniciarOlhoVivo(); });
