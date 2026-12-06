@@ -276,7 +276,7 @@
         }
         .erro-txt { color: var(--danger); }
 
-        /* ---------- Ícone Personalizado de Ônibus no Mapa ---------- */
+        /* ---------- Ícone Personalizado de Ônibus e Paradas no Mapa ---------- */
         .bus-marker-icon {
             background: var(--primary-dark);
             border: 2px solid #ffffff;
@@ -288,6 +288,32 @@
             font-size: 14px;
             box-shadow: 0 3px 8px rgba(0,0,0,0.3);
         }
+        .bus-marker-icon.volta { background: #d97706; }
+        .bus-marker-icon.sinal-antigo { opacity: 0.65; border-color: #ef4444; }
+        .stop-marker-icon {
+            background: #ffffff;
+            border: 2.5px solid #0046C0;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.25);
+        }
+        .stop-marker-icon.volta { border-color: #d97706; }
+        .olho-vivo-legenda {
+            display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+            margin-top: 10px; font-size: 0.78rem; color: var(--text-muted);
+        }
+        .olho-vivo-legenda span { display: inline-flex; align-items: center; gap: 5px; }
+        .leg-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .btn-refresh-live {
+            background: var(--bg-page); border: 1px solid var(--border-light); color: var(--text-main);
+            padding: 0.72rem 0.95rem; border-radius: 10px; font-size: 0.9rem; font-weight: 600;
+            cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s;
+        }
+        .btn-refresh-live:hover { border-color: var(--primary-dark); color: var(--primary-dark); }
+        .gps-age-badge {
+            font-size: 0.72rem; color: var(--text-muted); margin-top: 3px;
+            display: flex; justify-content: space-between; gap: 8px;
+        }
+        .gps-age-badge.antigo { color: var(--danger); font-weight: 600; }
 
         /* ---------- Marcador de Geolocalização do Usuário ---------- */
         .user-location-marker {
@@ -529,7 +555,7 @@
         <div class="container">
             <section class="hero-card" style="border-left-color: var(--ok);">
                 <h2><i class="fa-solid fa-map-location-dot"></i> Olho Vivo — Rastreamento em Tempo Real</h2>
-                <p>Consulte a posição dos ônibus de uma linha nas ruas de São Paulo, com atualização automática a cada 30 segundos.</p>
+                <p>Consulte a posição GPS real dos ônibus direto da API oficial Olho Vivo (SPTrans), com atualização automática a cada 10 segundos.</p>
                 <div class="olho-vivo-search-bar">
                     <div class="search-box" style="max-width:420px; flex:1;">
                         <i class="fa-solid fa-bus"></i>
@@ -543,12 +569,22 @@
                     <button class="btn-primary-blue btn-green" id="btnRastrear">
                         <i class="fa-solid fa-satellite-dish"></i> Rastrear Linha
                     </button>
+                    <button class="btn-refresh-live" id="btnAtualizarAgora" title="Buscar posição GPS agora">
+                        <i class="fa-solid fa-rotate"></i> Atualizar
+                    </button>
                 </div>
+                <div id="olhoVivoLinhaMeta" style="margin-top:0.8rem; font-size:0.86rem; color:var(--text-muted); display:none;"></div>
             </section>
 
             <div class="olho-vivo-layout">
                 <div class="map-container-card">
                     <div id="mapaOlhoVivo"></div>
+                    <div class="olho-vivo-legenda">
+                        <span><i class="leg-dot" style="background:#0046C0;"></i> Ida (ônibus e traçado)</span>
+                        <span><i class="leg-dot" style="background:#d97706;"></i> Volta (ônibus e traçado)</span>
+                        <span><i class="leg-dot" style="background:#fff; border:2px solid #0046C0;"></i> Parada oficial Olho Vivo</span>
+                        <span><i class="leg-dot" style="background:#ef4444;"></i> Sinal GPS &gt; 3 min</span>
+                    </div>
                 </div>
                 <div class="vehicles-sidebar-card">
                     <h3><i class="fa-solid fa-list-check"></i> Frota Monitorada</h3>
@@ -632,12 +668,15 @@
         let currentTrilhoId = '';
 
         let mapOlhoVivo = null;
+        let tracesLayer = null;
+        let trailsLayer = null;
         let markersLayer = null;
-        let routeLayer = null;
+        let stopsLayer = null;
         let userLocationLayer = null;
         let timerOlhoVivo = null;
         let linhaAtualOlhoVivo = '';
         let marcadoresPorPrefixo = {};
+        let ajustarZoomProximoCarregamento = false;
 
         const coresAreas = {
             '1': '#81c784',
@@ -697,8 +736,8 @@
                 if (!mapOlhoVivo) setTimeout(initMap, 150);
                 else setTimeout(() => mapOlhoVivo.invalidateSize(), 150);
                 if (linhaAtualOlhoVivo && !timerOlhoVivo) {
-                    buscarDadosOlhoVivo();
-                    timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
+                    buscarDadosOlhoVivo(false);
+                    timerOlhoVivo = setInterval(() => buscarDadosOlhoVivo(false), 10000);
                 }
             } else if (timerOlhoVivo) {
                 clearInterval(timerOlhoVivo);
@@ -721,7 +760,9 @@
                 maxZoom: 19,
                 attribution: '© OpenStreetMap contributors'
             }).addTo(mapOlhoVivo);
-            routeLayer = L.layerGroup().addTo(mapOlhoVivo);
+            tracesLayer = L.layerGroup().addTo(mapOlhoVivo);
+            trailsLayer = L.layerGroup().addTo(mapOlhoVivo);
+            stopsLayer = L.layerGroup().addTo(mapOlhoVivo);
             markersLayer = L.layerGroup().addTo(mapOlhoVivo);
             userLocationLayer = L.layerGroup().addTo(mapOlhoVivo);
         }
@@ -998,6 +1039,15 @@
             iniciarOlhoVivo();
         }
 
+        function formatarIdadeGps(segundos) {
+            if (segundos == null || !isFinite(segundos)) return '';
+            if (segundos < 60) return `há ${segundos}s`;
+            const min = Math.floor(segundos / 60);
+            if (min < 60) return `há ${min} min`;
+            const h = Math.floor(min / 60);
+            return `há ${h}h ${min % 60}min`;
+        }
+
         async function carregarItinerario(codigoLinha, itinId) {
             const box = document.getElementById(itinId);
             if (box.style.display === 'block') { box.style.display = 'none'; return; }
@@ -1005,20 +1055,31 @@
 
             const idaDiv = document.getElementById(`${itinId}-ida`);
             const voltaDiv = document.getElementById(`${itinId}-volta`);
-            idaDiv.innerHTML = voltaDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Buscando ruas...`;
+            idaDiv.innerHTML = voltaDiv.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Consultando Olho Vivo...`;
 
             try {
                 const data = await fetchJSON(`/api/itinerario/${encodeURIComponent(codigoLinha)}`);
                 if (data.erro) {
-                    idaDiv.textContent = voltaDiv.textContent = 'Itinerário detalhado indisponível no momento.';
+                    const msg = data.mensagem || 'Dados indisponíveis na API Olho Vivo para esta linha.';
+                    idaDiv.textContent = voltaDiv.textContent = msg;
                     return;
                 }
-                idaDiv.innerHTML = (data.ruas_ida && data.ruas_ida.length)
-                    ? data.ruas_ida.map(esc).join(' &rarr; ') : 'Trajeto principal via vias oficiais.';
-                voltaDiv.innerHTML = (data.ruas_volta && data.ruas_volta.length)
-                    ? data.ruas_volta.map(esc).join(' &rarr; ') : 'Trajeto de retorno via vias oficiais.';
+                const montarTextoSentido = (info) => {
+                    if (!info || (!info.origem && !info.destino && (!info.paradas || !info.paradas.length))) {
+                        return 'Sentido não informado pela API Olho Vivo.';
+                    }
+                    const cabecalho = (info.origem || info.destino)
+                        ? `<strong>${esc(info.origem || '?')} &rarr; ${esc(info.destino || '?')}</strong>`
+                        : '';
+                    const paradasHtml = (info.paradas && info.paradas.length)
+                        ? info.paradas.map(esc).join(' &rarr; ')
+                        : 'A API Olho Vivo não disponibiliza paradas intermediárias para esta linha.';
+                    return cabecalho ? `${cabecalho}<div style="margin-top:4px;">${paradasHtml}</div>` : paradasHtml;
+                };
+                idaDiv.innerHTML = montarTextoSentido(data.ida);
+                voltaDiv.innerHTML = montarTextoSentido(data.volta);
             } catch (error) {
-                idaDiv.textContent = voltaDiv.textContent = 'Itinerário detalhado indisponível no momento.';
+                idaDiv.textContent = voltaDiv.textContent = 'Não foi possível consultar o itinerário na Olho Vivo.';
             }
         }
 
@@ -1028,24 +1089,37 @@
             box.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Consultando Olho Vivo...`;
 
             try {
-                const data = await fetchJSON(`/api/tempo-real/${encodeURIComponent(codigoLinha)}`);
+                const data = await fetchJSON(`/api/tempo-real/${encodeURIComponent(codigoLinha)}?atualizar=1`);
 
                 if (data.erro) {
                     box.innerHTML = `<span class="erro-txt">${esc(data.erro)}</span>`;
                     return;
                 }
+                if (data.linha_encontrada === false) {
+                    box.innerHTML = `<span class="erro-txt">Linha não encontrada na base oficial da SPTrans Olho Vivo.</span>`;
+                    return;
+                }
                 if (!data.total_onibus) {
-                    box.textContent = 'Nenhum ônibus em operação nesta linha neste momento.';
+                    const horaTxt = data.hora_sptrans ? ` (consulta às ${esc(data.hora_sptrans)})` : '';
+                    box.textContent = `Nenhum ônibus com GPS ativo nesta linha agora${horaTxt}.`;
                     return;
                 }
 
-                const lista = (data.veiculos || []).slice(0, 5).map(v => `
+                const lista = (data.veiculos || []).slice(0, 5).map(v => {
+                    const idade = formatarIdadeGps(v.idade_segundos);
+                    const gpsInfo = v.hora_gps ? `GPS ${esc(v.hora_gps)}${idade ? ' (' + esc(idade) + ')' : ''}` : '';
+                    return `
                     <div style="margin-top:4px; padding-top:4px; border-top:1px solid var(--border-light);">
-                        <strong>Carro ${esc(v.prefixo)}</strong> (${esc(v.sentido)})
-                    </div>`).join('');
+                        <strong>Carro ${esc(v.prefixo)}</strong> (${esc(v.sentido)})${v.acessivel ? ' ♿' : ''}
+                        ${gpsInfo ? `<div style="font-size:0.75rem; color:${v.sinal_antigo ? 'var(--danger)' : 'var(--text-muted)'};">${gpsInfo}</div>` : ''}
+                    </div>`;
+                }).join('');
 
                 box.innerHTML = `
-                    <div style="color:#15803d; font-weight:700;">${data.total_onibus} ônibus circulando agora</div>
+                    <div style="color:#15803d; font-weight:700;">
+                        ${data.total_onibus} ônibus circulando (${data.total_ida || 0} Ida / ${data.total_volta || 0} Volta)
+                        ${data.hora_sptrans ? `<span style="font-weight:400; color:var(--text-muted); font-size:0.76rem;"> &bull; SPTrans ${esc(data.hora_sptrans)}</span>` : ''}
+                    </div>
                     ${lista}
                     ${data.total_onibus > 5 ? `<div style="margin-top:6px; color:var(--text-muted);">+ ${data.total_onibus - 5} no mapa</div>` : ''}
                 `;
@@ -1061,16 +1135,142 @@
             const valor = document.getElementById('olhoVivoInput').value.trim().toUpperCase();
             if (!valor) { alert('Digite o código de uma linha (ex: 5105-10).'); return; }
 
+            if (linhaAtualOlhoVivo !== valor) {
+                if (markersLayer) markersLayer.clearLayers();
+                if (tracesLayer) tracesLayer.clearLayers();
+                if (trailsLayer) trailsLayer.clearLayers();
+                if (stopsLayer) stopsLayer.clearLayers();
+                marcadoresPorPrefixo = {};
+                const selectSentido = document.getElementById('olhoVivoSentido');
+                if (selectSentido.options[1]) selectSentido.options[1].text = 'Somente ida';
+                if (selectSentido.options[2]) selectSentido.options[2].text = 'Somente volta';
+            }
             linhaAtualOlhoVivo = valor;
+            ajustarZoomProximoCarregamento = true;
             if (timerOlhoVivo) clearInterval(timerOlhoVivo);
-            
-            obterLocalizacaoUsuario(false); 
 
-            buscarDadosOlhoVivo();
-            timerOlhoVivo = setInterval(buscarDadosOlhoVivo, 30000);
+            obterLocalizacaoUsuario(false);
+
+            buscarDadosOlhoVivo(true);
+            timerOlhoVivo = setInterval(() => buscarDadosOlhoVivo(false), 10000);
         }
 
-        async function buscarDadosOlhoVivo() {
+        function criarIconeOnibus(v) {
+            const classes = ['bus-marker-icon'];
+            if (v.sentido === 'Volta') classes.push('volta');
+            if (v.sinal_antigo) classes.push('sinal-antigo');
+            return L.divIcon({
+                className: classes.join(' '),
+                html: '<i class="fa-solid fa-bus"></i>',
+                iconSize: [30, 30],
+                iconAnchor: [15, 15]
+            });
+        }
+
+        function montarPopupOnibus(v) {
+            const idade = formatarIdadeGps(v.idade_segundos);
+            const gpsLinha = v.hora_gps
+                ? `<br>Último GPS: <strong>${esc(v.hora_gps)}</strong>${idade ? ` (${esc(idade)})` : ''}`
+                : '';
+            const avisoAntigo = v.sinal_antigo
+                ? `<br><span style="color:#dc2626; font-weight:600;">Sinal GPS sem atualização recente</span>`
+                : '';
+            const coordTxt = `<br><span style="font-size:0.75rem; color:#64748b;">Coord: ${Number(v.latitude).toFixed(5)}, ${Number(v.longitude).toFixed(5)}</span>`;
+            return (
+                `<strong>${esc(linhaAtualOlhoVivo)}</strong> &bull; Carro <strong>${esc(v.prefixo)}</strong>` +
+                `<br>Sentido: <strong>${esc(v.sentido)}</strong>` +
+                (v.destino ? `<br>Destino: ${esc(v.destino)}` : '') +
+                `<br>Acessível: ${v.acessivel ? 'Sim ♿' : 'Não'}` +
+                gpsLinha +
+                avisoAntigo +
+                coordTxt
+            );
+        }
+
+        function renderizarMetaLinhaOlhoVivo(data) {
+            const metaDiv = document.getElementById('olhoVivoLinhaMeta');
+            const selectSentido = document.getElementById('olhoVivoSentido');
+            const vars = data.variantes || [];
+            if (!vars.length) {
+                metaDiv.style.display = 'none';
+                metaDiv.innerHTML = '';
+                return;
+            }
+            const textos = vars.map(vr => {
+                const rotulo = vr.circular ? `${vr.sentido} (Circular)` : vr.sentido;
+                const cor = vr.sl === '2' ? '#d97706' : '#0046C0';
+                return `<span style="color:${cor}; font-weight:700;">&#9679;</span> <strong>${esc(rotulo)}:</strong> ${esc(vr.origem || '?')} &rarr; ${esc(vr.destino || '?')}`;
+            });
+            const temTracado = (data.tracados || []).length > 0;
+            const notaTracado = !temTracado
+                ? '<div style="margin-top:4px; font-size:0.78rem; color:var(--text-muted);">A API Olho Vivo não disponibilizou paradas suficientes para traçar o itinerário completo desta linha; exibindo posição e rastro GPS real dos veículos.</div>'
+                : '';
+            metaDiv.innerHTML = textos.join(' &nbsp;|&nbsp; ') + notaTracado;
+            metaDiv.style.display = 'block';
+
+            // Atualiza rótulos do filtro de sentido mantendo o valor selecionado
+            const v1 = vars.find(v => v.sl === '1');
+            const v2 = vars.find(v => v.sl === '2');
+            if (v1 && selectSentido.options[1]) {
+                selectSentido.options[1].text = `Ida → ${v1.destino || 'Sentido 1'}`;
+            }
+            if (v2 && selectSentido.options[2]) {
+                selectSentido.options[2].text = `Volta → ${v2.destino || 'Sentido 2'}`;
+            }
+        }
+
+        function renderizarTracadosOlhoVivo(tracados) {
+            if (!tracesLayer) return [];
+            tracesLayer.clearLayers();
+            const traceBounds = [];
+            (tracados || []).forEach(tr => {
+                const pts = (tr.pontos || []).filter(pt => Array.isArray(pt) && pt.length >= 2 && isFinite(pt[0]) && isFinite(pt[1]));
+                if (pts.length < 2) return;
+                pts.forEach(pt => traceBounds.push(pt));
+                const ehVolta = tr.sl === '2' || tr.sentido === 'Volta';
+                const cor = ehVolta ? '#d97706' : '#0046C0';
+                const poly = L.polyline(pts, {
+                    color: cor,
+                    weight: 5,
+                    opacity: 0.72,
+                    dashArray: ehVolta ? '10, 6' : null
+                }).bindPopup(
+                    `<strong>Traçado ${esc(tr.sentido)}</strong><br>${esc(tr.origem || '?')} &rarr; ${esc(tr.destino || '?')}<br><span style="font-size:0.78rem; color:#64748b;">Trajeto viário entre paradas oficiais da Olho Vivo</span>`
+                );
+                poly.addTo(tracesLayer);
+            });
+            return traceBounds;
+        }
+
+        function renderizarParadasOlhoVivo(paradas) {
+            if (!stopsLayer) return;
+            stopsLayer.clearLayers();
+            const stopBounds = [];
+            (paradas || []).forEach(p => {
+                const lat = Number(p.latitude), lon = Number(p.longitude);
+                if (!isFinite(lat) || !isFinite(lon)) return;
+                stopBounds.push([lat, lon]);
+                const stopIcon = L.divIcon({
+                    className: `stop-marker-icon${p.sentido === 'Volta' ? ' volta' : ''}`,
+                    html: '',
+                    iconSize: [12, 12],
+                    iconAnchor: [6, 6]
+                });
+                const prevs = (p.previsoes || []).map(pv =>
+                    `<li>Carro ${esc(pv.prefixo)}: <strong>${esc(pv.horario)}</strong>${pv.acessivel ? ' ♿' : ''}</li>`
+                ).join('');
+                const titulo = p.nome || p.endereco || `Parada ${p.codigo}`;
+                const popup = `
+                    <strong>Parada: ${esc(titulo)}</strong> (${esc(p.sentido)})
+                    ${p.endereco && p.endereco !== p.nome ? `<br>${esc(p.endereco)}` : ''}
+                    ${prevs ? `<br><u>Previsão Olho Vivo:</u><ul style="margin:4px 0 0 16px; padding:0;">${prevs}</ul>` : ''}
+                `;
+                L.marker([lat, lon], { icon: stopIcon }).bindPopup(popup).addTo(stopsLayer);
+            });
+            return stopBounds;
+        }
+
+        async function buscarDadosOlhoVivo(forcar = false) {
             if (!linhaAtualOlhoVivo) return;
             if (!mapOlhoVivo) initMap();
 
@@ -1078,10 +1278,13 @@
             const listContainer = document.getElementById('vehicleListContainer');
             const sentido = document.getElementById('olhoVivoSentido').value;
             statusBox.style.color = 'var(--ok)';
-            statusBox.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Atualizando...`;
+            statusBox.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Consultando GPS Olho Vivo...`;
 
             try {
-                const qs = sentido ? `?sentido=${encodeURIComponent(sentido)}` : '';
+                const params = new URLSearchParams();
+                if (sentido) params.set('sentido', sentido);
+                if (forcar) params.set('atualizar', '1');
+                const qs = params.toString() ? `?${params.toString()}` : '';
                 const data = await fetchJSON(`/api/tempo-real/${encodeURIComponent(linhaAtualOlhoVivo)}${qs}`);
 
                 if (data.erro) {
@@ -1090,67 +1293,109 @@
                     return;
                 }
 
-                if (markersLayer) markersLayer.clearLayers();
-                if (routeLayer) routeLayer.clearLayers();
-                marcadoresPorPrefixo = {};
+                renderizarMetaLinhaOlhoVivo(data);
+
+                if (data.linha_encontrada === false) {
+                    if (markersLayer) markersLayer.clearLayers();
+                    if (stopsLayer) stopsLayer.clearLayers();
+                    if (tracesLayer) tracesLayer.clearLayers();
+                    if (trailsLayer) trailsLayer.clearLayers();
+                    marcadoresPorPrefixo = {};
+                    listContainer.innerHTML = `<p style="text-align:center; padding:1rem; color:var(--danger);">Linha <strong>${esc(linhaAtualOlhoVivo)}</strong> não encontrada na base oficial da SPTrans Olho Vivo. Confira o código completo (ex: 5105-10).</p>`;
+                    statusBox.style.color = 'var(--danger)';
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Linha não encontrada na SPTrans`;
+                    return;
+                }
+
+                const traceBounds = renderizarTracadosOlhoVivo(data.tracados) || [];
+                const stopBounds = renderizarParadasOlhoVivo(data.paradas) || [];
+                if (trailsLayer) trailsLayer.clearLayers();
 
                 const bounds = [];
+                const chavesAtivas = new Set();
                 let listHtml = '';
-                const corLinha = obterCorAreaLinha(linhaAtualOlhoVivo);
-
-                const busIcon = L.divIcon({
-                    className: 'bus-marker-icon',
-                    html: '<i class="fa-solid fa-bus"></i>',
-                    iconSize: [30, 30],
-                    iconAnchor: [15, 15]
-                });
 
                 const veiculos = data.veiculos || [];
                 veiculos.forEach(v => {
                     const lat = Number(v.latitude), lon = Number(v.longitude);
                     if (!isFinite(lat) || !isFinite(lon)) return;
 
+                    const chave = `${v.sl || v.sentido}:${v.prefixo}`;
+                    chavesAtivas.add(chave);
                     bounds.push([lat, lon]);
-                    const marker = L.marker([lat, lon], { icon: busIcon }).bindPopup(
-                        `<strong>${esc(linhaAtualOlhoVivo)}</strong><br>Carro: ${esc(v.prefixo)}<br>${esc(v.sentido)}` +
-                        (v.destino ? `<br>Destino: ${esc(v.destino)}` : '')
-                    );
-                    if (markersLayer) marker.addTo(markersLayer);
-                    marcadoresPorPrefixo[v.prefixo] = marker;
+
+                    const trilhaPts = (v.trilha || []).filter(pt => Array.isArray(pt) && pt.length >= 2);
+                    if (trailsLayer && trilhaPts.length >= 2) {
+                        const ehVolta = v.sl === '2' || v.sentido === 'Volta';
+                        L.polyline(trilhaPts, {
+                            color: ehVolta ? '#d97706' : '#0046C0',
+                            weight: 3.5,
+                            opacity: 0.85,
+                            dashArray: '4, 6'
+                        }).addTo(trailsLayer);
+                    }
+
+                    const popupHtml = montarPopupOnibus(v);
+                    const icon = criarIconeOnibus(v);
+                    const existente = marcadoresPorPrefixo[chave];
+                    if (existente) {
+                        existente.setLatLng([lat, lon]);
+                        existente.setIcon(icon);
+                        existente.setPopupContent(popupHtml);
+                    } else {
+                        const marker = L.marker([lat, lon], { icon }).bindPopup(popupHtml);
+                        if (markersLayer) marker.addTo(markersLayer);
+                        marcadoresPorPrefixo[chave] = marker;
+                    }
 
                     const volta = v.sentido === 'Volta' ? ' volta' : '';
+                    const idade = formatarIdadeGps(v.idade_segundos);
+                    const gpsTexto = v.hora_gps
+                        ? `GPS: ${esc(v.hora_gps)}${idade ? ` (${esc(idade)})` : ''}`
+                        : 'Sem horário GPS';
                     listHtml += `
-                        <div class="vehicle-item-card" data-prefixo="${esc(v.prefixo)}">
+                        <div class="vehicle-item-card" data-chave="${esc(chave)}">
                             <div class="car-header">
-                                <span>Carro ${esc(v.prefixo)}</span>
+                                <span>Carro ${esc(v.prefixo)}${v.acessivel ? ' ♿' : ''}</span>
                                 <span class="sentido-tag${volta}">${esc(v.sentido)}</span>
                             </div>
                             ${v.destino ? `<div class="car-sub">Destino: ${esc(v.destino)}</div>` : ''}
+                            <div class="gps-age-badge${v.sinal_antigo ? ' antigo' : ''}">
+                                <span>${gpsTexto}</span>
+                                ${v.sinal_antigo ? '<span>Sinal antigo</span>' : ''}
+                            </div>
                         </div>`;
                 });
 
-                if (bounds.length >= 2) {
-                    const polyline = L.polyline(bounds, {
-                        color: corLinha,
-                        weight: 5,
-                        opacity: 0.85,
-                        dashArray: '8, 8'
-                    });
-                    if (routeLayer) polyline.addTo(routeLayer);
-                }
+                // Remove apenas veículos que saíram da operação
+                Object.keys(marcadoresPorPrefixo).forEach(chave => {
+                    if (!chavesAtivas.has(chave)) {
+                        if (markersLayer) markersLayer.removeLayer(marcadoresPorPrefixo[chave]);
+                        delete marcadoresPorPrefixo[chave];
+                    }
+                });
 
                 if (!bounds.length) {
-                    listContainer.innerHTML = `<p style="text-align:center; padding:1rem; color:var(--text-muted);">Nenhum veículo online para esta linha agora.</p>`;
-                    statusBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Sem veículos em operação`;
+                    const horaTxt = data.hora_sptrans ? ` às ${esc(data.hora_sptrans)}` : '';
+                    listContainer.innerHTML = `<p style="text-align:center; padding:1rem; color:var(--text-muted);">Nenhum ônibus com GPS ativo nesta linha${horaTxt}.</p>`;
+                    statusBox.style.color = 'var(--text-muted)';
+                    statusBox.innerHTML = `<i class="fa-solid fa-circle-info"></i> Sem veículos em operação${horaTxt}`;
+                    if (ajustarZoomProximoCarregamento && stopBounds.length && mapOlhoVivo) {
+                        mapOlhoVivo.invalidateSize();
+                        mapOlhoVivo.fitBounds(stopBounds, { padding: [50, 50], maxZoom: 15 });
+                    }
+                    ajustarZoomProximoCarregamento = false;
                     return;
                 }
 
                 listContainer.innerHTML = listHtml;
-                statusBox.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${bounds.length} ônibus &bull; atualizado às ${esc(data.hora_sptrans || 'agora')}`;
-                
-                if (mapOlhoVivo) {
+                statusBox.innerHTML = `<i class="fa-solid fa-check-circle"></i> ${bounds.length} ônibus (${data.total_ida || 0} Ida / ${data.total_volta || 0} Volta) &bull; SPTrans ${esc(data.hora_sptrans || 'agora')}`;
+
+                if (ajustarZoomProximoCarregamento && mapOlhoVivo) {
                     mapOlhoVivo.invalidateSize();
-                    mapOlhoVivo.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+                    const fitAlvo = traceBounds.length ? traceBounds.concat(bounds) : bounds;
+                    mapOlhoVivo.fitBounds(fitAlvo, { padding: [50, 50], maxZoom: 15 });
+                    ajustarZoomProximoCarregamento = false;
                 }
             } catch (error) {
                 statusBox.style.color = 'var(--danger)';
@@ -1161,7 +1406,7 @@
         document.getElementById('vehicleListContainer').addEventListener('click', (e) => {
             const item = e.target.closest('.vehicle-item-card');
             if (!item) return;
-            const marker = marcadoresPorPrefixo[item.dataset.prefixo];
+            const marker = marcadoresPorPrefixo[item.dataset.chave];
             if (marker && mapOlhoVivo) {
                 mapOlhoVivo.setView(marker.getLatLng(), 16);
                 marker.openPopup();
@@ -1227,8 +1472,17 @@
 
             // Eventos Olho Vivo e Chat
             document.getElementById('btnRastrear').addEventListener('click', iniciarOlhoVivo);
+            document.getElementById('btnAtualizarAgora').addEventListener('click', () => {
+                if (linhaAtualOlhoVivo) buscarDadosOlhoVivo(true);
+                else iniciarOlhoVivo();
+            });
             document.getElementById('olhoVivoInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') iniciarOlhoVivo(); });
-            document.getElementById('olhoVivoSentido').addEventListener('change', () => { if (linhaAtualOlhoVivo) buscarDadosOlhoVivo(); });
+            document.getElementById('olhoVivoSentido').addEventListener('change', () => {
+                if (linhaAtualOlhoVivo) {
+                    ajustarZoomProximoCarregamento = true;
+                    buscarDadosOlhoVivo(true);
+                }
+            });
             document.getElementById('userInput').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendMessage(); });
 
             // Carrega dados iniciais das duas abas
