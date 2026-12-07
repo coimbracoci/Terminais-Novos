@@ -53,5 +53,20 @@
     "id": "barra_funda",
     "nome": "Terminal Metrô Barra Funda",
     "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa / Linha 8-Diamante / Linha 7-Rubi (Zona Leste)"
+  },
+  {
+    "id": "guaianases",
+    "nome":"Terminal CPTM Guaianases",
+    "regiao":"Linha 11-Coral"
+  },
+  {
+    "id": "jose_bonifacio",
+    "nome":"Terminal CPTM José Bonifácio",
+    "regiao":"Linha 11-Coral"
+  },
+  {
+    "id": "dom_bosco",
+    "nome":"Terminal CPTM Dom Bosco",
+    "regiao":"Linha 11-Coral"
   }
 ]

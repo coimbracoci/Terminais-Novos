@@ -1,0 +1,13 @@
+{
+  "id": "dom_bosco",
+  "nome": "Terminal Estação CPTM Dom Bosco",
+  "regiao": "Linha 11-Coral (Zona Leste)",
+  "historico": "Inaugurada em maio de 2000 junto à modernização do Expresso Leste da Linha 11-Coral da CPTM, a Estação Dom Bosco atende à região de Itaquera e Vila Carmosina na Zona Leste de São Paulo. Seu ponto de integração oferece conexão direta por meio da linha municipal 3741-10 rumo ao Metrô Itaquera, facilitando o deslocamento entre os sistemas ferroviário e metroviário.",
+  "linhas": [
+    {
+      "code": "3741-10",
+      "route": "CPTM DOM BOSCO / METRÔ ITAQUERA",
+      "highlight": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "id": "guaianases",
+  "nome": "Terminal Estação CPTM Guaianases",
+  "regiao": "Linha 11-Coral (Zona Leste)",
+  "historico": "Localizado no extremo leste da capital paulista, o Terminal Estação CPTM Guaianases é o principal polo de integração entre o transporte sobre trilhos da Linha 11-Coral (Expresso Leste) e a rede municipal de ônibus da região. Reinaugurada em maio de 2000 com estrutura modernizada, a estação concentra linhas alimentadoras e troncais que atendem bairros de alta densidade populacional como Cidade Tiradentes, Jardim Robru, Cohab Juscelino, Vila Yolanda e o entorno da divisa com Ferraz de Vasconcelos, além de oferecer ligações diretas com São Miguel Paulista, Metrô Itaquera e o Shopping Aricanduva.",
+  "linhas": [
+    {
+      "code": "2202-10",
+      "route": "CPTM GUAIANASES / JARDIM DAS OLIVEIRAS",
+      "highlight": false
+    },
+    {
+      "code": "2058-10",
+      "route": "CPTM GUAIANASES / TERMINAL SÃO MIGUEL",
+      "highlight": true
+    },
+    {
+      "code": "2059-10",
+      "route": "CPTM GUAIANASES / SÃO MIGUEL",
+      "highlight": false
+    },
+    {
+      "code": "3006-10",
+      "route": "CPTM GUAIANASES / JARDIM FANGANIELLO",
+      "highlight": false
+    },
+    {
+      "code": "3902-10",
+      "route": "CPTM GUAIANASES / CPTM JARDIM ROMANO",
+      "highlight": true
+    },
+    {
+      "code": "2004-10",
+      "route": "CPTM GUAIANASES / JARDIM NOSSA SENHORA DO CAMINHO",
+      "highlight": false
+    },
+    {
+      "code": "2009-10",
+      "route": "CPTM GUAIANASES / JARDIM ROBRU",
+      "highlight": false
+    },
+    {
+      "code": "2201-10",
+      "route": "CPTM GUAIANASES / DIVISA DE FERRAZ",
+      "highlight": false
+    },
+    {
+      "code": "3064-10",
+      "route": "CPTM GUAIANASES / CIDADE TIRADENTES",
+      "highlight": true
+    },
+    {
+      "code": "3025-10",
+      "route": "CPTM GUAIANASES / SÍTIO CONCEIÇÃO",
+      "highlight": false
+    },
+    {
+      "code": "4052-10",
+      "route": "CPTM GUAIANASES / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "342N-10",
+      "route": "CPTM GUAIANASES / COHAB JUSCELINO",
+      "highlight": false
+    },
+    {
+      "code": "3026-10",
+      "route": "CPTM GUAIANASES / VILA YOLANDA II",
+      "highlight": false
+    },
+    {
+      "code": "4051-10",
+      "route": "CPTM GUAIANASES / JARDIM SÃO PAULO",
+      "highlight": false
+    },
+    {
+      "code": "3027-10",
+      "route": "CPTM GUAIANASES / SHOP. ARICANDUVA",
+      "highlight": true
+    }
+  ]
+}

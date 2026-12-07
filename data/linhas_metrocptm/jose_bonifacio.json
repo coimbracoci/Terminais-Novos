@@ -1,0 +1,33 @@
+{
+  "id": "jose_bonifacio",
+  "nome": "Terminal Estação CPTM José Bonifácio",
+  "regiao": "Linha 11-Coral (Zona Leste)",
+  "historico": "Inaugurada em maio de 2000 junto à modernização do Expresso Leste da Linha 11-Coral da CPTM, a Estação José Bonifácio atende ao Conjunto Habitacional José Bonifácio e seu entorno na Zona Leste de São Paulo. Seu ponto de integração concentra linhas municipais estratégicas que conectam o bairro a grandes eixos da Linha 3-Vermelha do Metrô (Itaquera, Artur Alvim e Vila Matilde), além do Terminal Penha e da Vila Yolanda II.",
+  "linhas": [
+    {
+      "code": "3768-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / VILA YOLANDA II",
+      "highlight": false
+    },
+    {
+      "code": "2770-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / METRÔ VILA MATILDE",
+      "highlight": true
+    },
+    {
+      "code": "273L-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / METRÔ ARTUR ALVIM",
+      "highlight": true
+    },
+    {
+      "code": "3732-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / METRÔ ITAQUERA",
+      "highlight": true
+    },
+    {
+      "code": "403A-10",
+      "route": "CPTM JOSÉ BONIFÁCIO / TERMINAL PENHA",
+      "highlight": false
+    }
+  ]
+}
