@@ -47,12 +47,12 @@
   {
     "id": "bras",
     "nome": "Terminal Metrô Brás",
-    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira /Linha 10-Turquesa (Zona Leste)"
+    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa (Centro)"
   },
   {
     "id": "barra_funda",
     "nome": "Terminal Metrô Barra Funda",
-    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa / Linha 8-Diamante / Linha 7-Rubi (Zona Leste)"
+    "regiao":"Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa / Linha 8-Diamante / Linha 7-Rubi (Zona Oeste)"
   },
   {
     "id": "guaianases",

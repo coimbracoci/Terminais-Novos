@@ -4,68 +4,321 @@
   "regiao": "Zona Sul",
   "historico": "O Terminal Santo Amaro é o principal polo de integração de transportes da Zona Sul de São Paulo. Situado em uma região de intensa atividade comercial e financeira, o terminal opera em total sinergia com a Linha 5-Lilás do Metrô, a Linha 9-Esmeralda da CPTM e os corredores de ônibus locais, desempenhando papel estratégico na distribuição de fluxos rumo ao eixo sul e ao centro expandido da metrópole.",
   "linhas": [
-    { "code": "476A-10", "route": "IPIRANGA / TERM. STO. AMARO", "highlight": false },
-    { "code": "5111-10", "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II", "highlight": true },
-    { "code": "5154-10", "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL", "highlight": false },
-    { "code": "527R-10", "route": "VL. IMPÉRIO / TERM. STO. AMARO", "highlight": false },
-    { "code": "5300-10", "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II", "highlight": true },
-    { "code": "546L-10", "route": "JD. LUSO / TERM. STO. AMARO", "highlight": false },
-    { "code": "546L-21", "route": "PÇA. TITO PACHECO / TERM. STO. AMARO", "highlight": false },
-    { "code": "546T-10", "route": "VL. GUACURI / TERM. STO. AMARO", "highlight": false },
-    { "code": "576C-10", "route": "METRÔ JABAQUARA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6000-10", "route": "TERM. PARELHEIROS / TERM. STO. AMARO", "highlight": true },
-    { "code": "6001-10", "route": "TERM. CAPELINHA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6007-10", "route": "TERM. CAPELINHA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6013-10", "route": "JD. NAKAMURA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6014-10", "route": "TERM. JD. JACIRA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6026-10", "route": "JD. ICARAÍ / TERM. STO. AMARO", "highlight": false },
-    { "code": "6027-10", "route": "JD. GRAUNA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6028-10", "route": "RIVIERA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6043-10", "route": "JD. CAPELINHA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6044-10", "route": "JD. D. JOSÉ / TERM. STO. AMARO", "highlight": false },
-    { "code": "6062-51", "route": "JD. CASTRO ALVES / TERM. STO. AMARO", "highlight": false },
-    { "code": "6069-10", "route": "JD. SÃO BERNARDO / TERM. STO. AMARO", "highlight": false },
-    { "code": "6071-10", "route": "JD. ORION / TERM. STO. AMARO", "highlight": false },
-    { "code": "6076-10", "route": "JD. PROGRESSO / TERM. STO. AMARO", "highlight": false },
-    { "code": "6076-41", "route": "JD. SATÉLITE II / TERM. STO. AMARO", "highlight": false },
-    { "code": "6091-10", "route": "VARGEM GRANDE / TERM. STO. AMARO", "highlight": false },
-    { "code": "6091-21", "route": "JD. SILVEIRA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6091-51", "route": "COLÔNIA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6118-10", "route": "JD. ICARAÍ / TERM. STO. AMARO", "highlight": false },
-    { "code": "6200-10", "route": "TERM. STO. AMARO / TERM. BANDEIRA", "highlight": true },
-    { "code": "627M-10", "route": "MAR PAULISTA / TERM. STO. AMARO", "highlight": false },
-    { "code": "637J-41", "route": "UNISA-CAMPUS 1 / TERM. STO. AMARO", "highlight": false },
-    { "code": "637P-10", "route": "TERM. STO. AMARO / TERM. PINHEIROS", "highlight": true },
-    { "code": "637R-10", "route": "JD. ARACATI / TERM. STO. AMARO", "highlight": false },
-    { "code": "637V-10", "route": "PQ. AMÉRICA / TERM. STO. AMARO", "highlight": false },
-    { "code": "6500-10", "route": "TERM. STO. AMARO / TERM. BANDEIRA", "highlight": true },
-    { "code": "669A-10", "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL", "highlight": false },
-    { "code": "675L-10", "route": "TERM. STO. AMARO / METRÔ STA. CRUZ", "highlight": true },
-    { "code": "675N-10", "route": "TERM. STO. AMARO / METRÔ ANA ROSA", "highlight": false },
-    { "code": "695H-10", "route": "JD. HERPLIN / TERM. STO. AMARO", "highlight": false },
-    { "code": "6960-10", "route": "TERM. VARGINHA / TERM. STO. AMARO", "highlight": true },
-    { "code": "6970-10", "route": "TERM. GRAJAÚ / TERM. STO. AMARO", "highlight": true },
-    { "code": "7016-10", "route": "JD. ÂNGELA / TERM. STO. AMARO", "highlight": false },
-    { "code": "7016-21", "route": "VL. STA. LÚCIA / TERM. STO. AMARO", "highlight": false },
-    { "code": "7022-10", "route": "JD. CAIÇARA / TERM. STO. AMARO", "highlight": false },
-    { "code": "7023-10", "route": "JD. NAKAMURA / TERM. STO. AMARO", "highlight": false },
-    { "code": "7023-41", "route": "JD. SÃO FRANCISCO / TERM. STO. AMARO", "highlight": false },
-    { "code": "709M-10", "route": "TERM. STO. AMARO / TERM. PINHEIROS", "highlight": true },
-    { "code": "7245-10", "route": "TERM. STO. AMARO / HOSP. DAS CLÍNICAS", "highlight": false },
-    { "code": "7245-21", "route": "TERM. STO. AMARO / TERM. ÁGUA ESPRAIADA", "highlight": false },
-    { "code": "737A-10", "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO", "highlight": true },
-    { "code": "7550-10", "route": "TERM. STO. AMARO / METRÔ STA. CECÍLIA", "highlight": false },
-    { "code": "807A-10", "route": "TERM. CAMPO LIMPO / TERM. STO. AMARO", "highlight": false },
-    { "code": "N602-11", "route": "TERM. GRAJAÚ / TERM. STO. AMARO (Noturna)", "highlight": false },
-    { "code": "N631-11", "route": "TERM. GRAJAÚ / TERM. STO. AMARO (Noturna)", "highlight": false },
-    { "code": "N632-11", "route": "TERM. STO. AMARO / TERM. GRAJAÚ (Noturna)", "highlight": false },
-    { "code": "N634-11", "route": "TERM. STO. AMARO / JD. LUSO (Noturna)", "highlight": false },
-    { "code": "N640-11", "route": "TERM. STO. AMARO / ELDORADO (Noturna)", "highlight": false },
-    { "code": "N701-11", "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II (Noturna)", "highlight": false },
-    { "code": "N702-11", "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II (Noturna)", "highlight": false },
-    { "code": "N703-11", "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO (Noturna)", "highlight": false },
-    { "code": "N704-11", "route": "TERM. CAPELINHA / TERM. STO. AMARO (Noturna)", "highlight": false },
-    { "code": "N705-11", "route": "TERM. STO. AMARO / TERM. PINHEIROS (Noturna)", "highlight": false },
-    { "code": "N731-11", "route": "TERM. CAPELINHA / TERM. STO. AMARO (Noturna)", "highlight": false }
-  ]
-} 
+    {
+      "code": "476A-10",
+      "route": "IPIRANGA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "5111-10",
+      "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "5154-10",
+      "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "527R-10",
+      "route": "VL. IMPÉRIO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "5300-10",
+      "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II",
+      "highlight": true
+    },
+    {
+      "code": "546L-10",
+      "route": "JD. LUSO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "546L-21",
+      "route": "PÇA. TITO PACHECO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "546T-10",
+      "route": "VL. GUACURI / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "576C-10",
+      "route": "METRÔ JABAQUARA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6000-10",
+      "route": "TERM. PARELHEIROS / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6001-10",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6007-10",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6013-10",
+      "route": "JD. NAKAMURA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6014-10",
+      "route": "TERM. JD. JACIRA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6026-10",
+      "route": "JD. ICARAÍ / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6027-10",
+      "route": "JD. GRAUNA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6028-10",
+      "route": "RIVIERA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6043-10",
+      "route": "JD. CAPELINHA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6044-10",
+      "route": "JD. D. JOSÉ / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6062-51",
+      "route": "JD. CASTRO ALVES / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6069-10",
+      "route": "JD. SÃO BERNARDO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6071-10",
+      "route": "JD. ORION / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6076-10",
+      "route": "JD. PROGRESSO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6076-41",
+      "route": "JD. SATÉLITE II / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6091-10",
+      "route": "VARGEM GRANDE / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6091-21",
+      "route": "JD. SILVEIRA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6091-51",
+      "route": "COLÔNIA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6118-10",
+      "route": "JD. ICARAÍ / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6200-10",
+      "route": "TERM. STO. AMARO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "627M-10",
+      "route": "MAR PAULISTA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "637J-41",
+      "route": "UNISA-CAMPUS 1 / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "637P-10",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "637R-10",
+      "route": "JD. ARACATI / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "637V-10",
+      "route": "PQ. AMÉRICA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6500-10",
+      "route": "TERM. STO. AMARO / TERM. BANDEIRA",
+      "highlight": true
+    },
+    {
+      "code": "669A-10",
+      "route": "TERM. STO. AMARO / TERM. PRINC. ISABEL",
+      "highlight": false
+    },
+    {
+      "code": "675L-10",
+      "route": "TERM. STO. AMARO / METRÔ STA. CRUZ",
+      "highlight": true
+    },
+    {
+      "code": "675N-10",
+      "route": "TERM. STO. AMARO / METRÔ ANA ROSA",
+      "highlight": false
+    },
+    {
+      "code": "695H-10",
+      "route": "JD. HERPLIN / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "6960-10",
+      "route": "TERM. VARGINHA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "6970-10",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "7016-10",
+      "route": "JD. ÂNGELA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "7016-21",
+      "route": "VL. STA. LÚCIA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "7022-10",
+      "route": "JD. CAIÇARA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "7023-10",
+      "route": "JD. NAKAMURA / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "7023-41",
+      "route": "JD. SÃO FRANCISCO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "709M-10",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS",
+      "highlight": true
+    },
+    {
+      "code": "7245-10",
+      "route": "TERM. STO. AMARO / HOSP. DAS CLÍNICAS",
+      "highlight": false
+    },
+    {
+      "code": "7245-21",
+      "route": "TERM. STO. AMARO / TERM. ÁGUA ESPRAIADA",
+      "highlight": false
+    },
+    {
+      "code": "737A-10",
+      "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO",
+      "highlight": true
+    },
+    {
+      "code": "7550-10",
+      "route": "TERM. STO. AMARO / METRÔ STA. CECÍLIA",
+      "highlight": false
+    },
+    {
+      "code": "807A-10",
+      "route": "TERM. CAMPO LIMPO / TERM. STO. AMARO",
+      "highlight": false
+    },
+    {
+      "code": "N602-11",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N631-11",
+      "route": "TERM. GRAJAÚ / TERM. STO. AMARO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N632-11",
+      "route": "TERM. STO. AMARO / TERM. GRAJAÚ (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N634-11",
+      "route": "TERM. STO. AMARO / JD. LUSO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N640-11",
+      "route": "TERM. STO. AMARO / ELDORADO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N701-11",
+      "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N702-11",
+      "route": "TERM. STO. AMARO / TERM. PQ. D. PEDRO II (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N703-11",
+      "route": "TERM. JD. ÂNGELA / TERM. STO. AMARO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N704-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N705-11",
+      "route": "TERM. STO. AMARO / TERM. PINHEIROS (Noturna)",
+      "highlight": false
+    },
+    {
+      "code": "N731-11",
+      "route": "TERM. CAPELINHA / TERM. STO. AMARO (Noturna)",
+      "highlight": false
+    }
+  ],
+  "endereco": "Av. Padre José Maria, 400 – Santo Amaro, São Paulo - SP"
+}

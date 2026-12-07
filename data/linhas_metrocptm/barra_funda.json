@@ -1,7 +1,7 @@
 {
   "id": "barra_funda",
   "nome": "Terminal Intermodal Palmeiras-Barra Funda",
-  "regiao": "Linha 3-Vermelha / Linhas 7 e 8 CPTM / Rodoviário (Zona Oeste)",
+  "regiao": "Linha 3-Vermelha / Linha 11-Coral / Linha 12-Safira / Linha 10-Turquesa / Linha 8-Diamante / Linha 7-Rubi / Rodoviário (Zona Oeste)",
   "historico": "Inaugurado em dezembro de 1988, o Terminal Intermodal Palmeiras-Barra Funda é um dos maiores complexos de transporte da América Latina, integrando a Linha 3-Vermelha do Metrô, as linhas ferroviárias da CPTM/ViaMobilidade, linhas de ônibus rodoviários e o terminal urbano municipal. Suas plataformas municipais distribuem passageiros para praticamente todas as regiões de São Paulo, com forte concentração de ligações para as Zonas Norte, Noroeste e Oeste, além de conexões diretas com a Cidade Universitária (USP) e grandes terminais como Pirituba e Cachoeirinha.",
   "linhas": [
     {
@@ -139,5 +139,6 @@
       "route": "METRÔ BARRA FUNDA / JARDIM PAULISTANO",
       "highlight": false
     }
-  ]
+  ],
+  "endereco": "Av. Auro Soares de Moura Andrade, 664 / Rua Dr. Bento Teobaldo Ferraz, 119 – Barra Funda, São Paulo - SP"
 }

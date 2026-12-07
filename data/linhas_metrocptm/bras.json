@@ -1,7 +1,7 @@
 {
   "id": "bras",
   "nome": "Terminal Metrô Brás",
-  "regiao": "Linha 3-Vermelha / Linhas 7, 10, 11, 12 e 13 CPTM (Centro)",
+  "regiao": "Linha 3-Vermelha / Linha 10-Turquesa / Linha 11-Coral / Linha 12-Safira / Linha 13-Jade (Centro)",
   "historico": "Localizado junto a um dos maiores entroncamentos ferroviários e metroviários do país, o ponto de integração do Metrô Brás conecta a Linha 3-Vermelha do Metrô a cinco linhas da CPTM (7-Rubi, 10-Turquesa, 11-Coral, 12-Safira e 13-Jade). Suas linhas municipais oferecem ligação direta e troncal com importantes eixos da Zona Sudeste e do extremo Sul da capital, como o Terminal Vila Prudente e o Terminal Grajaú.",
   "linhas": [
     {
@@ -14,5 +14,6 @@
       "route": "METRÔ BRÁS / TERMINAL VILA PRUDENTE",
       "highlight": true
     }
-  ]
+  ],
+  "endereco": "Praça Agente Cícero, s/nº / Rua Domingos Paiva, s/nº – Brás, São Paulo - SP"
 }
